@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add LGEA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-success text-white">
+
+            <h2 class="mb-0">
+                ➕ Register New LGEA
+            </h2>
+
+            <small>
+                Register a Local Government Education Authority under SUBEB.
+            </small>
+
+        </div>
+
+        <div class="card-body">
+
+            <a href="/dashboard" class="btn btn-dark">
+                🏠 Dashboard
+            </a>
+
+            <a href="/lgeas" class="btn btn-secondary">
+                🏢 LGEAs
+            </a>
+
+            <hr>
+
+            <form method="POST">
+
+                <label class="form-label">
+                    LGEA Name
+                </label>
+
+                <input
+                    type="text"
+                    name="lgea_name"
+                    class="form-control"
+                    placeholder="Example: Maiduguri"
+                    required>
+
+                <br>
+
+                <label class="form-label">
+                    LGEA Code
+                </label>
+
+                <input
+                    type="text"
+                    name="lgea_code"
+                    class="form-control"
+                    placeholder="Example: LGEA001"
+                    required>
+
+                <br>
+
+                <label class="form-label">
+                    Senatorial Zone
+                </label>
+
+                <select
+                    name="senatorial_zone"
+                    class="form-select"
+                    required>
+
+                    <option value="">
+                        Select Zone
+                    </option>
+
+                    <option>North</option>
+                    <option>Central</option>
+                    <option>South</option>
+
+                </select>
+
+                <br>
+
+                <div class="alert alert-info">
+
+                    Every primary school in the system will belong to one
+                    <strong>LGEA</strong>. Teachers, pupils and reports will
+                    automatically be linked through the selected LGEA.
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success btn-lg">
+
+                    💾 Save LGEA
+
+                </button>
+
+                <a
+                    href="/lgeas"
+                    class="btn btn-outline-secondary btn-lg">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

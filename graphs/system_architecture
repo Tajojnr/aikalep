@@ -1,0 +1,30 @@
+digraph {
+	bgcolor=white nodesep=0.6 rankdir=LR ranksep=0.8
+	node [color="#333333" fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [color="#555555" fontname=Helvetica fontsize=9]
+	A [label="👤 User" fillcolor="#e3f2fd"]
+	B [label="🌐 Web Interface
+(HTML + CSS + Bootstrap)" fillcolor="#e3f2fd"]
+	C [label="🎤 Speech Input Module
+(Speech-to-Text)" fillcolor="#e3f2fd"]
+	D [label="⚙️ Flask Backend" fillcolor="#e3f2fd"]
+	E [label="🧹 Preprocessing Module" fillcolor="#e3f2fd"]
+	F [label="🧠 Hybrid Translation Engine" fillcolor="#fff3cd"]
+	G [label="📘 Dictionary Module" fillcolor="#e8f5e9"]
+	H [label="🤖 Neural Model (mT5)" fillcolor="#ede7f6"]
+	I [label="📤 Output Display
+(Kanuri Text)" fillcolor="#e0f7fa"]
+	J [label="🔊 Speech Output Module
+(Text-to-Speech)" fillcolor="#e0f7fa"]
+	A -> B
+	B -> C [label="Voice Input"]
+	B -> D [label="Text Input"]
+	C -> D
+	D -> E
+	E -> F
+	F -> G [label=Match]
+	F -> H [label=Fallback]
+	G -> I
+	H -> I
+	I -> J
+}

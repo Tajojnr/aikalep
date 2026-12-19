@@ -1,0 +1,770 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Lesson Studio
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold text-primary">
+
+            📘 Lesson Studio
+
+        </h2>
+
+        <p class="text-muted mb-0">
+
+            AI-KAELP Official Lesson Authoring Workspace
+
+        </p>
+
+    </div>
+
+    <div>
+
+        <a
+            href="/official_lessons"
+            class="btn btn-outline-secondary">
+
+            ← Official Lessons
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LESSON OVERVIEW -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5 class="mb-0">
+
+            📖 Lesson Overview
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-8">
+
+                <h3 class="fw-bold">
+
+                    {{ lesson.english_title }}
+
+                </h3>
+
+                <h5 class="text-primary">
+
+                    {{ lesson.kanuri_title }}
+
+                </h5>
+
+            </div>
+
+            <div class="col-md-4 text-end">
+
+                <span class="badge bg-warning fs-6">
+
+                    {{ lesson.status }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="row text-center">
+
+            <div class="col-md-2">
+
+                <strong>Subject</strong>
+
+                <br>
+
+                {{ lesson.subject_name }}
+
+            </div>
+
+            <div class="col-md-2">
+
+                <strong>Class</strong>
+
+                <br>
+
+                {{ lesson.class_name }}
+
+            </div>
+
+            <div class="col-md-2">
+
+                <strong>Week</strong>
+
+                <br>
+
+                {{ lesson.week_number }}
+
+            </div>
+
+            <div class="col-md-2">
+
+                <strong>Stage</strong>
+
+                <br>
+
+                <span class="badge bg-info">
+
+                    {{ lesson.stage }}
+
+                </span>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <strong>Pattern</strong>
+
+                <br>
+
+                {{ lesson.lesson_pattern }}
+
+            </div>
+
+            <div class="col-md-2">
+
+                <strong>Progress</strong>
+
+                <br>
+
+                <span class="fw-bold text-success">
+
+                    {{ progress }}%
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- DASHBOARD -->
+<!-- ===================================================== -->
+
+<div class="row mb-4">
+
+<div class="col-lg-4">
+
+<div class="card border-success shadow-sm">
+
+<div class="card-body text-center">
+
+<h6>
+
+Completed Components
+
+</h6>
+
+<h2 class="text-success">
+
+{{ completed }}/{{ total }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-primary shadow-sm">
+
+<div class="card-body text-center">
+
+<h6>
+
+Lesson Items
+
+</h6>
+
+<h2 class="text-primary">
+
+{{ overall_items }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-warning shadow-sm">
+
+<div class="card-body text-center">
+
+<h6>
+
+Overall Progress
+
+</h6>
+
+<h2 class="text-warning">
+
+{{ progress }}%
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LESSON PROGRESS -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+<div class="card-header bg-success text-white">
+
+Lesson Completion Progress
+
+</div>
+
+<div class="card-body">
+
+<div class="progress" style="height:25px;">
+
+<div
+
+class="progress-bar progress-bar-striped progress-bar-animated"
+
+style="width:{{ progress }}%;">
+
+{{ progress }}%
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PATTERN -->
+<!-- ===================================================== -->
+
+{% if lesson.stage=="FOUNDATION" %}
+
+<div class="alert alert-success">
+
+<h5>
+
+🟢 Foundation Pattern
+
+</h5>
+
+Alphabet → Numbers → Colours → Shapes → Greetings → Vocabulary → Activities → Quiz
+
+</div>
+
+{% elif lesson.stage=="INTERMEDIATE" %}
+
+<div class="alert alert-primary">
+
+<h5>
+
+🔵 Intermediate Pattern
+
+</h5>
+
+Vocabulary → Sentences → Conversation → Mini Story → Activities → Quiz
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+<h5>
+
+🟠 Advanced Pattern
+
+</h5>
+
+Vocabulary → Reading → Translation → Grammar → Conversation → Exercises → Homework → Summary
+
+</div>
+
+{% endif %}
+
+<!-- ===================================================== -->
+<!-- COMPONENT BOARD -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+{% for c in lesson_components %}
+
+<div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+
+<div class="card shadow border-0 h-100">
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
+    <div class="card-header bg-primary text-white">
+
+        <div class="d-flex justify-content-between">
+
+            <strong>
+
+                {{ c.name }}
+
+            </strong>
+
+            <span>
+
+                #{{ c.order }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- BODY -->
+    <!-- ========================================= -->
+
+    <div class="card-body">
+
+        <!-- STATUS -->
+
+        <div class="mb-3 text-center">
+
+        {% if c.status=="Completed" %}
+
+            <span class="badge bg-success fs-6">
+
+                ✅ Completed
+
+            </span>
+
+        {% elif c.status=="In Progress" %}
+
+            <span class="badge bg-warning text-dark fs-6">
+
+                🟡 In Progress
+
+            </span>
+
+        {% elif c.status=="Started" %}
+
+            <span class="badge bg-info fs-6">
+
+                🔵 Started
+
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-secondary fs-6">
+
+                ⚪ Not Started
+
+            </span>
+
+        {% endif %}
+
+        </div>
+
+        <!-- LESSON ITEMS -->
+
+        <div class="text-center mb-3">
+
+            <h1 class="text-primary">
+
+                {{ c.item_count }}
+
+            </h1>
+
+            <small class="text-muted">
+
+                Lesson Items
+
+            </small>
+
+        </div>
+
+        <!-- PROGRESS -->
+
+        <div class="mb-3">
+
+            <div class="d-flex justify-content-between">
+
+                <small>
+
+                    Progress
+
+                </small>
+
+                <small>
+
+                    {{ c.progress }}%
+
+                </small>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+
+                    class="progress-bar bg-success"
+
+                    style="width:{{ c.progress }}%;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <div class="card-footer bg-white">
+
+        <div class="d-grid">
+
+            <a
+
+                href="/open_component/{{ lesson.id }}/{{ c.type }}"
+
+                class="btn btn-primary">
+
+                🚀 Open Studio
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LESSON WORKFLOW -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">
+
+            🚀 Lesson Workflow
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            <div class="col-lg-3">
+
+                <div class="card border-secondary h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>📚</h2>
+
+                        <h6>
+
+                            Official Lessons
+
+                        </h6>
+
+                        <p class="small text-muted">
+
+                            Return to lesson list.
+
+                        </p>
+
+                        <div class="d-grid">
+
+                            <a
+
+                                href="/official_lessons"
+
+                                class="btn btn-outline-secondary">
+
+                                Open
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="card border-primary h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🖥</h2>
+
+                        <h6>
+
+                            Classroom Presentation
+
+                        </h6>
+
+                        <p class="small text-muted">
+
+                            Teach this lesson in presentation mode.
+
+                        </p>
+
+                        <div class="d-grid">
+
+                            <a
+
+                                href="/classroom_presentation/{{ lesson.id }}"
+
+                                class="btn btn-primary">
+
+                                Launch
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="card border-info h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>👁</h2>
+
+                        <h6>
+
+                            Preview Lesson
+
+                        </h6>
+
+                        <p class="small text-muted">
+
+                            Preview before publishing.
+
+                        </p>
+
+                        <div class="d-grid">
+
+                            <a
+
+                                href="/preview_lesson/{{ lesson.id }}"
+
+                                class="btn btn-info text-white">
+
+                                Preview
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="card border-success h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🌍</h2>
+
+                        <h6>
+
+                            Publish Lesson
+
+                        </h6>
+
+                        <p class="small text-muted">
+
+                            Publish for schools.
+
+                        </p>
+
+                        <div class="d-grid">
+
+                            <a
+
+                                href="/publish_lesson/{{ lesson.id }}"
+
+                                class="btn btn-success">
+
+                                Publish
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LESSON STATUS -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header bg-light">
+
+        <h5 class="mb-0">
+
+            📊 Lesson Status
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <small class="text-muted">
+
+                    Overall Completion
+
+                </small>
+
+                <div class="progress mt-2" style="height:22px;">
+
+                    <div
+
+                        class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+
+                        style="width: {{ progress }}%;">
+
+                        {{ progress }}%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 text-center">
+
+                <h2 class="text-success mb-0">
+
+                    {{ completed }}/{{ total }}
+
+                </h2>
+
+                <small class="text-muted">
+
+                    Components Completed
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+
+<div class="text-center text-muted mt-5 mb-3">
+
+    <small>
+
+        AI-KAELP Curriculum Authoring Studio • English → Kanuri •
+        Borno State Universal Basic Education Board (SUBEB)
+
+    </small>
+
+</div>
+
+</div>
+
+{% endblock %}

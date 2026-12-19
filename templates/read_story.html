@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>{{ story[1] }}</title>
+
+```
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+```
+
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+```
+<a href="/dashboard" class="btn btn-dark">
+    🏠 Dashboard
+</a>
+
+<a href="/story/{{ story[0] }}" class="btn btn-secondary">
+    ⬅ Back to Lesson
+</a>
+
+<br><br>
+
+<div class="card shadow p-4">
+
+    <h1 class="text-center">
+        📖 {{ story[1] }}
+    </h1>
+
+    <h5 class="text-center text-muted">
+        Class: {{ story[2] }}
+    </h5>
+
+    <hr>
+
+    {% if story[2] == "P1" or story[2] == "P2" %}
+
+        <div class="alert alert-primary">
+            <h4>Mini Story</h4>
+        </div>
+
+    {% elif story[2] == "P3" or story[2] == "P4" %}
+
+        <div class="alert alert-success">
+            <h4>Story Reading</h4>
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-warning">
+            <h4>Reading Comprehension Story</h4>
+        </div>
+
+    {% endif %}
+
+    <h3>🇬🇧 English Story</h3>
+
+    <div class="p-3 border rounded bg-light">
+        {{ story[3] }}
+    </div>
+
+    <br>
+
+    <h3>🇳🇬 Kanuri Translation</h3>
+
+    <div class="p-3 border rounded bg-light">
+        {{ story[4] }}
+    </div>
+
+    <br>
+
+    {% if story[2] == "P3" or story[2] == "P4" or story[2] == "P5" or story[2] == "P6" %}
+
+    <h3>💡 English Moral Lesson</h3>
+
+    <div class="alert alert-success">
+        {{ story[12] }}
+    </div>
+
+    <h3>💡 Kanuri Moral Lesson</h3>
+
+    <div class="alert alert-info">
+        {{ story[13] }}
+    </div>
+
+    {% endif %}
+
+    <hr>
+
+    <div class="text-center">
+
+        <h4>🎯 Learning Activities</h4>
+
+        <a href="/story_audio/{{ story[0] }}"
+           class="btn btn-warning btn-lg">
+           🔊 Listen Audio
+        </a>
+
+        <br><br>
+
+        <a href="/complete_story/{{ story[0] }}"
+           class="btn btn-success btn-lg">
+           ✅ Mark Story as Completed
+        </a>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

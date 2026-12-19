@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<a href="/dashboard" class="btn btn-dark">
+    🏠 Dashboard
+</a>
+
+<a href="/stories" class="btn btn-secondary">
+    📚 Stories
+</a>
+
+<br><br>
+    <title>Add Vocabulary</title>
+</head>
+<body>
+
+<h2>Add Vocabulary</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <p>English Word</p>
+    <input
+        type="text"
+        name="english_word"
+        required>
+
+    <br><br>
+
+    <p>Kanuri Word</p>
+    <input
+        type="text"
+        name="kanuri_word"
+        required>
+
+    <br><br>
+
+    <p>Word Image</p>
+    <input
+        type="file"
+        name="image">
+
+    <br><br>
+
+    <button type="submit">
+        Save Vocabulary
+    </button>
+
+</form>
+
+</body>
+</html>

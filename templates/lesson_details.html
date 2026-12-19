@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Lesson Details
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+📚 Lesson Details
+
+</h2>
+
+<p class="text-muted">
+
+Manage lesson content for classroom learning.
+
+</p>
+
+</div>
+
+<a
+href="/official_lessons"
+class="btn btn-secondary">
+
+<i class="fas fa-arrow-left"></i>
+
+Back
+
+</a>
+
+</div>
+
+<!-- Lesson Information -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3">
+
+<b>Lesson Code</b>
+
+<br>
+
+{{ lesson.lesson_code }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Class</b>
+
+<br>
+
+{{ lesson.class_name }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Week</b>
+
+<br>
+
+Week {{ lesson.week_number }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Status</b>
+
+<br>
+
+<span class="badge bg-success">
+
+{{ lesson.status }}
+
+</span>
+
+</div>
+
+</div>
+
+<hr>
+
+<h4>
+
+{{ lesson.lesson_title }}
+
+</h4>
+
+</div>
+
+</div>
+
+<!-- Academic Modules -->
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<a href="/lesson_objectives/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+🎯
+
+<h5 class="mt-3">
+
+Lesson Objectives
+
+</h5>
+
+<p>
+
+Learning objectives in English and Kanuri.
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/lesson_vocabulary/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+📚
+
+<h5 class="mt-3">
+
+Vocabulary
+
+</h5>
+
+<p>
+
+English + Kanuri + Picture + Audio
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/lesson_sentences/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+💬
+
+<h5 class="mt-3">
+
+Sentences
+
+</h5>
+
+<p>
+
+Simple classroom sentences.
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/lesson_conversations/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+🗣
+
+<h5 class="mt-3">
+
+Conversation
+
+</h5>
+
+<p>
+
+Teacher–Pupil conversations.
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/lesson_story/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+📖
+
+<h5 class="mt-3">
+
+Story
+
+</h5>
+
+<p>
+
+English and Kanuri story.
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/lesson_audio/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+🔊
+
+<h5 class="mt-3">
+
+Audio Learning
+
+</h5>
+
+<p>
+
+Pronunciation and listening.
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/translate" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+🤖
+
+<h5 class="mt-3">
+
+AI English Practice
+
+</h5>
+
+<p>
+
+Practice classroom translation.
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/lesson_quiz/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm">
+
+<div class="card-body text-center">
+
+📝
+
+<h5 class="mt-3">
+
+Quiz
+
+</h5>
+
+<p>
+
+Assessment for pupils.
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-4">
+
+<a href="/presentation/{{lesson.id}}" class="text-decoration-none">
+
+<div class="card h-100 shadow-sm border-success">
+
+<div class="card-body text-center">
+
+🎥
+
+<h5 class="mt-3">
+
+Classroom Presentation
+
+</h5>
+
+<p>
+
+Previous ◀
+
+Presentation
+
+Next ▶
+
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

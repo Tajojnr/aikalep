@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit LGEA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-warning">
+
+            <h2 class="mb-0">
+                ✏ Edit LGEA
+            </h2>
+
+            <small>
+                Update Local Government Education Authority information.
+            </small>
+
+        </div>
+
+        <div class="card-body">
+
+            <a href="/dashboard" class="btn btn-dark">
+                🏠 Dashboard
+            </a>
+
+            <a href="/lgeas" class="btn btn-secondary">
+                🏢 LGEAs
+            </a>
+
+            <hr>
+
+            <form method="POST">
+
+                <label class="form-label">
+                    LGEA Name
+                </label>
+
+                <input
+                    type="text"
+                    name="lgea_name"
+                    value="{{ lgea[1] }}"
+                    class="form-control"
+                    required>
+
+                <br>
+
+                <label class="form-label">
+                    LGEA Code
+                </label>
+
+                <input
+                    type="text"
+                    name="lgea_code"
+                    value="{{ lgea[2] }}"
+                    class="form-control"
+                    required>
+
+                <br>
+
+                <label class="form-label">
+                    Senatorial Zone
+                </label>
+
+                <select
+                    name="senatorial_zone"
+                    class="form-select"
+                    required>
+
+                    <option {% if lgea[3]=="North" %}selected{% endif %}>
+                        North
+                    </option>
+
+                    <option {% if lgea[3]=="Central" %}selected{% endif %}>
+                        Central
+                    </option>
+
+                    <option {% if lgea[3]=="South" %}selected{% endif %}>
+                        South
+                    </option>
+
+                </select>
+
+                <br>
+
+                <button
+                    type="submit"
+                    class="btn btn-warning btn-lg">
+
+                    💾 Update LGEA
+
+                </button>
+
+                <a
+                    href="/lgeas"
+                    class="btn btn-outline-secondary btn-lg">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

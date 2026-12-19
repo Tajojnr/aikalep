@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if number %}
+
+Edit Number
+
+{% else %}
+
+Add Number
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- PAGE HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            🔢
+
+            {% if number %}
+
+            Edit Number
+
+            {% else %}
+
+            Add Number
+
+            {% endif %}
+
+        </h2>
+
+        <p class="text-muted">
+
+            Build English–Kanuri Number Learning Content
+
+        </p>
+
+    </div>
+
+    <a
+
+        href="/numbers_studio/{{ section_id }}"
+
+        class="btn btn-outline-secondary">
+
+        ← Back to Numbers Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- FORM -->
+<!-- ====================================================== -->
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5 class="mb-0">
+
+            Number Information
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <form
+
+            method="POST"
+
+            enctype="multipart/form-data">
+
+            <div class="row">
+
+                <!-- ========================================= -->
+                <!-- NUMBER -->
+                <!-- ========================================= -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Number
+
+                    </label>
+
+                    <input
+
+                        type="number"
+
+                        name="number_value"
+
+                        class="form-control"
+
+                        min="0"
+
+                        required
+
+                        value="{{ number.number_value if number else '' }}">
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- ENGLISH -->
+                <!-- ========================================= -->
+
+                <div class="col-md-9 mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        English Word
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="english_text"
+
+                        class="form-control"
+
+                        required
+
+                        placeholder="Example: One"
+
+                        value="{{ number.english_text if number else '' }}">
+
+                </div>
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- KANURI -->
+            <!-- ========================================= -->
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+
+                    Kanuri Translation
+
+                </label>
+
+                <input
+
+                    type="text"
+
+                    name="kanuri_text"
+
+                    class="form-control"
+
+                    required
+
+                    value="{{ number.kanuri_text if number else '' }}">
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- PRONUNCIATION -->
+            <!-- ========================================= -->
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+
+                    Pronunciation
+
+                </label>
+
+                <input
+
+                    type="text"
+
+                    name="pronunciation"
+
+                    class="form-control"
+
+                    value="{{ number.pronunciation if number else '' }}">
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- NOTES -->
+            <!-- ========================================= -->
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+
+                    Teacher Notes
+
+                </label>
+
+                <textarea
+
+                    name="notes"
+
+                    rows="4"
+
+                    class="form-control">{{ number.notes if number else '' }}</textarea>
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- IMAGE -->
+            <!-- ========================================= -->
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+
+                    Number Image (Optional)
+
+                </label>
+
+                <input
+
+                    type="file"
+
+                    name="image"
+
+                    class="form-control"
+
+                    accept="image/*">
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- AUDIO -->
+            <!-- ========================================= -->
+
+            <div class="mb-4">
+
+                <label class="form-label fw-bold">
+
+                    Number Audio (Optional)
+
+                </label>
+
+                <input
+
+                    type="file"
+
+                    name="audio"
+
+                    class="form-control"
+
+                    accept="audio/*">
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- BUTTONS -->
+            <!-- ========================================= -->
+
+            <div class="d-flex justify-content-between">
+
+                <a
+
+                    href="/numbers_studio/{{ section_id }}"
+
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+                <button
+
+                    type="submit"
+
+                    class="btn btn-success">
+
+                    💾
+
+                    {% if number %}
+
+                    Update Number
+
+                    {% else %}
+
+                    Save Number
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

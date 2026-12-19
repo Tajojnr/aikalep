@@ -1,0 +1,406 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Official Curriculum Planner
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ===================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                📚 Official Curriculum Planner
+
+            </h2>
+
+            <p class="text-muted">
+
+                Plan the official SUBEB curriculum. Every Scheme of Work becomes one Official Lesson.
+
+            </p>
+
+        </div>
+
+        <a href="/add_scheme_of_work"
+           class="btn btn-primary">
+
+            <i class="fas fa-plus-circle"></i>
+
+            New Scheme
+
+        </a>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- SUMMARY -->
+    <!-- ===================================================== -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+
+                        Total Schemes
+
+                    </small>
+
+                    <h2>
+
+                        {{ schemes|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+
+                        Active Schemes
+
+                    </small>
+
+                    <h2>
+
+                        {{ schemes|selectattr("status","equalto","Active")|list|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+
+                        Official Lessons
+
+                    </small>
+
+                    <h2>
+
+                        {{ schemes|selectattr("lesson_id")|list|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+
+                        Pending Lessons
+
+                    </small>
+
+                    <h2>
+
+                        {{ schemes|rejectattr("lesson_id")|list|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- TABLE -->
+    <!-- ===================================================== -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                Weekly Curriculum
+
+            </h5>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Subject</th>
+
+                        <th>Class</th>
+
+                        <th>Term</th>
+
+                        <th>Week</th>
+
+                        <th>Topic</th>
+
+                        <th>Status</th>
+
+                        <th>Official Lesson</th>
+
+                        <th width="140">
+
+                            Progress
+
+                        </th>
+
+                        <th width="320">
+
+                            Actions
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for s in schemes %}
+
+                <tr>
+
+                    <td>
+
+                        {{ s.subject_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ s.class_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ s.term_name }}
+
+                    </td>
+
+                    <td>
+
+                        Week {{ s.week_number }}
+
+                    </td>
+
+                    <td>
+
+                        <strong>
+
+                            {{ s.topic_title }}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {% if s.status=="Active" %}
+
+                        <span class="badge bg-success">
+
+                            Active
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            Inactive
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if s.lesson_id %}
+
+                        <span class="badge bg-success">
+
+                            ✓ Created
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+
+                            ✗ Not Created
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if s.lesson_id %}
+
+                        <div class="progress">
+
+                            <div
+
+                                class="progress-bar bg-success"
+
+                                style="width:100%">
+
+                                100%
+
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="progress">
+
+                            <div
+
+                                class="progress-bar"
+
+                                style="width:0%">
+
+                                0%
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                        href="/edit_scheme_of_work/{{ s.id }}"
+                        class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <a
+                        href="/delete_scheme_of_work/{{ s.id }}"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Delete this Scheme of Work?')">
+
+                            Delete
+
+                        </a>
+
+                        {% if s.lesson_id %}
+
+                        <a
+                        href="/lesson_editor/{{ s.lesson_id }}"
+                        class="btn btn-success btn-sm">
+
+                            Lesson Studio
+
+                        </a>
+
+                        {% else %}
+
+                        <a
+                        href="/new_official_lesson/{{ s.id }}"
+                        class="btn btn-primary btn-sm">
+
+                            Create Lesson
+
+                        </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="9"
+                        class="text-center py-5">
+
+                        <h5>
+
+                            No Scheme of Work Found
+
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Click "New Scheme" to create the official curriculum.
+
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

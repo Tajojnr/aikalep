@@ -1,0 +1,95 @@
+<aside class="sidebar" id="primary-sidebar" aria-label="Primary navigation">
+    <a class="brand" href="/dashboard" aria-label="AI-KAELP dashboard">
+        <span class="brand-logo-shell">
+            <img src="{{ url_for('static', filename='images/subeb_logo.png') }}" alt="">
+        </span>
+        <span>
+            <strong>AI-KAELP</strong>
+            <small>Borno State SUBEB</small>
+        </span>
+    </a>
+
+    <div class="sidebar-pin-controls">
+        <button
+            class="sidebar-pin-toggle"
+            id="sidebarPinToggle"
+            type="button"
+            aria-controls="primary-sidebar"
+            aria-pressed="false"
+            aria-label="Pin sidebar"
+            title="Pin sidebar"
+        >
+            <i class="bi bi-pin-angle" aria-hidden="true"></i>
+            <span class="sidebar-pin-label">Pin sidebar</span>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-link {% if current_path == '/dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i><span>My dashboard</span>
+        </a>
+
+        {% if session.get("role") == "SUBEB" %}
+        <p class="nav-section">Administration</p>
+        <a href="/state_overview" class="nav-link"><i class="bi bi-graph-up-arrow"></i><span>State overview</span></a>
+        <a href="/lgeas" class="nav-link {% if current_path == '/lgeas' %}active{% endif %}"><i class="bi bi-map"></i><span>LGEAs</span></a>
+        <a href="/leave_requests" class="nav-link"><i class="bi bi-calendar2-heart"></i><span>Leave requests</span></a>
+        <a href="/school_issues" class="nav-link"><i class="bi bi-exclamation-diamond"></i><span>School reports</span></a>
+        <a href="/schools" class="nav-link {% if current_path == '/schools' %}active{% endif %}"><i class="bi bi-buildings"></i><span>Schools</span></a>
+        <a href="/users" class="nav-link {% if current_path == '/users' %}active{% endif %}"><i class="bi bi-person-gear"></i><span>Users</span></a>
+        <p class="nav-section">Learning</p>
+        <a href="/academic_sessions" class="nav-link"><i class="bi bi-calendar3"></i><span>Academic sessions</span></a>
+        <a href="/academic_terms" class="nav-link"><i class="bi bi-calendar2-week"></i><span>Academic terms</span></a>
+        <a href="/curriculum" class="nav-link"><i class="bi bi-journal-bookmark"></i><span>Curriculum</span></a>
+        <a href="/official_lessons" class="nav-link"><i class="bi bi-journals"></i><span>Official lessons</span></a>
+        <a href="/translate" class="nav-link"><i class="bi bi-translate"></i><span>Kanuri translator</span></a>
+        <a href="/ai_learning_assistant" class="nav-link"><i class="bi bi-stars"></i><span>Learning assistant</span></a>
+        {% endif %}
+
+        {% if session.get("role") == "LGEA" %}
+        <p class="nav-section">My LGEA</p>
+        <a href="/schools" class="nav-link"><i class="bi bi-buildings"></i><span>Schools</span></a>
+        <a href="/teachers" class="nav-link"><i class="bi bi-person-workspace"></i><span>Teachers</span></a>
+        <a href="/students" class="nav-link"><i class="bi bi-backpack"></i><span>Pupils</span></a>
+        <a href="/attendance_report" class="nav-link"><i class="bi bi-calendar-check"></i><span>Attendance</span></a>
+        <a href="/leave_requests" class="nav-link"><i class="bi bi-calendar2-heart"></i><span>Leave requests</span></a>
+        <a href="/school_issues" class="nav-link"><i class="bi bi-exclamation-diamond"></i><span>School reports</span></a>
+        <a href="/results" class="nav-link"><i class="bi bi-bar-chart"></i><span>Results</span></a>
+        {% endif %}
+
+        {% if session.get("role") == "HEADTEACHER" %}
+        <p class="nav-section">My school</p>
+        <a href="/school_profile/{{ session.get('school_id') }}" class="nav-link"><i class="bi bi-building"></i><span>School profile</span></a>
+        <a href="/teachers" class="nav-link"><i class="bi bi-person-workspace"></i><span>Teachers</span></a>
+        <a href="/students" class="nav-link"><i class="bi bi-backpack"></i><span>Pupils</span></a>
+        <a href="/classes" class="nav-link"><i class="bi bi-easel"></i><span>Classes</span></a>
+        <p class="nav-section">Operations</p>
+        <a href="/attendance" class="nav-link"><i class="bi bi-calendar-check"></i><span>Pupil attendance</span></a>
+        <a href="/teacher_attendance" class="nav-link"><i class="bi bi-person-check"></i><span>Teacher attendance</span></a>
+        <a href="/leave_requests" class="nav-link"><i class="bi bi-calendar2-heart"></i><span>Leave requests</span></a>
+        <a href="/school_issues" class="nav-link"><i class="bi bi-exclamation-diamond"></i><span>School reports</span></a>
+        <a href="/results" class="nav-link"><i class="bi bi-bar-chart"></i><span>Results</span></a>
+        {% endif %}
+
+        {% if session.get("role") == "TEACHER" %}
+        <p class="nav-section">My classroom</p>
+        <a href="/attendance" class="nav-link"><i class="bi bi-calendar-check"></i><span>Take attendance</span></a>
+        <a href="/official_lessons" class="nav-link"><i class="bi bi-journal-bookmark"></i><span>Lessons</span></a>
+        <a href="/stories" class="nav-link"><i class="bi bi-book"></i><span>Stories</span></a>
+        <a href="/quizzes" class="nav-link"><i class="bi bi-ui-checks-grid"></i><span>Quizzes</span></a>
+        <p class="nav-section">My account</p>
+        <a href="/my_profile" class="nav-link"><i class="bi bi-person-badge"></i><span>My profile & ID</span></a>
+        <a href="/my_attendance" class="nav-link"><i class="bi bi-upc-scan"></i><span>Attendance</span></a>
+        <a href="/my_leave" class="nav-link"><i class="bi bi-calendar2-heart"></i><span>Request leave</span></a>
+        <a href="/school_issues" class="nav-link"><i class="bi bi-exclamation-diamond"></i><span>Report an issue</span></a>
+        <p class="nav-section">AI support</p>
+        <a href="/translate" class="nav-link"><i class="bi bi-translate"></i><span>Kanuri translator</span></a>
+        <a href="/ai_learning_assistant" class="nav-link"><i class="bi bi-stars"></i><span>Learning assistant</span></a>
+        {% endif %}
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span><strong>System ready</strong><small>School records protected</small></span>
+    </div>
+</aside>

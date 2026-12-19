@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Media Library
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+🖼 Media Library
+
+</h2>
+
+<p class="text-muted">
+
+Shared images, audio, videos and documents used throughout AI-KAELP.
+
+</p>
+
+</div>
+
+<a href="/upload_media"
+class="btn btn-primary">
+
+<i class="fas fa-upload"></i>
+
+Upload Media
+
+</a>
+
+</div>
+
+<div class="card shadow border-0">
+
+<div class="card-body p-0">
+
+<table class="table table-hover mb-0">
+
+<thead class="table-light">
+
+<tr>
+
+<th>Media Code</th>
+
+<th>Title</th>
+
+<th>Type</th>
+
+<th>Language</th>
+
+<th>Uploaded By</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for m in media %}
+
+<tr>
+
+<td>{{m.media_code}}</td>
+
+<td>{{m.title}}</td>
+
+<td>{{m.media_type}}</td>
+
+<td>{{m.language}}</td>
+
+<td>{{m.fullname}}</td>
+
+<td>{{m.created_at}}</td>
+
+<td>
+
+<a
+
+href="/view_media/{{m.id}}"
+
+class="btn btn-sm btn-info">
+
+View
+
+</a>
+
+<a
+
+href="/delete_media/{{m.id}}"
+
+class="btn btn-sm btn-danger"
+
+onclick="return confirm('Delete this media?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Sentence</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2>✏ Edit Sentence</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>English Sentence</label>
+
+        <textarea
+            name="english_sentence"
+            class="form-control"
+            rows="4"
+            required>{{ sentence[2] }}</textarea>
+
+        <br>
+
+        <label>Kanuri Sentence</label>
+
+        <textarea
+            name="kanuri_sentence"
+            class="form-control"
+            rows="4"
+            required>{{ sentence[3] }}</textarea>
+
+        <br>
+
+        <h5>Current Audio</h5>
+
+        {% if sentence[4] %}
+
+        <audio controls>
+            <source
+                src="{{ url_for('static', filename='audio/' + sentence[4]) }}">
+        </audio>
+
+        {% else %}
+
+        <p>No audio uploaded.</p>
+
+        {% endif %}
+
+        <br><br>
+
+        <label>Change Audio</label>
+
+        <input
+            type="file"
+            name="audio"
+            class="form-control">
+
+        <br>
+
+        <button
+            type="submit"
+            class="btn btn-success">
+            Save Changes
+        </button>
+
+        <a href="/stories"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

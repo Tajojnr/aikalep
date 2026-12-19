@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI-KAELP | AI English Practice</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#EDF3FA;
+
+    font-family:"Segoe UI",sans-serif;
+
+    height:100vh;
+
+    overflow:hidden;
+
+}
+
+/*==============================*/
+
+.main-container{
+
+    width:100%;
+
+    height:100vh;
+
+    padding:15px;
+
+}
+
+/*==============================*/
+
+.main-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    height:calc(100vh - 30px);
+
+    overflow:hidden;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.10);
+
+}
+
+/*==============================*/
+
+.top-header{
+
+    background:linear-gradient(90deg,#0B5ED7,#1E3A8A);
+
+    color:white;
+
+    padding:18px 30px;
+
+}
+
+/*==============================*/
+
+.logo{
+
+    width:70px;
+
+}
+
+/*==============================*/
+
+.system-name{
+
+    font-size:31px;
+
+    font-weight:700;
+
+}
+
+/*==============================*/
+
+.system-sub{
+
+    opacity:.95;
+
+    font-size:16px;
+
+}
+
+/*==============================*/
+
+.ready-badge{
+
+    font-size:15px;
+
+}
+
+/*==============================*/
+
+.page-body{
+
+    height:calc(100% - 105px);
+
+    padding:25px;
+
+}
+
+/*==============================*/
+
+.left-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    border:2px solid #E5E7EB;
+
+    padding:25px;
+
+    height:100%;
+
+}
+
+/*==============================*/
+
+.right-card{
+
+    background:#ECFDF5;
+
+    border-left:8px solid #16A34A;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    height:100%;
+
+}
+
+/*==============================*/
+
+.form-control{
+
+    height:55px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+}
+
+/*==============================*/
+
+.btn{
+
+    height:48px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+}
+
+/*==============================*/
+
+.translate-btn{
+
+    background:#2563EB;
+
+    color:white;
+
+    border:none;
+
+}
+
+.translate-btn:hover{
+
+    background:#1D4ED8;
+
+    color:white;
+
+}
+
+/*==============================*/
+
+.speak-btn{
+
+    background:#8B5CF6;
+
+    color:white;
+
+    border:none;
+
+}
+
+.speak-btn:hover{
+
+    background:#7C3AED;
+
+    color:white;
+
+}
+
+/*==============================*/
+
+.example-btn{
+
+    background:#F59E0B;
+
+    color:white;
+
+    border:none;
+
+}
+
+.example-btn:hover{
+
+    background:#D97706;
+
+    color:white;
+
+}
+
+/*==============================*/
+
+.copy-btn{
+
+    background:#374151;
+
+    color:white;
+
+    border:none;
+
+}
+
+/*==============================*/
+
+.listen-btn{
+
+    background:#16A34A;
+
+    color:white;
+
+    border:none;
+
+}
+
+/*==============================*/
+
+.quick-box{
+
+    background:#FEF3C7;
+
+    border-radius:12px;
+
+    padding:12px;
+
+    margin-top:18px;
+
+}
+
+/*==============================*/
+
+.result-text{
+
+    font-size:36px;
+
+    font-weight:700;
+
+    color:#166534;
+
+    text-align:center;
+
+    line-height:1.7;
+
+    margin-top:40px;
+
+}
+
+/*==============================*/
+
+.footer{
+
+    text-align:center;
+
+    color:#6B7280;
+
+    font-size:13px;
+
+    margin-top:10px;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    transition:.25s;
+
+}
+
+.card{
+
+    transition:.25s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+<div class="main-card">
+
+<!-- ====================================== -->
+<!-- HEADER -->
+<!-- ====================================== -->
+
+<div class="top-header">
+
+<div class="row align-items-center">
+
+<div class="col-md-1">
+
+<img
+
+src="https://img.icons8.com/fluency/96/artificial-intelligence.png"
+
+class="logo">
+
+</div>
+
+<div class="col-md-8">
+
+<div class="system-name">
+
+🤖 AI English Practice
+
+</div>
+
+<div class="system-sub">
+
+AI-KAELP • Practice English through Kanuri using Artificial Intelligence
+
+</div>
+
+</div>
+
+<div class="col-md-3 text-end">
+
+<span class="badge bg-success ready-badge">
+
+🟢 Ready
+
+</span>
+
+<a
+
+href="/dashboard"
+
+class="btn btn-light ms-2">
+
+<i class="bi bi-house-door-fill"></i>
+
+Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- BODY -->
+<!-- ====================================== -->
+
+<div class="page-body">
+
+<form
+
+method="POST"
+
+id="translateForm">
+
+<div class="row h-100">
+
+<!-- ========================================================= -->
+<!-- LEFT PANEL -->
+<!-- ========================================================= -->
+
+<div class="col-lg-5 mb-3">
+
+<div class="left-card">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<h4 class="fw-bold text-primary mb-0">
+
+<i class="bi bi-pencil-square"></i>
+
+English Word or Sentence
+
+</h4>
+
+<span class="badge bg-primary">
+
+Practice
+
+</span>
+
+</div>
+
+<p class="text-muted mb-3">
+
+Type an English classroom word or sentence.
+
+</p>
+
+<input
+
+type="text"
+
+id="inputText"
+
+name="text"
+
+class="form-control"
+
+placeholder="Example: Good morning"
+
+autocomplete="off"
+
+required>
+
+<!-- ================= BUTTONS ================= -->
+
+<div class="row mt-3">
+
+<div class="col-6">
+
+<button
+
+type="button"
+
+class="btn speak-btn w-100"
+
+onclick="startSpeech()">
+
+<i class="bi bi-mic-fill"></i>
+
+Speak
+
+</button>
+
+</div>
+
+<div class="col-6">
+
+<button
+
+type="button"
+
+class="btn example-btn w-100"
+
+onclick="toggleExamples()">
+
+<i class="bi bi-journal-bookmark-fill"></i>
+
+Examples
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= EXAMPLES ================= -->
+
+<div
+
+id="examples"
+
+style="display:none;"
+
+class="mt-3">
+
+<input
+
+type="text"
+
+id="searchBox"
+
+class="form-control mb-2"
+
+placeholder="Search practice examples..."
+
+onkeyup="filterExamples()">
+
+<select
+
+id="exampleList"
+
+class="form-select"
+
+onchange="fillInput(this.value)">
+
+<option value="">
+
+Select Example
+
+</option>
+
+{% for e in examples %}
+
+<option value="{{ e }}">
+
+{{ e }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<!-- ================= VOICE ================= -->
+
+<div class="form-check form-switch mt-3">
+
+<input
+
+class="form-check-input"
+
+type="checkbox"
+
+id="voiceToggle"
+
+checked>
+
+<label
+
+class="form-check-label"
+
+for="voiceToggle">
+
+🔊 Read Translation Aloud
+
+</label>
+
+</div>
+
+<!-- ================= ACTIONS ================= -->
+
+<div class="row mt-4">
+
+<div class="col-8">
+
+<button
+
+type="submit"
+
+class="btn translate-btn w-100"
+
+onclick="showLoading()">
+
+<i class="bi bi-translate"></i>
+
+Translate
+
+</button>
+
+</div>
+
+<div class="col-4">
+
+<button
+
+type="button"
+
+class="btn btn-outline-secondary w-100"
+
+id="clearBtn">
+
+<i class="bi bi-x-circle"></i>
+
+Clear
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= LOADING ================= -->
+
+<div
+
+id="loading"
+
+class="text-center mt-4"
+
+style="display:none;">
+
+<div
+
+class="spinner-border text-primary"
+
+role="status">
+
+</div>
+
+<div class="mt-2 fw-semibold">
+
+🤖 AI is translating...
+
+</div>
+
+</div>
+
+<!-- ================= QUICK EXAMPLES ================= -->
+
+<div class="quick-box">
+
+<div class="fw-bold mb-2">
+
+💡 Quick Practice
+
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+
+<span class="badge bg-primary">
+
+Good morning
+
+</span>
+
+<span class="badge bg-success">
+
+Stand up
+
+</span>
+
+<span class="badge bg-warning text-dark">
+
+Sit down
+
+</span>
+
+<span class="badge bg-danger">
+
+Open your book
+
+</span>
+
+<span class="badge bg-info text-dark">
+
+Thank you
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- RIGHT PANEL -->
+<!-- ========================================================= -->
+
+<div class="col-lg-7 mb-3">
+
+<div class="right-card">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<div>
+
+<h3 class="fw-bold text-success mb-1">
+
+<i class="bi bi-globe2"></i>
+
+Kanuri Translation
+
+</h3>
+
+<small class="text-muted">
+
+AI Generated Translation
+
+</small>
+
+</div>
+
+<span
+id="statusBadge"
+class="badge bg-success">
+
+Ready
+
+</span>
+
+</div>
+
+<hr>
+
+{% if result %}
+
+<div
+id="resultText"
+class="result-text">
+
+{{ result }}
+
+</div>
+
+{% else %}
+
+<div
+id="resultText"
+class="text-center py-5">
+
+<i
+class="bi bi-translate"
+style="font-size:90px;color:#9CA3AF;"></i>
+
+<h3 class="mt-4 text-secondary">
+
+Ready for Translation
+
+</h3>
+
+<p class="text-muted">
+
+Enter an English word or sentence,
+
+then click
+
+<strong>Translate</strong>
+
+</p>
+
+</div>
+
+{% endif %}
+
+<!-- ========================================= -->
+<!-- ACTION BUTTONS -->
+<!-- ========================================= -->
+
+<div class="row mt-4">
+
+<div class="col-6">
+
+<button
+
+type="button"
+
+class="btn copy-btn w-100"
+
+onclick="copyText()">
+
+<i class="bi bi-clipboard-fill"></i>
+
+Copy
+
+</button>
+
+</div>
+
+<div class="col-6">
+
+<button
+
+type="button"
+
+class="btn listen-btn w-100"
+
+onclick="speakOutput(document.getElementById('resultText').innerText)">
+
+<i class="bi bi-volume-up-fill"></i>
+
+Listen
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- INFORMATION BAR -->
+<!-- ========================================= -->
+
+<div class="card mt-4 shadow-sm border-0">
+
+<div class="card-body p-3">
+
+<div class="row text-center">
+
+<div class="col">
+
+<div style="font-size:28px">
+
+🤖
+
+</div>
+
+<small>
+
+AI
+
+</small>
+
+</div>
+
+<div class="col">
+
+<div style="font-size:28px">
+
+🎤
+
+</div>
+
+<small>
+
+Speech
+
+</small>
+
+</div>
+
+<div class="col">
+
+<div style="font-size:28px">
+
+🔊
+
+</div>
+
+<small>
+
+Voice
+
+</small>
+
+</div>
+
+<div class="col">
+
+<div style="font-size:28px">
+
+📋
+
+</div>
+
+<small>
+
+Copy
+
+</small>
+
+</div>
+
+<div class="col">
+
+<div style="font-size:28px">
+
+⚡
+
+</div>
+
+<small>
+
+Fast
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- DAILY PRACTICE -->
+<!-- ========================================= -->
+
+<div class="alert alert-info mt-3 mb-0">
+
+<b>Today's Practice:</b>
+
+Try translating classroom expressions such as
+
+<b>
+
+Good morning,
+
+Stand up,
+
+Open your book,
+
+Close the door,
+
+Thank you.
+
+</b>
+
+</div>
+
+</div>
+
+</div>
+<!-- ========================================================= -->
+<!-- FOOTER -->
+<!-- ========================================================= -->
+
+</div>
+
+</form>
+
+<div class="footer">
+
+<hr class="mt-2 mb-2">
+
+<div class="row">
+
+<div class="col-md-4 text-start">
+
+<b>
+
+AI-KAELP Version 1.0
+
+</b>
+
+</div>
+
+<div class="col-md-4 text-center">
+
+AI-Powered Kanuri–English Assisted Learning Platform
+
+</div>
+
+<div class="col-md-4 text-end">
+
+Borno State Universal Basic Education Board
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// =====================================
+// LOADING
+// =====================================
+function showLoading(){
+
+    document.getElementById("loading").style.display="block";
+
+    let badge=document.getElementById("statusBadge");
+
+    if(badge){
+
+        badge.className="badge bg-warning text-dark";
+
+        badge.innerHTML="⏳ Translating...";
+
+    }
+
+}
+// =====================================
+// COPY
+// =====================================
+
+function copyText(){
+
+    let result=document.getElementById("resultText");
+
+    if(!result) return;
+
+    navigator.clipboard.writeText(result.innerText);
+
+    const toast=document.createElement("div");
+
+    toast.className="position-fixed top-0 end-0 m-4 alert alert-success shadow";
+
+    toast.style.zIndex="9999";
+
+    toast.innerHTML="<i class='bi bi-check-circle-fill'></i> Translation copied successfully";
+
+    document.body.appendChild(toast);
+
+    setTimeout(function(){
+
+        toast.remove();
+
+    },2000);
+
+}
+// =====================================
+// SHOW / HIDE EXAMPLES
+// =====================================
+
+function toggleExamples(){
+
+    let box=document.getElementById("examples");
+
+    if(box.style.display==="none" || box.style.display===""){
+
+        box.style.display="block";
+
+    }else{
+
+        box.style.display="none";
+
+    }
+
+}
+
+// =====================================
+// FILTER EXAMPLES
+// =====================================
+
+function filterExamples(){
+
+    let input=document.getElementById("searchBox").value.toLowerCase();
+
+    let options=document.getElementById("exampleList").options;
+
+    for(let i=0;i<options.length;i++){
+
+        let txt=options[i].text.toLowerCase();
+
+        options[i].style.display=txt.includes(input)?"":"none";
+
+    }
+
+}
+
+// =====================================
+// SELECT EXAMPLE
+// =====================================
+
+function fillInput(value){
+
+    document.getElementById("inputText").value=value;
+
+}
+
+// =====================================
+// CLEAR
+// =====================================
+
+document.addEventListener("DOMContentLoaded",function(){
+
+let clear=document.getElementById("clearBtn");
+
+if(clear){
+
+clear.onclick=function(){
+
+document.getElementById("inputText").value="";
+
+let result=document.getElementById("resultText");
+
+if(result){
+
+result.innerHTML="";
+
+}
+
+document.getElementById("loading").style.display="none";
+
+}
+
+}
+
+});
+
+// =====================================
+// ENTER KEY
+// =====================================
+
+document.addEventListener("DOMContentLoaded",function(){
+
+let input=document.getElementById("inputText");
+
+if(input){
+
+input.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+
+e.preventDefault();
+
+showLoading();
+
+document.getElementById("translateForm").submit();
+
+}
+
+});
+
+}
+
+});
+
+</script>
+
+<script>
+
+// =====================================
+// SPEECH INPUT
+// =====================================
+
+function startSpeech(){
+
+if(!('webkitSpeechRecognition' in window)){
+
+alert("Speech Recognition is not supported.");
+
+return;
+
+}
+
+sessionStorage.setItem("voiceInput","true");
+
+const recognition=new webkitSpeechRecognition();
+
+recognition.lang="en-US";
+
+recognition.start();
+
+recognition.onresult=function(event){
+
+let speech=event.results[0][0].transcript;
+
+document.getElementById("inputText").value=speech;
+
+showLoading();
+
+setTimeout(function(){
+
+document.getElementById("translateForm").submit();
+
+},400);
+
+};
+
+}
+
+// =====================================
+// VOICE OUTPUT
+// =====================================
+
+function speakOutput(text){
+
+if(!text)return;
+
+window.speechSynthesis.cancel();
+
+const speech=new SpeechSynthesisUtterance(text);
+
+speech.lang="en-US";
+
+speech.rate=0.9;
+
+window.speechSynthesis.speak(speech);
+
+}
+
+// =====================================
+// AUTO SPEAK AFTER TRANSLATION
+// =====================================
+
+window.onload=function(){
+
+let result=document.getElementById("resultText");
+
+let enabled=document.getElementById("voiceToggle");
+
+let voice=sessionStorage.getItem("voiceInput");
+
+if(result && enabled && enabled.checked && voice==="true"){
+
+let text=result.innerText.trim();
+
+if(text.length>0){
+
+setTimeout(function(){
+
+speakOutput(text);
+
+},400);
+
+}
+
+}
+
+sessionStorage.removeItem("voiceInput");
+
+}
+
+</script>
+
+</body>
+
+</html>

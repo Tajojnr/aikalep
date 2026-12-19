@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>School Profile | AI-KAELP</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f6f9;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+.summary-card{
+    color:white;
+    border-radius:15px;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between mb-4">
+
+<div>
+
+<h2>
+
+🏫 {{ school.school_name }}
+
+</h2>
+
+<p class="text-muted">
+
+AI-KAELP School Management
+
+</p>
+
+</div>
+
+<div>
+
+<a href="/schools" class="btn btn-secondary">
+
+⬅ Schools
+
+</a>
+
+<a href="/dashboard" class="btn btn-dark">
+
+🏠 Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= SCHOOL INFORMATION ================= -->
+
+<div class="card shadow mb-4">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+School Information
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3">
+
+<b>School Code</b><br>
+
+{{ school.school_code }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>LGEA</b><br>
+
+{{ school.lgea_name }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>LGEA Code</b><br>
+
+{{ school.lgea_code }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Senatorial Zone</b><br>
+
+{{ school.senatorial_zone }}
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<b>Status</b><br>
+
+{% if school.status=="Active" %}
+
+<span class="badge bg-success">
+
+Active
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Inactive
+
+</span>
+
+{% endif %}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Functional</b><br>
+
+{{ school.functional }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>IDP Occupied</b><br>
+
+{{ school.idp_occupied }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Military Occupied</b><br>
+
+{{ school.military_occupied }}
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<b>Head Teacher</b><br>
+
+{{ school.head_teacher or "Not Assigned" }}
+
+</div>
+
+<div class="col-md-6">
+
+<b>Phone</b><br>
+
+{{ school.phone or "Not Available" }}
+
+</div>
+
+</div>
+
+<hr>
+
+<b>Remarks</b>
+
+<div class="alert alert-light">
+
+{{ school.remarks or "No remarks available." }}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="row mb-4">
+
+<div class="col-md-2">
+
+<div class="card bg-primary summary-card">
+
+<div class="card-body text-center">
+
+<h2>{{ total_teachers }}</h2>
+
+Teachers
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="card bg-success summary-card">
+
+<div class="card-body text-center">
+
+<h2>{{ total_students }}</h2>
+
+Students
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="card bg-warning text-dark">
+
+<div class="card-body text-center">
+
+<h2>{{ total_lessons }}</h2>
+
+Lessons
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="card bg-info text-white">
+
+<div class="card-body text-center">
+
+<h2>{{ stories_completed }}</h2>
+
+Stories
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="card bg-secondary text-white">
+
+<div class="card-body text-center">
+
+<h2>{{ total_quizzes }}</h2>
+
+Quizzes
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="card bg-dark text-white">
+
+<div class="card-body text-center">
+
+<h2>{{ average_score }}%</h2>
+
+Performance
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+<h4>
+
+Quick Actions
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-3">
+
+<div class="col-md-3">
+
+<a href="/edit_school/{{ school.id }}" class="btn btn-warning w-100">
+
+✏ Edit School
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="#" class="btn btn-primary w-100">
+
+👨‍🏫 Teachers
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="#" class="btn btn-success w-100">
+
+👨‍🎓 Students
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="#" class="btn btn-info w-100">
+
+📚 Lessons
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

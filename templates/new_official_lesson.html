@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+New Official Lesson
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ===================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                📚 New Official English–Kanuri Lesson
+
+            </h2>
+
+            <p class="text-muted">
+
+                Create a new SUBEB official bilingual lesson.
+
+            </p>
+
+        </div>
+
+        <a href="/official_lessons"
+           class="btn btn-secondary">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Back
+
+        </a>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- FORM -->
+    <!-- ===================================================== -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <!-- Scheme of Work -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Scheme of Work
+
+                    </label>
+
+                    <select
+                        name="scheme_id"
+                        class="form-select"
+                        required>
+
+                        <option value="">-- Select Scheme of Work --</option>
+
+                        {% for s in schemes %}
+
+                        <option value="{{ s.id }}">
+
+                            {{ s.class_name }}
+
+                            | {{ s.term_name }}
+
+                            | Week {{ s.week_number }}
+
+                            | {{ s.subject_name }}
+
+                            | {{ s.topic_title }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- English Title -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        English Lesson Title
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="lesson_title"
+
+                        class="form-control"
+
+                        required>
+
+                </div>
+
+                <!-- Kanuri Title -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Kanuri Lesson Title
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="kanuri_title"
+
+                        class="form-control">
+
+                </div>
+
+                <!-- Pattern -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Learning Pattern
+
+                    </label>
+
+                    <select
+
+                        name="lesson_pattern"
+
+                        class="form-select"
+
+                        required>
+
+                        <option value="FOUNDATION">
+
+                            Foundation (Primary 1–2)
+
+                        </option>
+
+                        <option value="INTERMEDIATE">
+
+                            Intermediate (Primary 3–4)
+
+                        </option>
+
+                        <option value="ADVANCED">
+
+                            Advanced (Primary 5–6)
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Duration -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Duration (Minutes)
+
+                    </label>
+
+                    <input
+
+                        type="number"
+
+                        name="duration_minutes"
+
+                        class="form-control"
+
+                        value="35"
+
+                        min="5"
+
+                        max="120">
+
+                </div>
+
+                <!-- English Objectives -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        English Objectives
+
+                    </label>
+
+                    <textarea
+
+                        name="english_objectives"
+
+                        class="form-control"
+
+                        rows="4"></textarea>
+
+                </div>
+
+                <!-- Kanuri Objectives -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Kanuri Objectives
+
+                    </label>
+
+                    <textarea
+
+                        name="kanuri_objectives"
+
+                        class="form-control"
+
+                        rows="4"></textarea>
+
+                </div>
+
+                <!-- English Summary -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        English Summary
+
+                    </label>
+
+                    <textarea
+
+                        name="english_summary"
+
+                        class="form-control"
+
+                        rows="3"></textarea>
+
+                </div>
+
+                <!-- Kanuri Summary -->
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+
+                        Kanuri Summary
+
+                    </label>
+
+                    <textarea
+
+                        name="kanuri_summary"
+
+                        class="form-control"
+
+                        rows="3"></textarea>
+
+                </div>
+
+                <div class="d-flex justify-content-between">
+
+                    <a href="/official_lessons"
+                       class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        💾 Save Official Lesson
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

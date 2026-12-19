@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}School reports | AI-KAELP{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h2>School issue reports</h2>
+    <p>Raise and track operational issues reported by school staff.</p>
+</section>
+<div class="row g-4">
+    <div class="col-xl-4">
+        <section class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="h5 mb-3">Submit a report</h3>
+                <form method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    {% if session.get("role") in ("SUBEB", "LGEA") %}
+                    <label class="form-label" for="school_id">School</label>
+                    <select class="form-select mb-3" id="school_id" name="school_id" required>
+                        <option value="">Select a school</option>
+                        {% for school in schools %}<option value="{{ school.id }}">{{ school.school_name }}</option>{% endfor %}
+                    </select>
+                    {% else %}
+                    <div class="alert alert-light py-2">Report will be attached to your school.</div>
+                    {% endif %}
+                    <label class="form-label" for="category">Category</label>
+                    <select class="form-select mb-3" id="category" name="category" required>
+                        {% for category in categories %}<option value="{{ category }}">{{ category }}</option>{% endfor %}
+                    </select>
+                    <label class="form-label" for="severity">Priority</label>
+                    <select class="form-select mb-3" id="severity" name="severity" required>
+                        <option>Low</option><option>Medium</option><option>High</option><option>Urgent</option>
+                    </select>
+                    <label class="form-label" for="title">Issue title</label>
+                    <input class="form-control mb-3" id="title" name="title" maxlength="160" required>
+                    <label class="form-label" for="details">Details</label>
+                    <textarea class="form-control mb-3" id="details" name="details" rows="4" maxlength="3000" required></textarea>
+                    <button class="btn btn-success" type="submit">Submit report</button>
+                </form>
+            </div>
+        </section>
+    </div>
+    <div class="col-xl-8">
+        <section class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="p-4 pb-2"><h3 class="h5">Recent school reports</h3></div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Issue</th><th>School / LGEA</th><th>Reported by</th><th>Priority</th><th>Status</th></tr></thead>
+                        <tbody>
+                        {% for row in reports %}
+                            <tr>
+                                <td><strong>{{ row.title }}</strong><br><small>{{ row.category }} · {{ row.details }}</small></td>
+                                <td>{{ row.school_name }}<br><small class="text-muted">{{ row.lgea_name }}</small></td>
+                                <td>{{ row.reporter_name }}<br><small class="text-muted">{{ row.created_at }}</small></td>
+                                <td>{{ row.severity }}</td>
+                                <td>
+                                    <span class="badge text-bg-secondary">{{ row.status }}</span>
+                                    {% if can_manage %}
+                                    <form method="post" action="/school_issues/{{ row.id }}/status" class="mt-2">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                        <select class="form-select form-select-sm" name="status" aria-label="Update report status" onchange="this.form.submit()">
+                                            {% for status in ("Open", "In Progress", "Resolved", "Closed") %}
+                                            <option value="{{ status }}" {% if row.status == status %}selected{% endif %}>{{ status }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="text-muted p-4">No school reports have been filed.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

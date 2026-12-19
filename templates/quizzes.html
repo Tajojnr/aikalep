@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Questions</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2>❓ Quiz Questions</h2>
+
+    <a href="/add_quiz/{{ story_id }}"
+       class="btn btn-success">
+       ➕ Add Quiz
+    </a>
+
+    <a href="/stories"
+       class="btn btn-secondary">
+       📚 Stories
+    </a>
+
+    <a href="/dashboard"
+       class="btn btn-dark">
+       🏠 Dashboard
+    </a>
+
+    <br><br>
+
+    {% if quizzes %}
+
+        {% for quiz in quizzes %}
+
+        <div class="card mb-4 shadow">
+
+            <div class="card-body">
+
+                <h5>
+                    Question {{ loop.index }}
+                </h5>
+
+                <p>
+                    <strong>{{ quiz[2] }}</strong>
+                </p>
+
+                <ul class="list-group">
+
+                    <li class="list-group-item">
+                        A. {{ quiz[3] }}
+                    </li>
+
+                    <li class="list-group-item">
+                        B. {{ quiz[4] }}
+                    </li>
+
+                    <li class="list-group-item">
+                        C. {{ quiz[5] }}
+                    </li>
+
+                    <li class="list-group-item">
+                        D. {{ quiz[6] }}
+                    </li>
+
+                </ul>
+
+                <br>
+
+                <div class="alert alert-success">
+
+                    Correct Answer:
+                    <strong>{{ quiz[7] }}</strong>
+
+                </div>
+
+                <a href="/edit_quiz/{{ quiz[0] }}"
+                   class="btn btn-warning">
+                   ✏ Edit
+                </a>
+
+                <a href="/delete_quiz/{{ quiz[0] }}"
+                   class="btn btn-danger"
+                   onclick="return confirm('Delete this quiz question?')">
+                   🗑 Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-warning">
+            No quiz questions added yet.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

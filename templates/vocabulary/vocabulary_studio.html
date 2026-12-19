@@ -1,0 +1,291 @@
+{% extends "studio_base.html" %}
+
+{% set studio_title = "Vocabulary Studio" %}
+{% set studio_icon = "📚" %}
+{% set studio_description = "Create and manage bilingual English–Kanuri vocabulary." %}
+
+{% block studio_content %}
+
+<!-- ====================================================== -->
+<!-- DASHBOARD -->
+<!-- ====================================================== -->
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card border-primary shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6>Total Vocabulary</h6>
+
+                <h2 class="text-primary">
+
+                    {{ total_words }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card border-success shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6>Images</h6>
+
+                <h2 class="text-success">
+
+                    {{ total_images }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card border-warning shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6>Audio Files</h6>
+
+                <h2 class="text-warning">
+
+                    {{ total_audio }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- TOOLBAR -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h4>
+
+        Vocabulary Flashcards
+
+    </h4>
+
+    <a
+
+        href="/add_vocabulary/{{ section_id }}"
+
+        class="btn btn-success">
+
+        ➕ Add Vocabulary
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- VOCABULARY CARDS -->
+<!-- ====================================================== -->
+
+{% if vocabulary %}
+
+<div class="row">
+
+{% for word in vocabulary %}
+
+<div class="col-xl-4 col-lg-6 mb-4">
+
+<div class="card shadow h-100 border-success">
+
+    {% if word.file_path and word.media_type=="Image" %}
+
+    <img
+
+        src="/{{ word.file_path }}"
+
+        class="card-img-top"
+
+        style="height:220px;object-fit:cover;">
+
+    {% endif %}
+
+    <div class="card-header bg-success text-white">
+
+        <div class="d-flex justify-content-between">
+
+            <strong>
+
+                📚 Word {{ loop.index }}
+
+            </strong>
+
+            <span>
+
+                #{{ word.item_order }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <h4>
+
+            {{ word.english_text }}
+
+        </h4>
+
+        <hr>
+
+        <h5 class="text-primary">
+
+            {{ word.kanuri_text }}
+
+        </h5>
+
+        {% if word.pronunciation %}
+
+        <hr>
+
+        <strong>
+
+            Pronunciation
+
+        </strong>
+
+        <br>
+
+        {{ word.pronunciation }}
+
+        {% endif %}
+
+        {% if word.notes %}
+
+        <hr>
+
+        <strong>
+
+            Example
+
+        </strong>
+
+        <br>
+
+        {{ word.notes }}
+
+        {% endif %}
+
+        {% if word.media_type=="Audio" %}
+
+        <hr>
+
+        <audio controls class="w-100">
+
+            <source src="/{{ word.file_path }}">
+
+        </audio>
+
+        {% endif %}
+
+    </div>
+
+    <div class="card-footer">
+
+        <div class="row">
+
+            <div class="col-6 d-grid">
+
+                <a
+
+                    href="/edit_vocabulary/{{ word.id }}"
+
+                    class="btn btn-warning">
+
+                    ✏ Edit
+
+                </a>
+
+            </div>
+
+            <div class="col-6 d-grid">
+
+                <a
+
+                    href="/delete_vocabulary/{{ word.id }}"
+
+                    class="btn btn-danger"
+
+                    onclick="return confirm('Delete this vocabulary?')">
+
+                    🗑 Delete
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="card shadow">
+
+<div class="card-body text-center py-5">
+
+<i class="fas fa-book fa-4x text-success mb-3"></i>
+
+<h3>
+
+No Vocabulary Added
+
+</h3>
+
+<p class="text-muted">
+
+Start building the lesson vocabulary.
+
+</p>
+
+<a
+
+href="/add_vocabulary/{{ section_id }}"
+
+class="btn btn-success">
+
+➕ Create First Vocabulary
+
+</a>
+
+</div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

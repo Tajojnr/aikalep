@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Learning Progress Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+<div class="card shadow-lg">
+
+<div class="card-header bg-success text-white">
+
+<h2 class="mb-0">
+
+📈 Learning Progress Dashboard
+
+</h2>
+
+<small>
+
+Monitor pupils' learning progress across stories and quizzes.
+
+</small>
+
+</div>
+
+<div class="card-body">
+
+<div class="mb-4">
+
+<a href="/dashboard" class="btn btn-dark">
+
+🏠 Dashboard
+
+</a>
+
+<a href="/student_performance" class="btn btn-primary">
+
+📊 Performance
+
+</a>
+
+<a href="/results" class="btn btn-info">
+
+📝 Results
+
+</a>
+
+</div>
+
+<form method="GET">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<label class="form-label">
+
+School
+
+</label>
+
+<select name="school_id" class="form-select">
+
+<option value="">All Schools</option>
+
+{% for school in schools %}
+
+<option value="{{ school['id'] }}"
+{% if selected_school == school['id']|string %}
+selected
+{% endif %}>
+
+{{ school["school_name"] }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-3">
+
+<label class="form-label">
+
+Class
+
+</label>
+
+<select name="class_level" class="form-select">
+
+<option value="">All Classes</option>
+
+{% for cls in ["P1","P2","P3","P4","P5","P6"] %}
+
+<option value="{{ cls }}"
+{% if selected_class == cls %}
+selected
+{% endif %}>
+
+{{ cls }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-2">
+
+<label class="form-label">&nbsp;</label>
+
+<button class="btn btn-success w-100">
+
+Filter
+
+</button>
+
+</div>
+
+<div class="col-md-2">
+
+<label class="form-label">&nbsp;</label>
+
+<a href="/learning_progress"
+class="btn btn-secondary w-100">
+
+Reset
+
+</a>
+
+</div>
+
+</div>
+
+</form>
+
+<hr>
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card text-center border-success">
+
+<div class="card-body">
+
+<h3>👦</h3>
+
+<h4>{{ records|length }}</h4>
+
+<small>Total Pupils</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center border-primary">
+
+<div class="card-body">
+
+<h3>📚</h3>
+
+<h4>Stories</h4>
+
+<small>Reading Progress</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center border-info">
+
+<div class="card-body">
+
+<h3>📝</h3>
+
+<h4>Quizzes</h4>
+
+<small>Assessment Progress</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center border-warning">
+
+<div class="card-body">
+
+<h3>🎯</h3>
+
+<h4>AI Learning</h4>
+
+<small>Performance Tracking</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<table class="table table-hover table-bordered align-middle">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>#</th>
+
+<th>Admission No.</th>
+
+<th>Pupil</th>
+
+<th>School</th>
+
+<th>Class</th>
+
+<th>Stories</th>
+
+<th>Quizzes</th>
+
+<th>Average</th>
+
+<th>Learning Level</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for record in records %}
+
+<tr>
+
+<td>{{ loop.index }}</td>
+
+<td>{{ record["admission_number"] or "-" }}</td>
+
+<td><strong>{{ record["name"] }}</strong></td>
+
+<td>{{ record["school_name"] or "-" }}</td>
+
+<td>
+
+<span class="badge bg-info">
+
+{{ record["class_level"] }}
+
+</span>
+
+</td>
+
+<td>{{ record["stories_completed"] or 0 }}</td>
+
+<td>{{ record["quiz_attempts"] or 0 }}</td>
+
+<td>{{ record["average_score"] or 0 }}</td>
+
+<td>
+
+{% if (record["stories_completed"] or 0)==0 and (record["quiz_attempts"] or 0)==0 %}
+
+<span class="badge bg-secondary">
+
+Awaiting Learning
+
+</span>
+
+{% elif (record["stories_completed"] or 0)>=5 and (record["average_score"] or 0)>=70 %}
+
+<span class="badge bg-success">
+
+🌟 Excellent
+
+</span>
+
+{% elif (record["stories_completed"] or 0)>=2 and (record["average_score"] or 0)>=50 %}
+
+<span class="badge bg-primary">
+
+👍 Good Progress
+
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark">
+
+Needs Support
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% if records|length == 0 %}
+
+<tr>
+
+<td colspan="9" class="text-center text-muted">
+
+No learning progress records available.
+
+</td>
+
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card-footer">
+
+<div class="row text-center">
+
+<div class="col-md-3">
+
+<h5>👦 {{ records|length }}</h5>
+
+<small>Total Pupils</small>
+
+</div>
+
+<div class="col-md-3">
+
+<h5>📚</h5>
+
+<small>Story Tracking</small>
+
+</div>
+
+<div class="col-md-3">
+
+<h5>📝</h5>
+
+<small>Quiz Monitoring</small>
+
+</div>
+
+<div class="col-md-3">
+
+<h5>🤖</h5>
+
+<small>AI Learning Analytics</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

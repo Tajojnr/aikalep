@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<h3>Create LGEA Login</h3>
+
+</div>
+
+<div class="card-body">
+
+<h5>{{ lgea["lgea_name"] }}</h5>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Full Name</label>
+
+<input
+type="text"
+name="fullname"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Username</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+required>
+
+</div>
+
+<button class="btn btn-success">
+
+Create Login
+
+</button>
+
+<a href="/lgeas" class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<a href="/dashboard" class="btn btn-dark">
+    🏠 Dashboard
+</a>
+
+<a href="/" class="btn btn-primary">
+    🌐 Translator
+</a>
+
+<br><br>
+
+    <title>Stories Module</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">
+        📚 Stories Module
+    </h1>
+
+    <div class="text-center mb-4">
+
+        <a href="/add_story" class="btn btn-success">
+            ➕ Add New Story
+        </a>
+
+        <a href="/dashboard" class="btn btn-dark">
+            Dashboard
+        </a>
+
+    </div>
+
+    <div class="alert alert-info text-center">
+        Total Stories: {{ stories|length }}
+    </div>
+
+    <div class="card shadow p-4">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Class</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for story in stories %}
+
+                <tr>
+
+                    <td>{{ story[0] }}</td>
+                    <td>{{ story[1] }}</td>
+                    <td>{{ story[2] }}</td>
+                    <td>{{ story[3] }}</td>
+                    <td>{{ story[4] }}</td>
+
+                    <td>
+
+                        <a href="/story/{{ story[0] }}"
+                           class="btn btn-primary btn-sm">
+                            👁 View
+                        </a>
+
+                        <a href="/edit_story/{{ story[0] }}"
+                           class="btn btn-warning btn-sm">
+                            ✏ Edit
+                        </a>
+
+                        <a href="/delete_story/{{ story[0] }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this story?');">
+                            🗑 Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if alphabet %}
+
+Edit Alphabet Letter
+
+{% else %}
+
+Add Alphabet Letter
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ============================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                {% if alphabet %}
+
+                ✏ Edit Alphabet Letter
+
+                {% else %}
+
+                ➕ Add Alphabet Letter
+
+                {% endif %}
+
+            </h2>
+
+            <p class="text-muted">
+
+                English → Kanuri Alphabet Builder
+
+            </p>
+
+        </div>
+
+        <a
+
+            href="/alphabet_studio/{{ section_id }}"
+
+            class="btn btn-outline-secondary">
+
+            ← Back to Alphabet Studio
+
+        </a>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- FORM -->
+    <!-- ============================================== -->
+
+    <form
+
+        method="POST"
+
+        enctype="multipart/form-data">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+
+                Alphabet Information
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <!-- English -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="fw-bold">
+
+                            English Letter
+
+                        </label>
+
+                        <input
+
+                            type="text"
+
+                            name="english_text"
+
+                            class="form-control form-control-lg"
+
+                            maxlength="5"
+
+                            placeholder="Example: A"
+
+                            required
+
+                            value="{{ alphabet.english_text if alphabet else '' }}">
+
+                    </div>
+
+                    <!-- Kanuri -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="fw-bold">
+
+                            Kanuri
+
+                        </label>
+
+                        <input
+
+                            type="text"
+
+                            name="kanuri_text"
+
+                            class="form-control form-control-lg"
+
+                            required
+
+                            value="{{ alphabet.kanuri_text if alphabet else '' }}">
+
+                    </div>
+
+                </div>
+
+                <!-- Pronunciation -->
+
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+
+                        Pronunciation
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="pronunciation"
+
+                        class="form-control"
+
+                        placeholder="Optional"
+
+                        value="{{ alphabet.pronunciation if alphabet else '' }}">
+
+                </div>
+
+                <!-- Media -->
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="fw-bold">
+
+                            🖼 Alphabet Image
+
+                        </label>
+
+                        <input
+
+                            type="file"
+
+                            name="image"
+
+                            class="form-control"
+
+                            accept="image/*">
+
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="fw-bold">
+
+                            🔊 Alphabet Audio
+
+                        </label>
+
+                        <input
+
+                            type="file"
+
+                            name="audio"
+
+                            class="form-control"
+
+                            accept="audio/*">
+
+                    </div>
+
+                </div>
+
+                <!-- Notes -->
+
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+
+                        Teacher Notes
+
+                    </label>
+
+                    <textarea
+
+                        name="notes"
+
+                        rows="4"
+
+                        class="form-control">{{ alphabet.notes if alphabet else "" }}</textarea>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+
+                <div class="d-flex justify-content-between">
+
+                    <a
+
+                        href="/alphabet_studio/{{ section_id }}"
+
+                        class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                    <button
+
+                        class="btn btn-success">
+
+                        💾 Save Alphabet Letter
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

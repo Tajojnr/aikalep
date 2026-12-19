@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if shape %}
+
+Edit Shape
+
+{% else %}
+
+Add Shape
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- PAGE HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            ⬜
+
+            {% if shape %}
+
+                Edit Shape
+
+            {% else %}
+
+                Add Shape
+
+            {% endif %}
+
+        </h2>
+
+        <p class="text-muted">
+
+            Build the English → Kanuri Shape Lesson.
+
+        </p>
+
+    </div>
+
+    <a
+
+        href="/shapes_studio/{{ section_id }}"
+
+        class="btn btn-outline-secondary">
+
+        ← Back to Shapes Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- FORM -->
+<!-- ====================================================== -->
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white">
+
+        Shape Information
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        English Shape
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="english_text"
+
+                        class="form-control"
+
+                        required
+
+                        value="{{ shape.english_text if shape else '' }}">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Kanuri Shape
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="kanuri_text"
+
+                        class="form-control"
+
+                        required
+
+                        value="{{ shape.kanuri_text if shape else '' }}">
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Pronunciation
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="pronunciation"
+
+                        class="form-control"
+
+                        value="{{ shape.pronunciation if shape else '' }}">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Example Sentence
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="example_sentence"
+
+                        class="form-control"
+
+                        value="{{ shape.notes if shape else '' }}">
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Shape Image
+
+                    </label>
+
+                    <input
+
+                        type="file"
+
+                        name="image"
+
+                        accept="image/*"
+
+                        class="form-control">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Shape Audio
+
+                    </label>
+
+                    <input
+
+                        type="file"
+
+                        name="audio"
+
+                        accept="audio/*"
+
+                        class="form-control">
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+
+                <a
+
+                    href="/shapes_studio/{{ section_id }}"
+
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+                <button
+
+                    type="submit"
+
+                    class="btn btn-success">
+
+                    💾
+
+                    {% if shape %}
+
+                        Update Shape
+
+                    {% else %}
+
+                        Save Shape
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}Add Academic Term{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold text-success mb-1">
+            <i class="bi bi-calendar-plus"></i>
+            Add Academic Term
+        </h2>
+
+        <p class="text-muted mb-0">
+            Create a new academic term under an academic session.
+        </p>
+
+    </div>
+
+    <a href="/academic_terms" class="btn btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Back
+
+    </a>
+
+</div>
+
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-9">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-calendar2-week"></i>
+
+                    Academic Term Information
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            Academic Session
+
+                        </label>
+
+                        <select
+                            name="session_id"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                -- Select Academic Session --
+                            </option>
+
+                            {% for session in sessions %}
+
+                                <option value="{{ session.id }}">
+
+                                    {{ session.session_name }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            Academic Term
+
+                        </label>
+
+                        <select
+                            name="term_name"
+                            class="form-select"
+                            required>
+
+                            <option value="">-- Select Term --</option>
+
+                            <option>First Term</option>
+
+                            <option>Second Term</option>
+
+                            <option>Third Term</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-bold">
+
+                                    Opening Date
+
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="opening_date"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-bold">
+
+                                    Closing Date
+
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="closing_date"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-bold">
+
+                                    Midterm Start
+
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="midterm_start"
+                                    class="form-control">
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-bold">
+
+                                    Midterm End
+
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="midterm_end"
+                                    class="form-control">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-bold">
+
+                                    Examination Start
+
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="exam_start"
+                                    class="form-control">
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-bold">
+
+                                    Examination End
+
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="exam_end"
+                                    class="form-control">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+                    <div class="d-flex justify-content-end gap-2">
+
+                        <a
+                            href="/academic_terms"
+                            class="btn btn-secondary">
+
+                            <i class="bi bi-x-circle"></i>
+
+                            Cancel
+
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn-success">
+
+                            <i class="bi bi-save"></i>
+
+                            Save Academic Term
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

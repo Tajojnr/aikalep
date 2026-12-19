@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Teacher Management
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ============================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold text-success">
+
+                <i class="bi bi-person-workspace"></i>
+
+                Teacher Management
+
+            </h2>
+
+            <small class="text-muted">
+
+                Register, manage and monitor teachers across AI-KAELP
+
+            </small>
+
+        </div>
+
+        <div>
+
+            <a href="/add_teacher"
+               class="btn btn-success">
+
+                <i class="bi bi-person-plus-fill"></i>
+
+                Register Teacher
+
+            </a>
+
+        </div>
+
+    </div>
+<!-- ============================================= -->
+<!-- SUMMARY -->
+<!-- ============================================= -->
+
+<div class="row mb-4">
+
+    <div class="col-lg-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-people-fill display-5 text-primary"></i>
+
+                <h3 class="mt-2">
+
+                    {{ teachers|length }}
+
+                </h3>
+
+                <small>Total Teachers</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-person-check-fill display-5 text-success"></i>
+
+                <h3 class="mt-2">
+
+                    {{ teachers|selectattr("status","equalto","Active")|list|length }}
+
+                </h3>
+
+                <small>Active</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-arrow-left-right display-5 text-warning"></i>
+
+                <h3 class="mt-2">
+
+                    {{ teachers|selectattr("status","equalto","Transferred")|list|length }}
+
+                </h3>
+
+                <small>Transferred</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-person-x-fill display-5 text-danger"></i>
+
+                <h3 class="mt-2">
+
+                    {{ teachers|selectattr("status","equalto","Inactive")|list|length }}
+
+                </h3>
+
+                <small>Inactive</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ============================================= -->
+<!-- SEARCH -->
+<!-- ============================================= -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-8">
+
+                <input
+
+                    type="text"
+
+                    id="teacherSearch"
+
+                    class="form-control"
+
+                    placeholder="Search by name, staff number or phone">
+
+            </div>
+
+            <div class="col-md-4 text-end">
+
+                <a href="/add_teacher"
+
+                   class="btn btn-success">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    Add Teacher
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="table-responsive">
+
+<table class="table table-hover align-middle" id="teacherTable">
+
+    <thead class="table-success">
+
+        <tr>
+
+            <th width="70">Photo</th>
+
+            <th>Staff No</th>
+
+            <th>Teacher</th>
+
+            <th>School</th>
+
+            <th>LGEA</th>
+
+            <th>Qualification</th>
+
+            <th>Phone</th>
+
+            <th>Status</th>
+
+            <th width="230">Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% if teachers %}
+
+            {% for teacher in teachers %}
+
+            <tr>
+
+                <!-- ================= PHOTO ================= -->
+
+<td>
+
+    {% if teacher.photo and teacher.photo != "default_teacher.png" %}
+
+        <img
+
+            src="{{ url_for('static', filename='uploads/teachers/' + teacher.photo) }}"
+
+            class="rounded-circle border shadow-sm"
+
+            width="50"
+
+            height="50"
+
+            style="object-fit:cover;">
+
+    {% else %}
+
+        <img
+
+            src="{{ url_for('static', filename='images/default_teacher.png') }}"
+
+            class="rounded-circle border shadow-sm"
+
+            width="50"
+
+            height="50"
+
+            style="object-fit:cover;">
+
+    {% endif %}
+
+</td>
+                <!-- ================= STAFF ================= -->
+
+                <td>
+
+                    <strong>
+
+                        {{ teacher.staff_number }}
+
+                    </strong>
+
+                </td>
+
+                <!-- ================= NAME ================= -->
+
+                <td>
+
+                    <strong>
+
+                        {{ teacher.fullname }}
+
+                    </strong>
+
+                </td>
+
+                <!-- ================= SCHOOL ================= -->
+
+                <td>
+
+                    {{ teacher.school_name }}
+
+                </td>
+
+                <!-- ================= LGEA ================= -->
+
+                <td>
+
+                    {{ teacher.lgea_name }}
+
+                </td>
+
+                <!-- ================= QUALIFICATION ================= -->
+
+                <td>
+
+                    {{ teacher.qualification }}
+
+                </td>
+
+                <!-- ================= PHONE ================= -->
+
+                <td>
+
+                    {{ teacher.phone }}
+
+                </td>
+
+                <!-- ================= STATUS ================= -->
+
+                <td>
+
+                    {% if teacher.status == "Active" %}
+
+                        <span class="badge bg-success">
+
+                            Active
+
+                        </span>
+
+                    {% elif teacher.status == "Inactive" %}
+
+                        <span class="badge bg-secondary">
+
+                            Inactive
+
+                        </span>
+
+                    {% elif teacher.status == "Transferred" %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            Transferred
+
+                        </span>
+
+                    {% elif teacher.status == "Suspended" %}
+
+                        <span class="badge bg-danger">
+
+                            Suspended
+
+                        </span>
+
+                    {% elif teacher.status == "Retired" %}
+
+                        <span class="badge bg-dark">
+
+                            Retired
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <!-- ================= ACTIONS ================= -->
+
+                <td>
+
+                    <div class="btn-group btn-group-sm">
+
+                        <a
+
+                            href="/teacher_profile/{{ teacher.id }}"
+
+                            class="btn btn-primary"
+
+                            title="Profile">
+
+                            <i class="bi bi-eye-fill"></i>
+
+                        </a>
+
+                        <a
+
+                            href="/edit_teacher/{{ teacher.id }}"
+
+                            class="btn btn-warning"
+
+                            title="Edit">
+
+                            <i class="bi bi-pencil-fill"></i>
+
+                        </a>
+
+                        {% if teacher.status == "Active" %}
+
+                        <a
+
+                            href="/toggle_teacher_status/{{ teacher.id }}"
+
+                            class="btn btn-danger"
+
+                            title="Deactivate"
+
+                            onclick="return confirm('Deactivate this teacher?')">
+
+                            <i class="bi bi-person-x-fill"></i>
+
+                        </a>
+
+                        {% else %}
+
+                        <a
+
+                            href="/toggle_teacher_status/{{ teacher.id }}"
+
+                            class="btn btn-success"
+
+                            title="Activate"
+
+                            onclick="return confirm('Activate this teacher?')">
+
+                            <i class="bi bi-person-check-fill"></i>
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="9" class="text-center text-muted py-5">
+
+                <i class="bi bi-person-x display-4"></i>
+
+                <br><br>
+
+                No teachers have been registered yet.
+
+                <br><br>
+
+                <a href="/add_teacher"
+
+                   class="btn btn-success">
+
+                    <i class="bi bi-person-plus-fill"></i>
+
+                    Register First Teacher
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endif %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchBox = document.getElementById("teacherSearch");
+
+    const table = document.getElementById("teacherTable");
+
+    if (!searchBox || !table) return;
+
+    searchBox.addEventListener("keyup", function () {
+
+        const value = this.value.toLowerCase().trim();
+
+        const rows = table.querySelectorAll("tbody tr");
+
+        rows.forEach(function (row) {
+
+            if (row.innerText.toLowerCase().includes(value)) {
+
+                row.style.display = "";
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

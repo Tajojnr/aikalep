@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}
+Select Class
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ===================================================== -->
+<!-- HEADER -->
+<!-- ===================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            🏫 Select Class
+
+        </h2>
+
+        <p class="text-muted">
+
+            {{ class_level.class_name }} - Stream {{ stream.stream_name }}
+
+        </p>
+
+    </div>
+
+    <a
+        href="/select_stream/{{ quiz.id }}/{{ class_level.id }}"
+        class="btn btn-outline-secondary">
+
+        ← Back
+
+    </a>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- CLASS INFORMATION -->
+<!-- ===================================================== -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Selected Level
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-6">
+
+                <h6 class="text-muted">
+
+                    Class Level
+
+                </h6>
+
+                <h3>
+
+                    {{ class_level.class_name }}
+
+                </h3>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h6 class="text-muted">
+
+                    Stream
+
+                </h6>
+
+                <h3>
+
+                    {{ stream.stream_name }}
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- AVAILABLE CLASSES -->
+<!-- ===================================================== -->
+
+{% if classes %}
+
+<div class="row">
+
+{% for cls in classes %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-header bg-success text-white">
+
+<h4 class="mb-0">
+
+{{ cls.class_name }}{{ cls.stream_name }}
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+<strong>Capacity:</strong>
+
+{{ cls.capacity }}
+
+</p>
+
+<p>
+
+<strong>Status:</strong>
+
+{{ cls.status }}
+
+</p>
+
+</div>
+
+<div class="card-footer">
+
+<div class="d-grid">
+
+<a
+
+href="/select_pupil/{{ quiz.id }}/{{ cls.id }}"
+
+class="btn btn-primary">
+
+👨‍🎓 Select Pupils
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning text-center p-5">
+
+<h3>
+
+No Classes Created Yet
+
+</h3>
+
+<p>
+
+Create classes first before starting assessments.
+
+</p>
+
+<a
+
+href="/classes"
+
+class="btn btn-primary mt-3">
+
+🏫 Create Classes
+
+</a>
+
+</div>
+
+{% endif %}
+
+<!-- ===================================================== -->
+<!-- WORKFLOW -->
+<!-- ===================================================== -->
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-dark text-white">
+
+Assessment Workflow
+
+</div>
+
+<div class="card-body">
+
+<div class="row text-center">
+
+<div class="col">
+
+Quiz
+
+<br>
+
+⬇
+
+</div>
+
+<div class="col">
+
+Class Level
+
+<br>
+
+⬇
+
+</div>
+
+<div class="col">
+
+Stream
+
+<br>
+
+⬇
+
+</div>
+
+<div class="col">
+
+Class
+
+<br>
+
+⬇
+
+</div>
+
+<div class="col">
+
+Pupil
+
+<br>
+
+⬇
+
+</div>
+
+<div class="col">
+
+Assessment
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

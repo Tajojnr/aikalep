@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Request leave | AI-KAELP{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h2>Leave requests</h2>
+    <p>Submit a request and track its approval status.</p>
+</section>
+<div class="row g-4">
+    <div class="col-xl-5">
+        <section class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="h5 mb-3">New request</h3>
+                <form method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <label class="form-label" for="leave_type">Leave type</label>
+                    <select class="form-select mb-3" id="leave_type" name="leave_type" required>
+                        {% for leave_type in leave_types %}<option value="{{ leave_type }}">{{ leave_type }}</option>{% endfor %}
+                    </select>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3"><label class="form-label" for="start_date">Start date</label><input class="form-control" id="start_date" name="start_date" type="date" required></div>
+                        <div class="col-sm-6 mb-3"><label class="form-label" for="end_date">End date</label><input class="form-control" id="end_date" name="end_date" type="date" required></div>
+                    </div>
+                    <label class="form-label" for="reason">Reason</label>
+                    <textarea class="form-control mb-3" id="reason" name="reason" rows="4" maxlength="1000" required></textarea>
+                    <button class="btn btn-success" type="submit">Submit request</button>
+                </form>
+            </div>
+        </section>
+    </div>
+    <div class="col-xl-7">
+        <section class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="p-4 pb-2"><h3 class="h5">My requests</h3></div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Type</th><th>Dates</th><th>Status</th><th>Remarks</th></tr></thead>
+                        <tbody>
+                        {% for row in requests %}
+                            <tr><td>{{ row.leave_type }}</td><td>{{ row.start_date }} – {{ row.end_date }}</td><td><span class="badge text-bg-secondary">{{ row.status }}</span></td><td>{{ row.remarks or "—" }}</td></tr>
+                        {% else %}
+                            <tr><td colspan="4" class="text-muted p-4">No leave requests submitted.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

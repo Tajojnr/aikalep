@@ -1,0 +1,760 @@
+{% extends "base.html" %}
+
+{% block title %}Register Teacher{% endblock %}
+
+{% block content %}
+<div class="alert alert-warning">
+    Current Role: {{ session["role"] }}
+</div>
+
+<div class="container-fluid">
+
+    <!-- ============================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold text-success">
+
+                <i class="bi bi-person-plus-fill"></i>
+
+                Register New Teacher
+
+            </h2>
+
+            <small class="text-muted">
+
+                AI-KAELP Teacher Registration
+
+            </small>
+
+        </div>
+
+        <a href="/teachers" class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to Teachers
+
+        </a>
+
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <!-- ================================================= -->
+        <!-- PERSONAL INFORMATION -->
+        <!-- ================================================= -->
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-person-fill"></i>
+
+                    Personal Information
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-3 text-center">
+
+    <img
+
+        id="photoPreview"
+
+        src="{{ url_for('static', filename='images/default_teacher.png') }}"
+
+        class="rounded-circle border shadow"
+
+        width="180"
+
+        height="180"
+
+        style="object-fit:cover;">
+
+    <br><br>
+
+    <!-- Upload -->
+
+    <input
+
+        type="file"
+
+        id="photo"
+
+        name="photo"
+
+        class="form-control"
+
+        accept="image/*">
+
+    <br>
+
+    <!-- Camera -->
+
+    <button
+
+        type="button"
+
+        id="openCamera"
+
+        class="btn btn-primary w-100 mb-2">
+
+        <i class="bi bi-camera-fill"></i>
+
+        Open Camera
+
+    </button>
+
+    <button
+
+        type="button"
+
+        id="capturePhoto"
+
+        class="btn btn-success w-100 mb-2"
+
+        style="display:none;">
+
+        <i class="bi bi-camera"></i>
+
+        Capture Photo
+
+    </button>
+
+    <button
+
+        type="button"
+
+        id="removePhoto"
+
+        class="btn btn-danger w-100">
+
+        <i class="bi bi-trash-fill"></i>
+
+        Remove Photo
+
+    </button>
+
+    <!-- Hidden camera image -->
+
+    <input
+
+        type="hidden"
+
+        name="camera_image"
+
+        id="camera_image">
+
+</div>
+
+<div class="col-md-12 mt-3 text-center">
+
+    <video
+
+        id="camera"
+
+        width="320"
+
+        height="240"
+
+        autoplay
+
+        style="display:none;border-radius:10px;">
+
+    </video>
+
+    <canvas
+
+        id="canvas"
+
+        width="320"
+
+        height="240"
+
+        style="display:none;">
+
+    </canvas>
+
+</div>
+
+                    <div class="col-md-9">
+
+                        <div class="row">
+
+                            <div class="col-md-8 mb-3">
+
+                                <label class="form-label">
+
+                                    Full Name
+
+                                </label>
+
+                                <input
+
+                                    type="text"
+
+                                    name="fullname"
+
+                                    class="form-control"
+
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+
+                                    Gender
+
+                                </label>
+
+                                <select
+
+                                    name="gender"
+
+                                    class="form-select"
+
+                                    required>
+
+                                    <option value="">Select</option>
+
+                                    <option>Male</option>
+
+                                    <option>Female</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+
+                                    Date of Birth
+
+                                </label>
+
+                                <input
+
+                                    type="date"
+
+                                    name="date_of_birth"
+
+                                    class="form-control">
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+
+                                    Phone
+
+                                </label>
+
+                                <input
+
+                                    type="tel"
+
+                                    name="phone"
+
+                                    class="form-control"
+
+                                    maxlength="15">
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+
+                                    Email
+
+                                </label>
+
+                                <input
+
+                                    type="email"
+
+                                    name="email"
+
+                                    class="form-control">
+
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+
+                                <label class="form-label">
+
+                                    Residential Address
+
+                                </label>
+
+                                <textarea
+
+                                    name="address"
+
+                                    class="form-control"
+
+                                    rows="2"></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- EMPLOYMENT -->
+        <!-- ================================================= -->
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-briefcase-fill"></i>
+
+                    Employment Information
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+
+                            Qualification
+
+                        </label>
+
+                        <select
+
+                            name="qualification"
+
+                            class="form-select"
+
+                            required>
+
+                            <option value="">
+
+                                Select Qualification
+
+                            </option>
+
+                            <option>NCE</option>
+                            <option>B.Ed</option>
+                            <option>B.Sc</option>
+                            <option>B.Sc.Ed</option>
+                            <option>B.A</option>
+                            <option>B.A.Ed</option>
+                            <option>PGDE</option>
+                            <option>HND</option>
+                            <option>M.Ed</option>
+                            <option>M.Sc</option>
+                            <option>M.Tech</option>
+                            <option>PhD</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+
+                            Employment Type
+
+                        </label>
+
+                        <select
+
+                            name="employment_type"
+
+                            class="form-select"
+
+                            required>
+
+                            <option>Permanent</option>
+
+                            <option>Contract</option>
+
+                            <option>Volunteer</option>
+
+                            <option>NYSC</option>
+
+                            <option>Temporary</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+
+                            Employment Date
+
+                        </label>
+
+                        <input
+
+                            type="date"
+
+                            name="employment_date"
+
+                            class="form-control">
+
+                    </div>
+
+{% if session["role"] != "HEADTEACHER" %}
+
+<div class="col-md-6 mb-3">
+
+    <label class="form-label">
+
+        School
+
+    </label>
+
+    <select
+
+        name="school_id"
+
+        class="form-select"
+
+        required>
+
+        <option value="">Select School</option>
+
+        {% for school in schools %}
+
+        <option value="{{ school.id }}">
+
+            {{ school.school_name }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+</div>
+
+{% else %}
+
+<div class="col-md-6 mb-3">
+
+    <label class="form-label">
+
+        School</label>
+
+    <input
+
+        type="text"
+
+        class="form-control"
+
+        value="Automatically assigned to your school"
+
+        readonly>
+
+</div>
+
+{% endif %}                   
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Employment Status
+
+                        </label>
+
+                        <select
+
+                            name="status"
+
+                            class="form-select">
+
+                            <option>Active</option>
+
+                            <option>Inactive</option>
+
+                            <option>Transferred</option>
+
+                            <option>Suspended</option>
+
+                            <option>Retired</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- SYSTEM ACCOUNT -->
+        <!-- ================================================= -->
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-info text-white">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+
+                    System Account
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-info mb-0">
+
+                    <h6 class="fw-bold">
+
+                        Automatic Account Creation
+
+                    </h6>
+
+                    <hr>
+
+                    <p>
+
+                        <strong>Staff Number:</strong>
+
+                        Generated Automatically
+
+                    </p>
+
+                    <p>
+
+                        <strong>Username:</strong>
+
+                        Same as Staff Number
+
+                    </p>
+
+                    <p>
+
+                        <strong>Password:</strong>
+
+                        <span class="badge bg-danger">
+
+                            123456
+
+                        </span>
+
+                    </p>
+
+                    <p class="mb-0">
+
+                        <strong>Role:</strong>
+
+                        Teacher
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- BUTTONS -->
+        <!-- ================================================= -->
+
+        <div class="text-end mb-5">
+
+            <a
+
+                href="/teachers"
+
+                class="btn btn-secondary">
+
+                <i class="bi bi-x-circle"></i>
+
+                Cancel
+
+            </a>
+
+            <button
+
+                type="submit"
+
+                class="btn btn-success">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                Register Teacher
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+const fileInput = document.getElementById("photo");
+
+const preview = document.getElementById("photoPreview");
+
+const camera = document.getElementById("camera");
+
+const canvas = document.getElementById("canvas");
+
+const openCameraBtn = document.getElementById("openCamera");
+
+const captureBtn = document.getElementById("capturePhoto");
+
+const removeBtn = document.getElementById("removePhoto");
+
+const hiddenImage = document.getElementById("camera_image");
+
+let stream = null;
+
+// ===========================================
+// IMAGE PREVIEW AFTER FILE UPLOAD
+// ===========================================
+
+fileInput.addEventListener("change", function () {
+
+    if (this.files && this.files[0]) {
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            preview.src = e.target.result;
+
+        };
+
+        reader.readAsDataURL(this.files[0]);
+
+    }
+
+});
+
+// ===========================================
+// OPEN CAMERA
+// ===========================================
+
+openCameraBtn.addEventListener("click", async function () {
+
+    try {
+
+        stream = await navigator.mediaDevices.getUserMedia({
+
+            video: true
+
+        });
+
+        camera.srcObject = stream;
+
+        camera.style.display = "block";
+
+        captureBtn.style.display = "block";
+
+    }
+
+    catch(err){
+
+        alert("Unable to access camera.");
+
+        console.log(err);
+
+    }
+
+});
+
+// ===========================================
+// CAPTURE PHOTO
+// ===========================================
+
+captureBtn.addEventListener("click", function () {
+
+    const context = canvas.getContext("2d");
+
+    context.drawImage(
+
+        camera,
+
+        0,
+
+        0,
+
+        canvas.width,
+
+        canvas.height
+
+    );
+
+    const imageData = canvas.toDataURL("image/png");
+
+    preview.src = imageData;
+
+    hiddenImage.value = imageData;
+
+    // Stop Camera
+
+    stream.getTracks().forEach(track => track.stop());
+
+    camera.style.display = "none";
+
+    captureBtn.style.display = "none";
+
+});
+
+// ===========================================
+// REMOVE PHOTO
+// ===========================================
+
+removeBtn.addEventListener("click", function(){
+
+    preview.src="/static/images/default_teacher.png";
+
+    hiddenImage.value="";
+
+    fileInput.value="";
+
+});
+</script>
+{% endblock %}

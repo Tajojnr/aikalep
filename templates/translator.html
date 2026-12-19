@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}Kanuri Translator | AI-KAELP{% endblock %}
+
+{% block content %}
+<section class="translator-hero">
+    <div class="translator-hero-copy">
+        <span class="workspace-eyebrow"><i class="bi bi-translate"></i> English to Kanuri</span>
+        <h2>Make classroom language clearer.</h2>
+        <p>Translate a word or phrase, then practise using it in class.</p>
+    </div>
+    <span class="translator-hero-icon" aria-hidden="true"><i class="bi bi-chat-left-dots-fill"></i></span>
+</section>
+
+<div class="translator-workspace">
+    <section class="translator-panel" aria-labelledby="translator-input-title">
+        <div class="translator-panel-head">
+            <div class="translator-language">
+                <span class="translator-lang-icon"><i class="bi bi-globe2"></i></span>
+                <div>
+                    <h3 id="translator-input-title">English</h3>
+                    <p>Enter a word or classroom phrase</p>
+                </div>
+            </div>
+            <span class="translator-language-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            <div class="translator-language">
+                <span class="translator-lang-icon"><i class="bi bi-chat-dots"></i></span>
+                <div>
+                    <h3>Kanuri</h3>
+                    <p>Translation</p>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST" id="translateForm">
+            <label class="workspace-label" for="inputText">Text to translate</label>
+            <textarea
+                id="inputText"
+                name="text"
+                class="translator-entry"
+                rows="4"
+                placeholder="Try “Good morning”"
+                maxlength="1000"
+                required>{{ translator_text }}</textarea>
+
+            <div class="translator-utility-row">
+                <div class="translator-utility-actions">
+                    <button class="workspace-button" type="button" onclick="startSpeech()">
+                        <i class="bi bi-mic"></i> Speak
+                    </button>
+                    <button class="workspace-button" type="button" id="examplesToggle" aria-expanded="false" onclick="toggleExamples()">
+                        <i class="bi bi-journals"></i> Browse examples
+                    </button>
+                </div>
+                <label class="translator-voice-toggle" for="voiceToggle">
+                    <input type="checkbox" id="voiceToggle" checked>
+                    Read result aloud after speech input
+                </label>
+            </div>
+
+            <div class="translator-examples" id="examples">
+                <label class="workspace-label" for="searchBox">Find an example phrase</label>
+                <input type="search" id="searchBox" class="form-control mb-2" placeholder="Search examples…" oninput="filterExamples()">
+                <select id="exampleList" class="form-select" size="5" onchange="fillInput(this.value)" aria-label="Example phrases">
+                    {% for e in examples %}
+                    <option value="{{ e }}">{{ e }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="translator-practice" aria-label="Quick practice phrases">
+                <strong>Quick practice</strong>
+                <button class="translator-chip" type="button" onclick="fillInput('Good morning')">Good morning</button>
+                <button class="translator-chip" type="button" onclick="fillInput('Stand up')">Stand up</button>
+                <button class="translator-chip" type="button" onclick="fillInput('Open your book')">Open your book</button>
+                <button class="translator-chip" type="button" onclick="fillInput('Thank you')">Thank you</button>
+            </div>
+
+            <div class="workspace-actions">
+                <button class="workspace-button" type="button" id="clearBtn"><i class="bi bi-eraser"></i> Clear</button>
+                <button class="workspace-button primary" type="submit"><i class="bi bi-translate"></i> Translate</button>
+            </div>
+            <div class="translator-loading" id="loading" role="status" aria-live="polite">
+                <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                Translating your phrase…
+            </div>
+        </form>
+    </section>
+
+    <section class="translator-panel output" aria-labelledby="translator-output-title">
+        <div class="translator-panel-head">
+            <div class="translator-language">
+                <span class="translator-lang-icon"><i class="bi bi-stars"></i></span>
+                <div>
+                    <h3 id="translator-output-title">Kanuri translation</h3>
+                    <p>Review and practise the result</p>
+                </div>
+            </div>
+            <span class="badge rounded-pill {% if result %}text-bg-success{% else %}text-bg-light{% endif %}" id="statusBadge">
+                {% if result %}Translated{% else %}Ready{% endif %}
+            </span>
+        </div>
+
+        {% if result %}
+        <div class="translator-result" id="resultText" aria-live="polite">{{ result }}</div>
+        {% else %}
+        <div class="translator-result empty" id="resultText">
+            <i class="bi bi-chat-square-text"></i>
+            <strong>Your translation will appear here</strong>
+            <span>Enter an English phrase and select Translate.</span>
+        </div>
+        {% endif %}
+
+        <div class="translator-result-actions">
+            <button type="button" class="workspace-button" id="copyButton" onclick="copyText()" {% if not result %}disabled{% endif %}>
+                <i class="bi bi-clipboard"></i> Copy
+            </button>
+            <button type="button" class="workspace-button" id="listenButton" onclick="speakOutput()" {% if not result %}disabled{% endif %}>
+                <i class="bi bi-volume-up"></i> Listen
+            </button>
+        </div>
+        <p class="translator-copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+        <p class="workspace-notice mb-0">
+            <i class="bi bi-lightbulb"></i>
+            Use translated phrases alongside classroom context and teacher guidance.
+        </p>
+    </section>
+</div>
+
+<script>
+function showLoading() {
+    var loading = document.getElementById("loading");
+    var badge = document.getElementById("statusBadge");
+    loading.style.display = "flex";
+    badge.textContent = "Translating";
+    badge.className = "badge rounded-pill text-bg-warning";
+}
+
+function toggleExamples() {
+    var box = document.getElementById("examples");
+    var button = document.getElementById("examplesToggle");
+    var opening = box.style.display === "none" || box.style.display === "";
+    box.style.display = opening ? "block" : "none";
+    button.setAttribute("aria-expanded", opening ? "true" : "false");
+}
+
+function filterExamples() {
+    var query = document.getElementById("searchBox").value.toLowerCase();
+    var options = document.getElementById("exampleList").options;
+    for (var i = 0; i < options.length; i++) {
+        options[i].hidden = !options[i].text.toLowerCase().includes(query);
+    }
+}
+
+function fillInput(value) {
+    var input = document.getElementById("inputText");
+    input.value = value;
+    input.focus();
+}
+
+function copyText() {
+    var result = document.getElementById("resultText");
+    var text = result ? result.innerText.trim() : "";
+    if (!text || result.classList.contains("empty")) return;
+
+    function showCopied() {
+        var button = document.getElementById("copyButton");
+        button.innerHTML = '<i class="bi bi-check2"></i> Copied';
+        window.setTimeout(function () {
+            button.innerHTML = '<i class="bi bi-clipboard"></i> Copy';
+        }, 1600);
+    }
+
+    function fallbackCopy() {
+        var fallback = document.createElement("textarea");
+        fallback.value = text;
+        fallback.setAttribute("readonly", "");
+        fallback.style.position = "fixed";
+        fallback.style.opacity = "0";
+        document.body.appendChild(fallback);
+        fallback.select();
+        var copied = document.execCommand("copy");
+        fallback.remove();
+        if (copied) {
+            showCopied();
+        } else {
+            document.getElementById("copyFeedback").textContent = "Copy is unavailable here. Select the translation and copy it manually.";
+        }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+    } else {
+        fallbackCopy();
+    }
+}
+
+function speakOutput() {
+    var result = document.getElementById("resultText");
+    var text = result ? result.innerText.trim() : "";
+    if (!text || result.classList.contains("empty") || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+    window.speechSynthesis.speak(speech);
+}
+
+function startSpeech() {
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) {
+        window.alert("Speech recognition is not supported in this browser.");
+        return;
+    }
+    sessionStorage.setItem("voiceInput", "true");
+    var recognition = new Recognition();
+    recognition.lang = "en-US";
+    recognition.onresult = function (event) {
+        document.getElementById("inputText").value = event.results[0][0].transcript;
+        showLoading();
+        document.getElementById("translateForm").submit();
+    };
+    recognition.start();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("translateForm");
+    form.addEventListener("submit", showLoading);
+    document.getElementById("clearBtn").addEventListener("click", function () {
+        document.getElementById("inputText").value = "";
+        document.getElementById("inputText").focus();
+        var result = document.getElementById("resultText");
+        result.classList.add("empty");
+        result.innerHTML = '<i class="bi bi-chat-square-text"></i><strong>Your translation will appear here</strong><span>Enter an English phrase and select Translate.</span>';
+        document.getElementById("copyFeedback").textContent = "";
+        document.getElementById("copyButton").disabled = true;
+        document.getElementById("listenButton").disabled = true;
+        var badge = document.getElementById("statusBadge");
+        badge.textContent = "Ready";
+        badge.className = "badge rounded-pill text-bg-light";
+    });
+    document.getElementById("inputText").addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+            form.requestSubmit();
+        }
+    });
+
+    var voiceInput = sessionStorage.getItem("voiceInput");
+    var result = document.getElementById("resultText");
+    var voiceToggle = document.getElementById("voiceToggle");
+    if (result && !result.classList.contains("empty") && voiceToggle.checked && voiceInput === "true") {
+        window.setTimeout(speakOutput, 400);
+    }
+    sessionStorage.removeItem("voiceInput");
+});
+</script>
+{% endblock %}

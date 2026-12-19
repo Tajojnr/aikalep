@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Picture Activity</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f6f9;
+}
+
+.card{
+border:none;
+border-radius:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-warning">
+
+<h2>
+
+✏ Edit Picture Activity
+
+</h2>
+
+</div>
+
+<div class="card-body">
+
+<img
+
+src="/{{ picture.image_path }}"
+
+class="img-fluid rounded mb-4"
+
+style="max-height:300px;">
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>
+
+English Caption
+
+</label>
+
+<textarea
+
+name="caption_english"
+
+class="form-control"
+
+rows="3"
+
+required>{{ picture.caption_english }}</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Kanuri Caption
+
+</label>
+
+<textarea
+
+name="caption_kanuri"
+
+class="form-control"
+
+rows="3"
+
+required>{{ picture.caption_kanuri }}</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Teacher Notes
+
+</label>
+
+<textarea
+
+name="description"
+
+class="form-control"
+
+rows="4">{{ picture.description }}</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Status
+
+</label>
+
+<select
+
+name="status"
+
+class="form-control">
+
+<option
+value="Active"
+{% if picture.status=="Active" %}selected{% endif %}>
+
+Active
+
+</option>
+
+<option
+value="Hidden"
+{% if picture.status=="Hidden" %}selected{% endif %}>
+
+Hidden
+
+</option>
+
+</select>
+
+</div>
+
+<button
+
+type="submit"
+
+class="btn btn-success">
+
+💾 Save Changes
+
+</button>
+
+<a
+
+href="/lesson/{{ picture.lesson_id }}/picture_learning"
+
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

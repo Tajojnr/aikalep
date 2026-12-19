@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AI-KAELP{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-hero">
+    <div class="dashboard-hero-copy">
+        <span class="dashboard-eyebrow"><i class="bi bi-stars"></i>{{ role_label }} workspace</span>
+        <h2>{{ greeting }}, {{ fullname }}</h2>
+        <p>{{ dashboard_subtitle }}</p>
+        <div class="dashboard-context">
+            <span><i class="bi bi-calendar3"></i>{{ current_date }}</span>
+            <span><i class="bi bi-journal-check"></i>{{ current_term }}</span>
+        </div>
+    </div>
+    <div class="dashboard-hero-art" aria-hidden="true">
+        <span class="dashboard-hero-orbit dashboard-hero-orbit-one"></span>
+        <span class="dashboard-hero-orbit dashboard-hero-orbit-two"></span>
+        <span class="dashboard-hero-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <span class="dashboard-hero-caption">Learning<br>together</span>
+    </div>
+</section>
+
+<section class="attention-grid" aria-label="Key dashboard indicators">
+    {% for card in attention_cards %}
+    <article class="attention-card {{ card.tone }}">
+        <div class="attention-card-head">
+            <span>{{ card.label }}</span>
+            <span class="attention-icon"><i class="bi {{ card.icon }}"></i></span>
+        </div>
+        <div class="attention-value">{{ card.value }}</div>
+        <div class="attention-detail">{{ card.detail }}</div>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="dashboard-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Needs attention</h3>
+            {% if role == "TEACHER" %}
+            <a href="/attendance">Take attendance <i class="bi bi-arrow-right"></i></a>
+            {% elif role == "HEADTEACHER" %}
+            <a href="/teacher_attendance">Staff attendance <i class="bi bi-arrow-right"></i></a>
+            {% elif role == "LGEA" %}
+            <a href="/schools">View schools <i class="bi bi-arrow-right"></i></a>
+            {% else %}
+            <a href="/lgeas">View LGEAs <i class="bi bi-arrow-right"></i></a>
+            {% endif %}
+        </div>
+        <div class="panel-body">
+            <div class="action-list">
+                {% for action in attention_actions %}
+                <a class="action-item" href="{{ action.url }}">
+                    <i class="bi {{ action.icon }}"></i>
+                    <span><strong>{{ action.title }}</strong><small>{{ action.detail }}</small></span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <aside class="panel">
+        <div class="panel-header"><h3>Quick actions</h3></div>
+        <div class="panel-body">
+            <div class="quick-actions">
+                {% for action in quick_actions %}
+                <a class="quick-action" href="{{ action.url }}"><i class="bi {{ action.icon }}"></i><span>{{ action.title }}</span></a>
+                {% endfor %}
+            </div>
+        </div>
+    </aside>
+</section>
+{% endblock %}

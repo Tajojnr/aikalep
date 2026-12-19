@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}State overview | AI-KAELP{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h2>Statewide education overview</h2>
+    <p>Review school, teacher, and pupil records across the 27 LGEAs.</p>
+</section>
+{% if demo_seeded %}
+<p class="small text-muted border-start border-success border-3 ps-3 mb-4">
+    <i class="bi bi-info-circle me-1"></i>
+    Presentation data: {{ "{:,}".format(total_pupils) }} synthetic pupils (not official enrollment) and {{ "{:,}".format(source_school_records) }} copied school records, plus {{ demo_schools }} synthetic showcase schools.
+</p>
+{% endif %}
+<section class="attention-grid mb-4">
+    <article class="attention-card"><div class="attention-card-head"><span>LGEAs</span><span class="attention-icon"><i class="bi bi-map"></i></span></div><div class="attention-value">{{ lgeas|length }}</div><div class="attention-detail">Local education authorities</div></article>
+    <article class="attention-card"><div class="attention-card-head"><span>Schools</span><span class="attention-icon"><i class="bi bi-buildings"></i></span></div><div class="attention-value">{{ "{:,}".format(total_schools) }}</div><div class="attention-detail">School records</div></article>
+    <article class="attention-card"><div class="attention-card-head"><span>Teachers</span><span class="attention-icon"><i class="bi bi-person-workspace"></i></span></div><div class="attention-value">{{ "{:,}".format(total_teachers) }}</div><div class="attention-detail">Registered records</div></article>
+    <article class="attention-card warning"><div class="attention-card-head"><span>Pupils</span><span class="attention-icon"><i class="bi bi-backpack"></i></span></div><div class="attention-value">{{ "{:,}".format(total_pupils) }}</div><div class="attention-detail">{% if demo_seeded %}Synthetic demo records{% else %}Active records{% endif %}</div></article>
+</section>
+<section class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>LGEA</th><th class="text-end">Total school records</th><th class="text-end">Source records</th><th class="text-end">Demo schools</th><th class="text-end">Teachers</th><th class="text-end">Pupils</th></tr></thead>
+                <tbody>
+                {% for lgea in lgeas %}
+                    <tr><td>{{ lgea.lgea_name }}</td><td class="text-end">{{ lgea.schools }}</td><td class="text-end">{{ lgea.source_schools }}</td><td class="text-end">{{ lgea.showcase_schools }}</td><td class="text-end">{{ lgea.teachers }}</td><td class="text-end">{{ "{:,}".format(lgea.pupils) }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

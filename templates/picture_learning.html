@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Picture-Based Learning</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .card{
+            border:none;
+            border-radius:15px;
+        }
+
+        .table img{
+            border-radius:10px;
+        }
+
+        .stats-card{
+            transition:.3s;
+        }
+
+        .stats-card:hover{
+            transform:translateY(-5px);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<h2>
+
+🖼 Picture-Based Learning
+
+</h2>
+
+<h5>
+
+{{ lesson.class_level }}
+|
+Week {{ lesson.lesson_order }}
+
+</h5>
+
+<p class="mb-0">
+
+{{ lesson.lesson_title }}
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+<!-- SUMMARY -->
+
+<div class="row text-center mb-4">
+
+<div class="col-md-4">
+
+<div class="card shadow-sm stats-card">
+
+<div class="card-body">
+
+<h1>
+
+{{ total_pictures }}
+
+</h1>
+
+<h5>
+
+Pictures Uploaded
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow-sm stats-card">
+
+<div class="card-body">
+
+{% if total_pictures>0 %}
+
+<h2 class="text-success">
+
+Ready
+
+</h2>
+
+{% else %}
+
+<h2 class="text-danger">
+
+Empty
+
+</h2>
+
+{% endif %}
+
+<h5>
+
+Module Status
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow-sm stats-card">
+
+<div class="card-body">
+
+<h2>
+
+{{ lesson.class_level }}
+
+</h2>
+
+<h5>
+
+Primary Class
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+
+<div class="mb-4">
+
+<a
+href="/add_picture/{{ lesson.id }}"
+class="btn btn-success">
+
+➕ Create Picture Activity
+
+</a>
+
+{% if total_pictures>0 %}
+
+<a
+href="/classroom_picture/{{ lesson.id }}"
+class="btn btn-primary">
+
+🖥 Start Classroom Mode
+
+</a>
+
+{% endif %}
+
+<a
+href="/lesson/{{ lesson.id }}"
+class="btn btn-secondary">
+
+⬅ Back to Lesson Builder
+
+</a>
+
+</div>
+
+<hr>
+
+{% if pictures %}
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover align-middle">
+
+<thead class="table-dark">
+
+<tr>
+
+<th width="80">
+
+Order
+
+</th>
+
+<th width="170">
+
+Picture
+
+</th>
+
+<th>
+
+English Caption
+
+</th>
+
+<th>
+
+Kanuri Caption
+
+</th>
+
+<th width="120">
+
+Status
+
+</th>
+
+<th width="180">
+
+Actions
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for picture in pictures %}
+
+<tr>
+
+<td>
+
+{{ picture.picture_order }}
+
+</td>
+
+<td>
+
+<img
+
+src="/{{ picture.image_path }}"
+
+class="img-thumbnail"
+
+style="width:140px;height:100px;object-fit:cover;">
+
+</td>
+
+<td>
+
+{{ picture.caption_english }}
+
+</td>
+
+<td>
+
+{{ picture.caption_kanuri }}
+
+</td>
+
+<td>
+
+{% if picture.status=="Active" %}
+
+<span class="badge bg-success">
+
+Active
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Hidden
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<div class="btn-group">
+
+<a
+
+href="/edit_picture/{{ picture.id }}"
+
+class="btn btn-warning btn-sm">
+
+✏ Edit
+
+</a>
+
+<a
+
+href="/delete_picture/{{ picture.id }}"
+
+class="btn btn-danger btn-sm"
+
+onclick="return confirm('Delete this picture activity?')">
+
+🗑 Delete
+
+</a>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+
+No picture activities have been added yet.
+
+<br><br>
+
+<a
+
+href="/add_picture/{{ lesson.id }}"
+
+class="btn btn-success">
+
+➕ Add First Picture Activity
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

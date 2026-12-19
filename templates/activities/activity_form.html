@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if activity %}
+
+Edit Activity
+
+{% else %}
+
+Add Activity
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- PAGE HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            🎮
+
+            {% if activity %}
+
+                Edit Activity
+
+            {% else %}
+
+                Add Activity
+
+            {% endif %}
+
+        </h2>
+
+        <p class="text-muted">
+
+            Build Interactive Classroom Activities.
+
+        </p>
+
+    </div>
+
+    <a
+        href="/activity_studio/{{ section_id }}"
+        class="btn btn-outline-secondary">
+
+        ← Back to Activities Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- FORM -->
+<!-- ====================================================== -->
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+
+        Activity Information
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <!-- Activity Type -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Activity Type
+
+                </label>
+
+                <select
+                    name="activity_type"
+                    class="form-select"
+                    required>
+
+                    <option value="">Select Activity</option>
+
+                    {% set selected = activity.activity_type if activity else '' %}
+
+                    <option value="Repeat After Me" {% if selected=="Repeat After Me" %}selected{% endif %}>🎤 Repeat After Me</option>
+
+                    <option value="Look and Say" {% if selected=="Look and Say" %}selected{% endif %}>👀 Look and Say</option>
+
+                    <option value="Point and Identify" {% if selected=="Point and Identify" %}selected{% endif %}>👉 Point and Identify</option>
+
+                    <option value="Count Together" {% if selected=="Count Together" %}selected{% endif %}>🔢 Count Together</option>
+
+                    <option value="Sing Together" {% if selected=="Sing Together" %}selected{% endif %}>🎵 Sing Together</option>
+
+                    <option value="Match Picture" {% if selected=="Match Picture" %}selected{% endif %}>🖼 Match Picture</option>
+
+                    <option value="Question and Answer" {% if selected=="Question and Answer" %}selected{% endif %}>❓ Question and Answer</option>
+
+                    <option value="Role Play" {% if selected=="Role Play" %}selected{% endif %}>🎭 Role Play</option>
+
+                    <option value="Classroom Action" {% if selected=="Classroom Action" %}selected{% endif %}>👏 Classroom Action</option>
+
+                    <option value="Game" {% if selected=="Game" %}selected{% endif %}>🎮 Game</option>
+
+                    <option value="Practice" {% if selected=="Practice" %}selected{% endif %}>📚 Practice</option>
+
+                    <option value="Revision" {% if selected=="Revision" %}selected{% endif %}>🔁 Revision</option>
+
+                </select>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        English Activity
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="english_text"
+                        class="form-control"
+                        required
+                        value="{{ activity.english_text if activity else '' }}">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Kanuri Activity
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="kanuri_text"
+                        class="form-control"
+                        value="{{ activity.kanuri_text if activity else '' }}">
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Pronunciation
+
+                </label>
+
+                <input
+                    type="text"
+                    name="pronunciation"
+                    class="form-control"
+                    value="{{ activity.pronunciation if activity else '' }}">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Teacher Instructions
+
+                </label>
+
+                <textarea
+                    name="teacher_notes"
+                    rows="4"
+                    class="form-control">{{ activity.notes if activity else '' }}</textarea>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Activity Image
+
+                    </label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        class="form-control"
+                        accept="image/*">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Activity Audio
+
+                    </label>
+
+                    <input
+                        type="file"
+                        name="audio"
+                        class="form-control"
+                        accept="audio/*">
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+
+                <a
+                    href="/activity_studio/{{ section_id }}"
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+
+                    💾
+
+                    {% if activity %}
+
+                        Update Activity
+
+                    {% else %}
+
+                        Save Activity
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

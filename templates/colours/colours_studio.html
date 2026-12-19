@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Colours Studio
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- PAGE HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            🎨 Colours Studio
+
+        </h2>
+
+        <p class="text-muted">
+
+            Build the English → Kanuri Colours for this lesson.
+
+        </p>
+
+    </div>
+
+    <a
+        href="/lesson_editor/{{ lesson.lesson_id }}"
+        class="btn btn-outline-secondary">
+
+        ← Lesson Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- LESSON INFORMATION -->
+<!-- ====================================================== -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Lesson Information
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <strong>Subject</strong><br>
+
+                {{ lesson.subject_name }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Class</strong><br>
+
+                {{ lesson.class_name }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Week</strong><br>
+
+                {{ lesson.week_number }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>English Lesson</strong><br>
+
+                {{ lesson.english_title }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- TOOLBAR -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between mb-4">
+
+    <a
+        href="/add_colour/{{ section_id }}"
+        class="btn btn-success">
+
+        ➕ Add Colour
+
+    </a>
+
+    <span class="badge bg-primary fs-6">
+
+        {{ colours|length }} Colours
+
+    </span>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- COLOUR CARDS -->
+<!-- ====================================================== -->
+
+<div class="row">
+
+{% if colours %}
+
+{% for item in colours %}
+
+<div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+
+<div class="card shadow border-0 h-100">
+
+    <!-- IMAGE -->
+
+    {% if item.file_path and item.media_type=="Image" %}
+
+    <img
+
+        src="/{{ item.file_path }}"
+
+        class="card-img-top"
+
+        style="height:180px;object-fit:cover;">
+
+    {% else %}
+
+    <div
+
+        class="bg-light d-flex justify-content-center align-items-center"
+
+        style="height:180px;">
+
+        <h2 class="fw-bold text-danger">
+
+            🎨
+
+        </h2>
+
+    </div>
+
+    {% endif %}
+
+    <!-- BODY -->
+
+    <div class="card-body text-center">
+
+        <h3 class="fw-bold text-primary">
+
+            {{ item.english_text }}
+
+        </h3>
+
+        <h5 class="text-success">
+
+            {{ item.kanuri_text }}
+
+        </h5>
+
+        <hr>
+
+        {% if item.pronunciation %}
+
+        <p>
+
+            <strong>
+
+                Pronunciation
+
+            </strong>
+
+            <br>
+
+            {{ item.pronunciation }}
+
+        </p>
+
+        {% endif %}
+
+        {% if item.notes %}
+
+        <small class="text-muted">
+
+            {{ item.notes }}
+
+        </small>
+
+        {% endif %}
+
+        {% if item.media_type=="Audio" %}
+
+        <audio controls class="w-100 mt-3">
+
+            <source src="/{{ item.file_path }}">
+
+        </audio>
+
+        {% endif %}
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="card-footer bg-white">
+
+        <div class="d-grid gap-2">
+
+            <a
+
+                href="/edit_colour/{{ item.id }}"
+
+                class="btn btn-warning">
+
+                ✏ Edit
+
+            </a>
+
+            <a
+
+                href="/delete_colour/{{ item.id }}"
+
+                class="btn btn-danger"
+
+                onclick="return confirm('Delete this colour?')">
+
+                🗑 Delete
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="col-12">
+
+<div class="alert alert-info text-center p-5">
+
+<h4>
+
+No colours added yet.
+
+</h4>
+
+<p>
+
+Click
+
+<strong>
+
+Add Colour
+
+</strong>
+
+to begin.
+
+</p>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- ====================================================== -->
+<!-- WORKFLOW -->
+<!-- ====================================================== -->
+
+<div class="card shadow border-0 mt-4">
+
+<div class="card-header bg-dark text-white">
+
+<h5 class="mb-0">
+
+🚀 Colour Workflow
+
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<!-- Previous -->
+
+<div class="col-lg-4 mb-3">
+
+<div class="d-grid">
+
+<a
+
+href="/open_component/{{ lesson.lesson_id }}/NUMBER"
+
+class="btn btn-outline-secondary btn-lg">
+
+⬅ Back to Numbers
+
+</a>
+
+</div>
+
+</div>
+
+<!-- Presentation -->
+
+<div class="col-lg-4 mb-3">
+
+<div class="d-grid">
+
+<a
+
+href="/classroom_presentation/{{ lesson.lesson_id }}"
+
+class="btn btn-primary btn-lg">
+
+🖥 Classroom Presentation
+
+</a>
+
+</div>
+
+</div>
+
+<!-- Next -->
+
+<div class="col-lg-4 mb-3">
+
+<div class="d-grid">
+
+<a
+
+href="/open_component/{{ lesson.lesson_id }}/SHAPE"
+
+class="btn btn-success btn-lg">
+
+Next: Shapes ➜
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- FOOTER -->
+<!-- ====================================================== -->
+
+<div class="text-center text-muted mt-5 mb-3">
+
+<small>
+
+AI-KAELP • Colours Studio • English → Kanuri •
+Borno State Universal Basic Education Board (SUBEB)
+
+</small>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Start Quiz
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="d-flex justify-content-between mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+▶ Start Quiz
+
+</h2>
+
+<p class="text-muted">
+
+{{ quiz.title }}
+
+</p>
+
+</div>
+
+<a
+href="/quiz_studio/{{ quiz.official_lesson_id }}"
+class="btn btn-secondary">
+
+← Back
+
+</a>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+Select Class Level
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+{% for cls in class_levels %}
+
+<div class="col-md-4 mb-3">
+
+<a
+
+href="/select_stream/{{ quiz.id }}/{{ cls.id }}"
+
+class="btn btn-outline-primary w-100 btn-lg">
+
+{{ cls.class_name }}
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

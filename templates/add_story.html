@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Story</title>
+</head>
+<body>
+
+<h1>Add Story</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <p>Title</p>
+    <input type="text" name="title" required>
+
+    <p>Class Level</p>
+    <select name="class_level">
+        <option>P1</option>
+        <option>P2</option>
+        <option>P3</option>
+        <option>P4</option>
+        <option>P5</option>
+        <option>P6</option>
+    </select>
+
+    <p>English Story</p>
+    <textarea
+        name="english_story"
+        rows="10"
+        cols="60"
+        required></textarea>
+
+    <p>Kanuri Story</p>
+    <textarea
+        name="kanuri_story"
+        rows="10"
+        cols="60"
+        required></textarea>
+
+    <p>English Moral Lesson</p>
+    <textarea
+        name="moral_lesson_english"
+        rows="4"
+        cols="60"
+        required></textarea>
+
+    <p>Kanuri Moral Lesson</p>
+    <textarea
+        name="moral_lesson_kanuri"
+        rows="4"
+        cols="60"
+        required></textarea>
+
+    <p>Story Image</p>
+    <input
+        type="file"
+        name="image">
+
+    <br><br>
+<p>Story Audio</p>
+
+<input
+    type="file"
+    name="audio">
+
+    <button type="submit">
+        Save Story
+    </button>
+
+</form>
+
+<br>
+
+<a href="/stories">
+    Back
+</a>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+digraph {
+	bgcolor=white nodesep=0.5 rankdir=TB ranksep=0.6
+	node [color="#333333" fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [color="#555555" fontname=Helvetica fontsize=9]
+	A [label="👤 User Input
+(Text / Voice 🎤)" fillcolor="#e3f2fd"]
+	B [label="🎤 Speech-to-Text
+(Convert Voice → Text)" fillcolor="#e3f2fd"]
+	C [label="🧹 Preprocessing
+(Clean & Normalize)" fillcolor="#e3f2fd"]
+	D [label="🔍 Dictionary Lookup" fillcolor="#fff3cd"]
+	E [label="📘 Rule-Based Translation
+(Dictionary Match)" fillcolor="#e8f5e9"]
+	F [label="🔤 Tokenization (mT5)" fillcolor="#ede7f6"]
+	G [label="🤖 Neural Translation
+(mT5 Model)" fillcolor="#ede7f6"]
+	H [label="📤 Display Output
+(Kanuri Text)" fillcolor="#e0f7fa"]
+	I [label="🔊 Text-to-Speech
+(Speak Output)" fillcolor="#e0f7fa"]
+	A -> B [label="If Voice"]
+	A -> C [label="If Text"]
+	B -> C
+	C -> D
+	D -> E [label="Match Found"]
+	D -> F [label="No Match"]
+	F -> G
+	E -> H
+	G -> H
+	H -> I
+}

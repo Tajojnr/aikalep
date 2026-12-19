@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h3>Create User Account</h3>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>Full Name</label>
+
+<input
+type="text"
+name="fullname"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Username</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+required>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Role</label>
+
+<select
+name="role"
+id="role"
+class="form-select"
+required>
+
+<option value="">Select Role</option>
+
+<option>SUBEB</option>
+
+<option>LGEA</option>
+
+<option>HEADTEACHER</option>
+
+<option>TEACHER</option>
+
+</select>
+
+</div>
+
+</div>
+
+<br>
+
+<div id="lgeaDiv">
+
+<label>LGEA</label>
+
+<select
+name="lgea_id"
+class="form-select">
+
+<option value="">Select LGEA</option>
+
+{% for l in lgeas %}
+
+<option value="{{ l.id }}">
+
+{{ l.lgea_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<br>
+
+<div id="schoolDiv">
+
+<label>School</label>
+
+<select
+name="school_id"
+class="form-select">
+
+<option value="">Select School</option>
+
+{% for s in schools %}
+
+<option value="{{ s.id }}">
+
+{{ s.school_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<br>
+
+<div id="teacherDiv">
+
+<label>Teacher</label>
+
+<select
+name="teacher_id"
+class="form-select">
+
+<option value="">Select Teacher</option>
+
+{% for t in teachers %}
+
+<option value="{{ t.id }}">
+
+{{ t.full_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<br>
+
+<button
+class="btn btn-success">
+
+Create User
+
+</button>
+
+<a
+href="/users"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const role=document.getElementById("role");
+
+const lgea=document.getElementById("lgeaDiv");
+
+const school=document.getElementById("schoolDiv");
+
+const teacher=document.getElementById("teacherDiv");
+
+function updateForm(){
+
+lgea.style.display="none";
+school.style.display="none";
+teacher.style.display="none";
+
+if(role.value=="LGEA"){
+
+lgea.style.display="block";
+
+}
+
+if(role.value=="HEADTEACHER"){
+
+school.style.display="block";
+
+}
+
+if(role.value=="TEACHER"){
+
+teacher.style.display="block";
+
+}
+
+}
+
+role.addEventListener("change",updateForm);
+
+updateForm();
+
+</script>
+
+{% endblock %}

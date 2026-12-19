@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Select Stream
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="mb-4">
+
+<h2>
+
+Select Stream
+
+</h2>
+
+<h5>
+
+{{ class_level.class_name }}
+
+</h5>
+
+</div>
+
+<div class="row">
+
+{% for stream in streams %}
+
+<div class="col-md-4 mb-3">
+
+<a
+
+href="/select_class/{{ quiz.id }}/{{ class_level.id }}/{{ stream.id }}"
+
+class="btn btn-outline-success btn-lg w-100">
+
+{{ stream.stream_name }}
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

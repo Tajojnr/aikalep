@@ -1,0 +1,440 @@
+<div class="sidebar">
+
+    <!-- ========================================= -->
+    <!-- LOGO -->
+    <!-- ========================================= -->
+
+    <div class="logo">
+
+        <div style="font-size:60px">
+
+            🏛
+
+        </div>
+
+        <h3>
+
+            AI-KAELP
+
+        </h3>
+
+        <small>
+
+            Borno State Universal Basic Education Board
+
+        </small>
+
+        <br><br>
+
+        <span class="badge bg-warning text-dark">
+
+            Version 4.0
+
+        </span>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN -->
+    <!-- ========================================= -->
+
+    <div class="menu-title">
+
+        MAIN
+
+    </div>
+
+    <a href="/dashboard"
+   class="{% if current_path == '/dashboard' %}active{% endif %}">
+        <i class="bi bi-speedometer2"></i>
+
+        <span>Dashboard</span>
+
+    </a>
+
+    <!-- ========================================= -->
+    <!-- SUBEB -->
+    <!-- ========================================= -->
+
+    {% if session.get("role")=="SUBEB" %}
+
+    <div class="menu-title">
+
+        MASTER DATA
+
+    </div>
+
+   <a href="/lgeas"
+   class="{% if current_path == '/lgeas' %}active{% endif %}">
+        <i class="bi bi-building"></i>
+
+        <span>LGEAs</span>
+
+    </a>
+
+   <a href="/schools"
+   class="{% if current_path == '/schools' %}active{% endif %}">
+        <i class="bi bi-house-door"></i>
+
+        <span>Schools</span>
+
+    </a>
+
+   <a href="/teachers"
+   class="{% if current_path == '/teachers' %}active{% endif %}">
+
+    <i class="bi bi-person-workspace"></i>
+
+    <span>Teachers</span>
+
+</a>
+        
+    <a href="/students"
+   class="{% if current_path == '/students' %}active{% endif %}">
+
+    <i class="bi bi-people"></i>
+
+    <span>Students</span>
+
+</a>
+    <div class="menu-title">
+
+        ACADEMICS
+
+    </div>
+
+    <a href="/official_lessons">
+
+        <i class="bi bi-journal-bookmark"></i>
+
+        <span>Official Lessons</span>
+
+    </a>
+
+    <a href="/stories">
+
+        <i class="bi bi-book"></i>
+
+        <span>Stories</span>
+
+    </a>
+
+    <a href="/vocabulary">
+
+        <i class="bi bi-translate"></i>
+
+        <span>Vocabulary</span>
+
+    </a>
+
+    <a href="/quizzes">
+
+        <i class="bi bi-ui-checks-grid"></i>
+
+        <span>Quiz Bank</span>
+
+    </a>
+
+    <a href="/translate">
+
+        <i class="bi bi-robot"></i>
+
+        <span>AI Translator</span>
+
+    </a>
+
+    <div class="menu-title">
+
+        MONITORING
+
+    </div>
+
+   <a href="/attendance"
+   class="{% if current_path == '/attendance' %}active{% endif %}">
+        <i class="bi bi-calendar-check"></i>
+
+        <span>Attendance</span>
+
+    </a>
+
+    <a href="/results"
+   class="{% if current_path == '/results' %}active{% endif %}">
+        <i class="bi bi-bar-chart"></i>
+
+        <span>Results</span>
+
+    </a>
+
+    <a href="/reports"
+   class="{% if current_path == '/reports' %}active{% endif %}">
+        <i class="bi bi-graph-up-arrow"></i>
+
+        <span>Reports</span>
+
+    </a>
+
+    <div class="menu-title">
+
+        ADMINISTRATION
+
+    </div>
+
+   <a href="/users"
+   class="{% if current_path == '/users' %}active{% endif %}">
+        <i class="bi bi-person-gear"></i>
+
+        <span>Users</span>
+
+    </a>
+
+    <a href="/settings"
+   class="{% if current_path == '/settings' %}active{% endif %}">
+        <i class="bi bi-gear"></i>
+
+        <span>Settings</span>
+
+    </a>
+
+    {% endif %}
+
+<li>
+    <a href="{{ url_for('academic_sessions') }}">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Academic Sessions</span>
+    </a>
+</li>
+    <!-- ========================================= -->
+    <!-- LGEA -->
+    <!-- ========================================= -->
+
+    {% if session.get("role")=="LGEA" %}
+
+    <div class="menu-title">
+
+        LGEA MANAGEMENT
+
+    </div>
+
+    <a href="/schools">
+
+        <i class="bi bi-house-door"></i>
+
+        <span>Schools</span>
+
+    </a>
+
+    <a href="/teachers">
+
+        <i class="bi bi-person-workspace"></i>
+
+        <span>Teachers</span>
+
+    </a>
+
+    <a href="/students">
+
+        <i class="bi bi-people"></i>
+
+        <span>Students</span>
+
+    </a>
+
+    <a href="/attendance">
+
+        <i class="bi bi-calendar-check"></i>
+
+        <span>Attendance</span>
+
+    </a>
+
+    <a href="/reports">
+
+        <i class="bi bi-graph-up-arrow"></i>
+
+        <span>Reports</span>
+
+    </a>
+
+    {% endif %}
+
+    <!-- ========================================= -->
+    <!-- HEAD TEACHER -->
+    <!-- ========================================= -->
+
+    {% if session.get("role")=="HEADTEACHER" %}
+
+    <div class="menu-title">
+
+        SCHOOL MANAGEMENT
+
+    </div>
+
+    <a href="/teachers">
+
+        <i class="bi bi-person-workspace"></i>
+
+        <span>Teachers</span>
+
+    </a>
+
+    <a href="/students">
+
+        <i class="bi bi-people"></i>
+
+        <span>Students</span>
+
+    </a>
+
+    <a href="/classes">
+
+        <i class="bi bi-easel"></i>
+
+        <span>Classes</span>
+
+    </a>
+
+    <a href="/attendance">
+
+        <i class="bi bi-calendar-check"></i>
+
+        <span>Attendance</span>
+
+    </a>
+
+    <a href="/results">
+
+        <i class="bi bi-bar-chart"></i>
+
+        <span>Results</span>
+
+    </a>
+
+    {% endif %}
+
+    <!-- ========================================= -->
+    <!-- TEACHER -->
+    <!-- ========================================= -->
+
+    {% if session.get("role")=="TEACHER" %}
+
+    <div class="menu-title">
+
+        MY CLASSROOM
+
+    </div>
+
+    <a href="/my_classes">
+
+        <i class="bi bi-easel"></i>
+
+        <span>My Classes</span>
+
+    </a>
+
+    <a href="/stories">
+
+        <i class="bi bi-book"></i>
+
+        <span>Stories</span>
+
+    </a>
+
+    <a href="/vocabulary">
+
+        <i class="bi bi-translate"></i>
+
+        <span>Vocabulary</span>
+
+    </a>
+
+    <a href="/attendance">
+
+        <i class="bi bi-calendar-check"></i>
+
+        <span>Attendance</span>
+
+    </a>
+
+    <a href="/results">
+
+        <i class="bi bi-bar-chart"></i>
+
+        <span>Results</span>
+
+    </a>
+
+    <a href="/translate">
+
+        <i class="bi bi-robot"></i>
+
+        <span>AI Translator</span>
+
+    </a>
+
+    {% endif %}
+
+    <!-- ========================================= -->
+    <!-- STUDENT -->
+    <!-- ========================================= -->
+
+    {% if session.get("role")=="STUDENT" %}
+
+    <div class="menu-title">
+
+        LEARNING
+
+    </div>
+
+    <a href="/stories">
+
+        <i class="bi bi-book"></i>
+
+        <span>Stories</span>
+
+    </a>
+
+    <a href="/vocabulary">
+
+        <i class="bi bi-translate"></i>
+
+        <span>Vocabulary</span>
+
+    </a>
+
+    <a href="/quizzes">
+
+        <i class="bi bi-ui-checks-grid"></i>
+
+        <span>Quiz</span>
+
+    </a>
+
+    <a href="/results">
+
+        <i class="bi bi-bar-chart"></i>
+
+        <span>My Results</span>
+
+    </a>
+
+    <a href="/translate">
+
+        <i class="bi bi-robot"></i>
+
+        <span>AI Translator</span>
+
+    </a>
+
+    {% endif %}
+
+    <hr class="text-light">
+
+    <a href="/logout" class="text-danger">
+
+        <i class="bi bi-box-arrow-right"></i>
+
+        <span>Logout</span>
+
+    </a>
+
+</div>

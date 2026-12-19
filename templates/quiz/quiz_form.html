@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if quiz %}
+
+Edit Quiz
+
+{% else %}
+
+Create Quiz
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ================================================ -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            📝
+
+            {% if quiz %}
+
+            Edit Quiz
+
+            {% else %}
+
+            Create Quiz
+
+            {% endif %}
+
+        </h2>
+
+        <p class="text-muted">
+
+            Configure the lesson assessment.
+
+        </p>
+
+    </div>
+
+    <a
+
+        href="/quiz_studio/{{ lesson.id if lesson.id else quiz.official_lesson_id }}"
+
+        class="btn btn-secondary">
+
+        ← Back
+
+    </a>
+
+</div>
+
+<!-- ================================================ -->
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+Quiz Details
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Quiz Title
+
+</label>
+
+<input
+
+type="text"
+
+name="title"
+
+class="form-control"
+
+required
+
+value="{{ quiz.title if quiz else '' }}">
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Instructions
+
+</label>
+
+<textarea
+
+name="instructions"
+
+rows="5"
+
+class="form-control">{{ quiz.instructions if quiz else '' }}</textarea>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<label class="form-label">
+
+Pass Mark (%)
+
+</label>
+
+<input
+
+type="number"
+
+min="0"
+
+max="100"
+
+name="pass_mark"
+
+class="form-control"
+
+value="{{ quiz.pass_mark if quiz else 50 }}">
+
+</div>
+
+<div class="col-md-4">
+
+<label class="form-label">
+
+Time Limit (Minutes)
+
+</label>
+
+<input
+
+type="number"
+
+min="1"
+
+name="time_limit"
+
+class="form-control"
+
+value="{{ quiz.time_limit_minutes if quiz else 20 }}">
+
+</div>
+
+<div class="col-md-4">
+
+<label class="form-label">
+
+Status
+
+</label>
+
+<select
+
+name="status"
+
+class="form-select">
+
+<option value="Draft"
+
+{% if quiz and quiz.status=="Draft" %}
+
+selected
+
+{% endif %}>
+
+Draft
+
+</option>
+
+<option value="Published"
+
+{% if quiz and quiz.status=="Published" %}
+
+selected
+
+{% endif %}>
+
+Published
+
+</option>
+
+<option value="Closed"
+
+{% if quiz and quiz.status=="Closed" %}
+
+selected
+
+{% endif %}>
+
+Closed
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+
+<a
+
+href="/quiz_studio/{{ lesson.id if lesson.id else quiz.official_lesson_id }}"
+
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+<button
+
+type="submit"
+
+class="btn btn-success">
+
+💾 Save Quiz
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

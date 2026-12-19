@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Attendance{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h3 class="fw-bold">
+
+            <i class="bi bi-person-check-fill text-success"></i>
+
+            Teacher Attendance Register
+
+        </h3>
+
+        <small class="text-muted">
+
+            Record daily attendance for teachers
+
+        </small>
+
+    </div>
+
+    <a href="/teacher_attendance" class="btn btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Back
+
+    </a>
+
+</div>
+
+<form method="POST">
+
+<div class="card shadow-sm">
+
+<div class="card-body">
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<label class="form-label fw-bold">
+
+Attendance Date
+
+</label>
+
+<input
+
+type="date"
+
+class="form-control"
+
+name="attendance_date"
+
+value="{{ date.today() }}"
+
+required>
+
+</div>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover align-middle">
+
+<thead class="table-success">
+
+<tr>
+
+<th width="5%">#</th>
+
+<th width="22%">Teacher</th>
+
+<th width="12%">Sign In</th>
+
+<th width="12%">Sign Out</th>
+
+<th width="18%">Status</th>
+
+<th>Remarks</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for teacher in teachers %}
+
+<tr>
+
+<td>
+
+{{ loop.index }}
+
+</td>
+
+<td>
+
+<strong>{{ teacher.fullname }}</strong>
+
+</td>
+
+<td>
+
+<input
+
+type="time"
+
+class="form-control"
+
+name="sign_in_{{ teacher.id }}">
+
+</td>
+
+<td>
+
+<input
+
+type="time"
+
+class="form-control"
+
+name="sign_out_{{ teacher.id }}">
+
+</td>
+
+<td>
+
+<select
+
+class="form-select"
+
+name="status_{{ teacher.id }}">
+
+<option value="Absent">
+
+Absent
+
+</option>
+
+<option value="Sick Leave">
+
+Sick Leave
+
+</option>
+
+<option value="Official Leave">
+
+Official Leave
+
+</option>
+
+<option value="Study Leave">
+
+Study Leave
+
+</option>
+
+<option value="Training">
+
+Training
+
+</option>
+
+<option value="Official Assignment">
+
+Official Assignment
+
+</option>
+
+<option value="Excused">
+
+Excused
+
+</option>
+
+</select>
+
+</td>
+
+<td>
+
+<input
+
+type="text"
+
+class="form-control"
+
+name="remarks_{{ teacher.id }}"
+
+placeholder="Optional remarks">
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="text-end mt-4">
+
+<button
+
+type="submit"
+
+class="btn btn-success btn-lg">
+
+<i class="bi bi-save-fill"></i>
+
+Save Attendance
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</form>
+
+{% endblock %}

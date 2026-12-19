@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Lesson Builder
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+📚 Lesson Builder
+
+</h2>
+
+<p class="text-muted">
+
+Create and manage English lessons for classroom learning.
+
+</p>
+
+</div>
+
+<div>
+
+<a href="/official_lessons"
+class="btn btn-secondary">
+
+<i class="fas fa-arrow-left"></i>
+
+Back
+
+</a>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- LESSON INFORMATION -->
+<!-- ====================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-2">
+
+<b>Lesson Code</b>
+
+<br>
+
+{{ lesson.lesson_code }}
+
+</div>
+
+<div class="col-md-2">
+
+<b>Class</b>
+
+<br>
+
+{{ lesson.class_name }}
+
+</div>
+
+<div class="col-md-2">
+
+<b>Week</b>
+
+<br>
+
+Week {{ lesson.week_number }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Topic</b>
+
+<br>
+
+{{ lesson.topic }}
+
+</div>
+
+<div class="col-md-2">
+
+<b>Learning Stage</b>
+
+<br>
+
+{{ lesson.lesson_pattern }}
+
+</div>
+
+<div class="col-md-1">
+
+<b>Status</b>
+
+<br>
+
+<span class="badge bg-success">
+
+{{ lesson.status }}
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- MODULES -->
+<!-- ====================================================== -->
+
+<div class="row">
+
+{% for code,title in modules %}
+
+<div class="col-lg-4 mb-4">
+
+<div class="card shadow-sm h-100 border-0">
+
+<div class="card-body">
+
+<h5 class="fw-bold">
+
+{{ title }}
+
+</h5>
+
+<hr>
+
+{% if code=="AI" %}
+
+<a href="/translate"
+
+class="btn btn-primary w-100">
+
+Open AI Practice
+
+</a>
+
+{% elif code=="PRESENTATION" %}
+
+<a href="/presentation/{{lesson.id}}"
+
+class="btn btn-success w-100">
+
+Start Presentation
+
+</a>
+
+{% else %}
+
+href="/section_manager/{{lesson.id}}/{{code}}"
+class="btn btn-outline-primary w-100">
+
+Manage
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

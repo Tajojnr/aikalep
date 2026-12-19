@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Academic Term{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold text-warning">
+            <i class="bi bi-pencil-square"></i>
+            Edit Academic Term
+        </h2>
+
+        <p class="text-muted">
+            Update academic term information.
+        </p>
+
+    </div>
+
+    <a href="/academic_terms" class="btn btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Back
+
+    </a>
+
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+
+                    Academic Session
+
+                </label>
+
+                <select
+                    name="session_id"
+                    class="form-select"
+                    required>
+
+                    {% for session in sessions %}
+
+                    <option
+                        value="{{ session.id }}"
+                        {% if session.id == term.session_id %}selected{% endif %}>
+
+                        {{ session.session_name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+
+                    Academic Term
+
+                </label>
+
+                <select
+                    name="term_name"
+                    class="form-select"
+                    required>
+
+                    <option {% if term.term_name=="First Term" %}selected{% endif %}>
+                        First Term
+                    </option>
+
+                    <option {% if term.term_name=="Second Term" %}selected{% endif %}>
+                        Second Term
+                    </option>
+
+                    <option {% if term.term_name=="Third Term" %}selected{% endif %}>
+                        Third Term
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-bold">
+
+                        Opening Date
+
+                    </label>
+
+                    <input
+                        type="date"
+                        name="opening_date"
+                        class="form-control"
+                        value="{{ term.opening_date }}">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-bold">
+
+                        Closing Date
+
+                    </label>
+
+                    <input
+                        type="date"
+                        name="closing_date"
+                        class="form-control"
+                        value="{{ term.closing_date }}">
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-bold">
+
+                        Midterm Start
+
+                    </label>
+
+                    <input
+                        type="date"
+                        name="midterm_start"
+                        class="form-control"
+                        value="{{ term.midterm_start }}">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-bold">
+
+                        Midterm End
+
+                    </label>
+
+                    <input
+                        type="date"
+                        name="midterm_end"
+                        class="form-control"
+                        value="{{ term.midterm_end }}">
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-bold">
+
+                        Exam Start
+
+                    </label>
+
+                    <input
+                        type="date"
+                        name="exam_start"
+                        class="form-control"
+                        value="{{ term.exam_start }}">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-bold">
+
+                        Exam End
+
+                    </label>
+
+                    <input
+                        type="date"
+                        name="exam_end"
+                        class="form-control"
+                        value="{{ term.exam_end }}">
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <button class="btn btn-warning">
+
+                <i class="bi bi-save"></i>
+
+                Update Academic Term
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+﻿# Heavy models
+model/
+models/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+*.pkl
+
+# Python / env
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.env
+
+# Misc
+*.zip
+*.log
+
+# Data and uploads
+*.db
+static/uploads/
+static/audio/

@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}
+Class Management
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+🏫 Class Management
+
+</h2>
+
+<p class="text-muted">
+
+Create and manage classes for all schools.
+
+</p>
+
+</div>
+
+<a
+href="/add_class"
+class="btn btn-success">
+
+➕ Add Class
+
+</a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- SUMMARY -->
+<!-- ====================================================== -->
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h6 class="text-muted">
+
+Total Classes
+
+</h6>
+
+<h2 class="text-primary">
+
+{{ classes|length }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h6 class="text-muted">
+
+Schools
+
+</h6>
+
+<h2 class="text-success">
+
+{{ classes|map(attribute='school_name')|unique|list|length }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h6 class="text-muted">
+
+Teachers Assigned
+
+</h6>
+
+<h2 class="text-warning">
+
+{{ classes|selectattr('teacher_name')|list|length }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h6 class="text-muted">
+
+Current Session
+
+</h6>
+
+<h5>
+
+{{ classes[0].session_name if classes else "-" }}
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- TABLE -->
+<!-- ====================================================== -->
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+All Classes
+
+</div>
+
+<div class="card-body table-responsive">
+
+<table class="table table-bordered table-hover align-middle">
+
+<thead class="table-light">
+
+<tr>
+
+<th>#</th>
+
+<th>School</th>
+
+<th>Session</th>
+
+<th>Class</th>
+
+<th>Teacher</th>
+
+<th>Capacity</th>
+
+<th>Status</th>
+
+<th width="260">
+
+Actions
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% if classes %}
+
+{% for cls in classes %}
+
+<tr>
+
+<td>
+
+{{ loop.index }}
+
+</td>
+
+<td>
+
+{{ cls.school_name }}
+
+</td>
+
+<td>
+
+{{ cls.session_name }}
+
+</td>
+
+<td>
+
+<strong>
+
+{{ cls.class_name }}{{ cls.stream_name }}
+
+</strong>
+
+</td>
+
+<td>
+
+{{ cls.teacher_name or "Not Assigned" }}
+
+</td>
+
+<td>
+
+{{ cls.capacity }}
+
+</td>
+
+<td>
+
+{% if cls.status=="Active" %}
+
+<span class="badge bg-success">
+
+Active
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Inactive
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a
+href="/view_class/{{ cls.id }}"
+class="btn btn-sm btn-info">
+
+👁
+
+</a>
+
+<a
+href="/edit_class/{{ cls.id }}"
+class="btn btn-sm btn-warning">
+
+✏
+
+</a>
+
+<a
+href="/class_pupils/{{ cls.id }}"
+class="btn btn-sm btn-primary">
+
+👨‍🎓
+
+</a>
+
+<a
+href="/class_assessment/{{ cls.id }}"
+class="btn btn-sm btn-success">
+
+📊
+
+</a>
+
+<a
+href="/delete_class/{{ cls.id }}"
+class="btn btn-sm btn-danger"
+onclick="return confirm('Delete this class?')">
+
+🗑
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% else %}
+
+<tr>
+
+<td colspan="8" class="text-center p-5">
+
+<h4>
+
+No Classes Created Yet
+
+</h4>
+
+<p>
+
+Click
+
+<strong>
+
+Add Class
+
+</strong>
+
+to create your first class.
+
+</p>
+
+</td>
+
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

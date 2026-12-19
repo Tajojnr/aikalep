@@ -1,0 +1,593 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if cls %}
+Edit Class
+{% else %}
+Add Class
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            {% if cls %}
+
+            ✏ Edit Class
+
+            {% else %}
+
+            ➕ Create New Class
+
+            {% endif %}
+
+        </h2>
+
+        <p class="text-muted">
+
+            Create and manage class assignments for schools.
+
+        </p>
+
+    </div>
+
+    <a
+        href="/classes"
+        class="btn btn-outline-secondary">
+
+        ← Back to Class Management
+
+    </a>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- CLASS INFORMATION -->
+<!-- ===================================================== -->
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h5 class="mb-0">
+
+🏫 Class Information
+
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- SCHOOL -->
+<!-- ===================================================== -->
+
+<div class="col-lg-6 mb-3">
+
+<label class="form-label fw-bold">
+
+School
+
+</label>
+
+<div class="input-group">
+
+<select
+name="school_id"
+class="form-select"
+required>
+
+{% if schools %}
+
+<option value="">
+
+Select School
+
+</option>
+
+{% for school in schools %}
+
+<option
+value="{{ school.id }}"
+{% if cls and cls.school_id==school.id %}
+selected
+{% endif %}>
+
+{{ school.school_name }}
+
+</option>
+
+{% endfor %}
+
+{% else %}
+
+<option value="">
+
+No Schools Available
+
+</option>
+
+{% endif %}
+
+</select>
+
+<a
+href="/add_school?next=/add_class"
+class="btn btn-success">
+
+➕
+
+</a>
+
+</div>
+
+{% if not schools %}
+
+<div class="alert alert-warning mt-2">
+
+<b>No schools found.</b>
+
+Please click
+
+<strong>➕</strong>
+
+to register your first school.
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ACADEMIC SESSION -->
+<!-- ===================================================== -->
+
+<div class="col-lg-6 mb-3">
+
+<label class="form-label fw-bold">
+
+Academic Session
+
+</label>
+
+<select
+name="academic_session_id"
+class="form-select"
+required>
+
+<option value="">
+
+Select Session
+
+</option>
+
+{% for session in sessions %}
+
+<option
+value="{{ session.id }}"
+{% if cls and cls.academic_session_id==session.id %}
+selected
+{% endif %}>
+
+{{ session.session_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+<!-- ===================================================== -->
+<!-- CLASS LEVEL -->
+<!-- ===================================================== -->
+
+<div class="col-lg-6 mb-3">
+
+<label class="form-label fw-bold">
+
+Class Level
+
+</label>
+
+<select
+name="class_level_id"
+class="form-select"
+required>
+
+<option value="">
+
+Select Class Level
+
+</option>
+
+{% for level in class_levels %}
+
+<option
+value="{{ level.id }}"
+{% if cls and cls.class_level_id==level.id %}
+selected
+{% endif %}>
+
+{{ level.class_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- STREAM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-6 mb-3">
+
+<label class="form-label fw-bold">
+
+Stream
+
+</label>
+
+<select
+name="stream_id"
+class="form-select"
+required>
+
+<option value="">
+
+Select Stream
+
+</option>
+
+{% for stream in streams %}
+
+<option
+value="{{ stream.id }}"
+{% if cls and cls.stream_id==stream.id %}
+selected
+{% endif %}>
+
+{{ stream.stream_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- CLASS TEACHER -->
+<!-- ===================================================== -->
+
+<div class="col-lg-6 mb-3">
+
+<label class="form-label fw-bold">
+
+Class Teacher
+
+</label>
+
+<div class="input-group">
+
+<select
+name="class_teacher_id"
+class="form-select">
+
+{% if teachers %}
+
+<option value="">
+
+-- Select Teacher --
+
+</option>
+
+{% for teacher in teachers %}
+
+<option
+value="{{ teacher.id }}"
+{% if cls and cls.class_teacher_id==teacher.id %}
+selected
+{% endif %}>
+
+{{ teacher.fullname }}
+
+</option>
+
+{% endfor %}
+
+{% else %}
+
+<option value="">
+
+No Teachers Available
+
+</option>
+
+{% endif %}
+
+</select>
+
+<a
+href="/add_teacher?next=/add_class"
+class="btn btn-primary"
+title="Add New Teacher">
+
+➕
+
+</a>
+
+</div>
+
+{% if not teachers %}
+
+<div class="alert alert-info mt-2">
+
+<b>No teachers have been registered.</b>
+
+Click the
+
+<strong>➕</strong>
+
+button to register your first teacher.
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- ===================================================== -->
+<!-- CAPACITY -->
+<!-- ===================================================== -->
+
+<div class="col-lg-3 mb-3">
+
+<label class="form-label fw-bold">
+
+Capacity
+
+</label>
+
+<input
+type="number"
+name="capacity"
+class="form-control"
+min="1"
+max="200"
+value="{{ cls.capacity if cls else 40 }}"
+required>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- STATUS -->
+<!-- ===================================================== -->
+
+<div class="col-lg-3 mb-3">
+
+<label class="form-label fw-bold">
+
+Status
+
+</label>
+
+<select
+name="status"
+class="form-select">
+
+<option
+value="Active"
+{% if not cls or cls.status=="Active" %}
+selected
+{% endif %}>
+
+Active
+
+</option>
+
+<option
+value="Inactive"
+{% if cls and cls.status=="Inactive" %}
+selected
+{% endif %}>
+
+Inactive
+
+</option>
+
+</select>
+
+</div>
+
+<hr class="mt-4 mb-4">
+<!-- ===================================================== -->
+<!-- ACTION BUTTONS -->
+<!-- ===================================================== -->
+
+<div class="d-flex justify-content-between">
+
+    <a
+        href="/classes"
+        class="btn btn-outline-secondary btn-lg">
+
+        ← Cancel
+
+    </a>
+
+    <button
+        type="submit"
+        class="btn btn-success btn-lg">
+
+        💾 {% if cls %}Update Class{% else %}Create Class{% endif %}
+
+    </button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- AI-KAELP CLASS WORKFLOW -->
+<!-- ===================================================== -->
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-dark text-white">
+
+<h5 class="mb-0">
+
+🚀 AI-KAELP Class Workflow
+
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<div class="row text-center">
+
+<div class="col-md-2">
+
+<div class="p-3">
+
+🏫
+
+<h6 class="mt-2">
+
+School
+
+</h6>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="p-3">
+
+👨‍🏫
+
+<h6 class="mt-2">
+
+Teacher
+
+</h6>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="p-3">
+
+🏛
+
+<h6 class="mt-2">
+
+Class
+
+</h6>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="p-3">
+
+👨‍🎓
+
+<h6 class="mt-2">
+
+Pupils
+
+</h6>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="p-3">
+
+📝
+
+<h6 class="mt-2">
+
+Assessment
+
+</h6>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="p-3">
+
+📊
+
+<h6 class="mt-2">
+
+Results
+
+</h6>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="alert alert-primary mb-0">
+
+<b>Tip:</b>
+
+If the required school or teacher has not yet been created, simply click the
+
+<b>➕ New</b>
+
+button beside the corresponding dropdown, create the record, and return here to complete the class setup.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

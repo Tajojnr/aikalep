@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Create Picture-Based Learning Activity</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .card{
+            border:none;
+            border-radius:15px;
+        }
+
+        .required{
+            color:red;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<h2>
+
+🖼 Picture-Based Learning
+
+</h2>
+
+<p class="mb-0">
+
+<strong>{{ lesson.class_level }}</strong>
+
+|
+
+Week {{ lesson.lesson_order }}
+
+|
+
+{{ lesson.lesson_title }}
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+<div class="alert alert-info">
+
+<h5>Teacher Instructions</h5>
+
+<ul class="mb-0">
+
+<li>Upload a clear classroom picture.</li>
+
+<li>Add an English caption.</li>
+
+<li>Add the official Kanuri translation.</li>
+
+<li>English and Kanuri pronunciation audio are optional.</li>
+
+<li>Pictures are automatically arranged in the correct order.</li>
+
+</ul>
+
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Picture
+
+<span class="required">*</span>
+
+</label>
+
+<input
+
+type="file"
+
+name="picture"
+
+class="form-control"
+
+accept=".jpg,.jpeg,.png"
+
+required>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+English Caption
+
+<span class="required">*</span>
+
+</label>
+
+<textarea
+
+name="caption_english"
+
+class="form-control"
+
+rows="3"
+
+placeholder="Example: This is my family."
+
+required></textarea>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Kanuri Caption
+
+<span class="required">*</span>
+
+</label>
+
+<textarea
+
+name="caption_kanuri"
+
+class="form-control"
+
+rows="3"
+
+placeholder="Official Kanuri translation."
+
+required></textarea>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="mb-4">
+
+<label class="form-label">
+
+English Audio (Optional)
+
+</label>
+
+<input
+
+type="file"
+
+name="english_audio"
+
+class="form-control"
+
+accept=".mp3,.wav">
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Kanuri Audio (Optional)
+
+</label>
+
+<input
+
+type="file"
+
+name="kanuri_audio"
+
+class="form-control"
+
+accept=".mp3,.wav">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Teacher Notes
+
+</label>
+
+<textarea
+
+name="description"
+
+class="form-control"
+
+rows="4"
+
+placeholder="Optional notes for teachers only."></textarea>
+
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+
+<a
+
+href="/lesson/{{ lesson.id }}/picture_learning"
+
+class="btn btn-secondary">
+
+⬅ Cancel
+
+</a>
+
+<button
+
+type="submit"
+
+class="btn btn-success">
+
+💾 Save Picture Activity
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

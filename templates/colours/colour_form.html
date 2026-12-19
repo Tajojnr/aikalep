@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if colour %}
+
+Edit Colour
+
+{% else %}
+
+Add Colour
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- PAGE HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            🎨
+
+            {% if colour %}
+
+                Edit Colour
+
+            {% else %}
+
+                Add Colour
+
+            {% endif %}
+
+        </h2>
+
+        <p class="text-muted">
+
+            Build the English → Kanuri Colour Lesson.
+
+        </p>
+
+    </div>
+
+    <a
+
+        href="/colours_studio/{{ section_id }}"
+
+        class="btn btn-outline-secondary">
+
+        ← Back to Colours Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- FORM -->
+<!-- ====================================================== -->
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white">
+
+        Colour Information
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST"
+
+              enctype="multipart/form-data">
+
+            <div class="row">
+
+                <!-- English -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        English Colour
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="english_text"
+
+                        class="form-control"
+
+                        required
+
+                        value="{{ colour.english_text if colour else '' }}">
+
+                </div>
+
+                <!-- Kanuri -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Kanuri Colour
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="kanuri_text"
+
+                        class="form-control"
+
+                        required
+
+                        value="{{ colour.kanuri_text if colour else '' }}">
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <!-- Pronunciation -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Pronunciation
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="pronunciation"
+
+                        class="form-control"
+
+                        value="{{ colour.pronunciation if colour else '' }}">
+
+                </div>
+
+                <!-- Example -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Example Sentence
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="example_sentence"
+
+                        class="form-control"
+
+                        value="{{ colour.notes if colour else '' }}">
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <!-- Image -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Colour Image
+
+                    </label>
+
+                    <input
+
+                        type="file"
+
+                        name="image"
+
+                        accept="image/*"
+
+                        class="form-control">
+
+                </div>
+
+                <!-- Audio -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Colour Audio
+
+                    </label>
+
+                    <input
+
+                        type="file"
+
+                        name="audio"
+
+                        accept="audio/*"
+
+                        class="form-control">
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+
+                <a
+
+                    href="/colours_studio/{{ section_id }}"
+
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+                <button
+
+                    type="submit"
+
+                    class="btn btn-success">
+
+                    💾
+
+                    {% if colour %}
+
+                        Update Colour
+
+                    {% else %}
+
+                        Save Colour
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

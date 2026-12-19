@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>LGEA Profile | AI-KAELP</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f6f9;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+.summary-card{
+    border-radius:15px;
+    color:white;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between mb-4">
+
+<div>
+
+<h2>
+
+🏛 {{ lgea.lgea_name }} LGEA
+
+</h2>
+
+<p class="text-muted">
+
+AI-KAELP LGEA Management Dashboard
+
+</p>
+
+</div>
+
+<div>
+
+<a href="/dashboard" class="btn btn-dark">
+
+🏠 Dashboard
+
+</a>
+
+<a href="/lgeas" class="btn btn-secondary">
+
+⬅ Back
+
+</a>
+
+</div>
+
+</div>
+
+<!-- INFORMATION -->
+
+<div class="card shadow mb-4">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+LGEA Information
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3">
+
+<b>LGEA Name</b>
+
+<br>
+
+{{ lgea.lgea_name }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>LGEA Code</b>
+
+<br>
+
+{{ lgea.lgea_code }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Senatorial Zone</b>
+
+<br>
+
+{{ lgea.senatorial_zone }}
+
+</div>
+
+<div class="col-md-3">
+
+<b>Date Created</b>
+
+<br>
+
+{{ lgea.date_created }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SUMMARY -->
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card bg-primary summary-card">
+
+<div class="card-body text-center">
+
+<h1>
+
+{{ total_schools }}
+
+</h1>
+
+Primary Schools
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card bg-success summary-card">
+
+<div class="card-body text-center">
+
+<h1>
+
+{{ total_teachers }}
+
+</h1>
+
+Teachers
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card bg-warning text-dark">
+
+<div class="card-body text-center">
+
+<h1>
+
+{{ total_students }}
+
+</h1>
+
+Students
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card bg-info text-white">
+
+<div class="card-body text-center">
+
+<h1>
+
+{{ schools|length }}
+
+</h1>
+
+Schools Listed
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SCHOOL DIRECTORY -->
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+<h4>
+
+🏫 Schools Under {{ lgea.lgea_name }}
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-striped table-hover">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>#</th>
+
+<th>School Code</th>
+
+<th>School Name</th>
+
+<th>Status</th>
+
+<th>Functional</th>
+
+<th>IDP</th>
+
+<th>Military</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for school in schools %}
+
+<tr>
+
+<td>{{ loop.index }}</td>
+
+<td>{{ school.school_code }}</td>
+
+<td>{{ school.school_name }}</td>
+
+<td>
+
+{% if school.status=="Active" %}
+
+<span class="badge bg-success">
+
+Active
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Inactive
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{{ school.functional }}
+
+</td>
+
+<td>
+
+{{ school.idp_occupied }}
+
+</td>
+
+<td>
+
+{{ school.military_occupied }}
+
+</td>
+
+<td>
+
+<a
+
+href="/school_profile/{{school.id}}"
+
+class="btn btn-info btn-sm">
+
+View
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% if schools|length==0 %}
+
+<tr>
+
+<td colspan="8" class="text-center">
+
+No schools assigned.
+
+</td>
+
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FUTURE MODULES -->
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+📊 AI-KAELP Analytics (Coming Soon)
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3">
+
+✔ Teacher Attendance
+
+</div>
+
+<div class="col-md-3">
+
+✔ Student Attendance
+
+</div>
+
+<div class="col-md-3">
+
+✔ Lesson Completion
+
+</div>
+
+<div class="col-md-3">
+
+✔ Academic Performance
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

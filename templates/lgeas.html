@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}LGEAs{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2>🏢 LGEA Management</h2>
+        <p class="text-muted mb-0">
+            Manage Local Government Education Authorities
+        </p>
+    </div>
+
+    <a href="/add_lgea" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i>
+        Add LGEA
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-hover table-bordered align-middle">
+
+            <thead class="table-primary">
+
+                <tr>
+
+                    <th width="70">ID</th>
+                    <th>LGEA Name</th>
+                    <th>Code</th>
+                    <th>Senatorial Zone</th>
+                    <th width="320">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for lgea in lgeas %}
+
+                <tr>
+
+                    <td>{{ lgea[0] }}</td>
+
+                    <td>{{ lgea[1] }}</td>
+
+                    <td>{{ lgea[2] }}</td>
+
+                    <td>{{ lgea[3] }}</td>
+
+                    <td>
+
+                        <a href="/lgea_profile/{{ lgea[0] }}"
+                           class="btn btn-info btn-sm">
+
+                            <i class="bi bi-eye"></i>
+
+                            View
+
+                        </a>
+
+                        <a href="/edit_lgea/{{ lgea[0] }}"
+                           class="btn btn-warning btn-sm">
+
+                            <i class="bi bi-pencil"></i>
+
+                            Edit
+
+                        </a>
+
+                        <a href="/create_lgea_login/{{ lgea[0] }}"
+                           class="btn btn-success btn-sm">
+
+                            <i class="bi bi-person-plus"></i>
+
+                            Login
+
+                        </a>
+
+                        <a href="/delete_lgea/{{ lgea[0] }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this LGEA?')">
+
+                            <i class="bi bi-trash"></i>
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

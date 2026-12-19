@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}AI Learning Assistant | AI-KAELP{% endblock %}
+
+{% block content %}
+<section class="tutor-hero">
+    <div class="tutor-hero-copy">
+        <span class="workspace-eyebrow"><i class="bi bi-stars"></i> Your classroom companion</span>
+        <h2>Learn, plan, and teach with confidence.</h2>
+        <p>Get clear explanations and practical ideas for your classroom or studies.</p>
+    </div>
+    <span class="tutor-hero-icon" aria-hidden="true"><i class="bi bi-robot"></i></span>
+</section>
+
+<div class="workspace-grid tutor-workspace">
+    <section class="workspace-card" aria-labelledby="tutor-question-title">
+        <header class="workspace-card-header">
+            <span class="workspace-icon"><i class="bi bi-chat-square-text"></i></span>
+            <div>
+                <h3 id="tutor-question-title">Ask the learning assistant</h3>
+                <p>Share a question and get a step-by-step explanation.</p>
+            </div>
+        </header>
+        <div class="workspace-card-body">
+            <form method="POST" id="aiTutorForm">
+                <label for="question" class="workspace-label">What would you like help with?</label>
+                <textarea
+                    id="question"
+                    name="question"
+                    class="workspace-textarea"
+                    rows="5"
+                    placeholder="For example: How can I explain fractions using everyday objects?"
+                    required>{{ question }}</textarea>
+                <div class="workspace-input-hint">
+                    <span>Use a specific question for the most helpful answer.</span>
+                    <span>Education-focused</span>
+                </div>
+                <div class="workspace-actions">
+                    <button class="workspace-button" type="button" id="tutorClear"><i class="bi bi-eraser"></i> Clear</button>
+                    <button class="workspace-button primary" type="submit" id="tutorSubmit">
+                        <i class="bi bi-send-fill"></i> Ask assistant
+                    </button>
+                </div>
+                <div class="translator-loading" id="tutorLoading" role="status" aria-live="polite">
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    Preparing an educational response…
+                </div>
+            </form>
+
+            {% if answer %}
+            <section class="tutor-answer-card" aria-labelledby="tutor-answer-title" aria-live="polite">
+                <div class="tutor-answer-heading" id="tutor-answer-title">
+                    <i class="bi bi-stars"></i>
+                    <span>Assistant response</span>
+                </div>
+                <div class="tutor-answer">{{ answer }}</div>
+            </section>
+            {% endif %}
+        </div>
+    </section>
+
+    <aside class="workspace-card" aria-labelledby="tutor-prompts-title">
+        <header class="workspace-card-header">
+            <span class="workspace-icon"><i class="bi bi-lightbulb"></i></span>
+            <div>
+                <h3 id="tutor-prompts-title">Try a prompt</h3>
+                <p>Choose an example to get started.</p>
+            </div>
+        </header>
+        <div class="workspace-card-body">
+            <div class="workspace-prompt-list">
+                <button class="workspace-prompt" type="button" data-prompt="Explain how to calculate the area of a triangle in simple steps.">
+                    Explain a maths concept
+                    <small>Area of a triangle, with a worked example</small>
+                </button>
+                <button class="workspace-prompt" type="button" data-prompt="Explain photosynthesis in simple terms for a primary school pupil.">
+                    Make science easier
+                    <small>A simple explanation of photosynthesis</small>
+                </button>
+                <button class="workspace-prompt" type="button" data-prompt="Create a short classroom activity to help pupils practise English nouns and verbs.">
+                    Plan a classroom activity
+                    <small>Practise nouns and verbs together</small>
+                </button>
+            </div>
+            <div class="workspace-notice">
+                <i class="bi bi-info-circle"></i>
+                The assistant supports learning and teaching; check important information against your curriculum.
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var question = document.getElementById("question");
+    var loading = document.getElementById("tutorLoading");
+    var form = document.getElementById("aiTutorForm");
+    var submit = document.getElementById("tutorSubmit");
+
+    document.querySelectorAll(".workspace-prompt").forEach(function (button) {
+        button.addEventListener("click", function () {
+            question.value = button.getAttribute("data-prompt") || "";
+            question.focus();
+        });
+    });
+
+    form.addEventListener("submit", function () {
+        if (form.reportValidity()) {
+            loading.style.display = "flex";
+            submit.disabled = true;
+            submit.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Preparing answer…';
+        }
+    });
+    document.getElementById("tutorClear").addEventListener("click", function () {
+        question.value = "";
+        question.focus();
+    });
+});
+</script>
+{% endblock %}

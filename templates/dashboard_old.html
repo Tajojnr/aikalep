@@ -1,0 +1,1942 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Dashboard
+
+{% endblock %}
+
+{% block content %}
+<!-- ===================================================== -->
+<!-- DASHBOARD OVERVIEW -->
+<!-- ===================================================== -->
+
+<h3 class="section-title">
+
+📊 Dashboard Overview
+
+</h3>
+
+<!-- SUBEB -->
+
+{% if role=="SUBEB" %}
+
+<div class="alert alert-danger">
+
+<h5>
+
+🏛 SUBEB Administrator Dashboard
+
+</h5>
+
+Manage statewide educational activities, official lessons, monitoring, reports and system administration.
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="stat-card bg-primary">
+
+<h2>🏫</h2>
+
+<h4>Total Schools</h4>
+
+<p>All Registered Schools</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-success">
+
+<h2>👨‍🏫</h2>
+
+<h4>Teachers</h4>
+
+<p>Teaching Workforce</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-warning">
+
+<h2>👦</h2>
+
+<h4>Pupils</h4>
+
+<p>Total Enrolment</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-danger">
+
+<h2>📚</h2>
+
+<h4>Official Lessons</h4>
+
+<p>Published Lessons</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- LGEA -->
+
+{% if role=="LGEA" %}
+
+<div class="alert alert-warning">
+
+<h5>
+
+🏢 LGEA Officer Dashboard
+
+</h5>
+
+Monitor schools and educational activities within your Local Government Education Authority.
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="stat-card bg-primary">
+
+<h2>🏫</h2>
+
+<h4>Schools</h4>
+
+<p>Schools Under Your LGEA</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stat-card bg-success">
+
+<h2>👨‍🏫</h2>
+
+<h4>Teachers</h4>
+
+<p>Teaching Staff</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stat-card bg-danger">
+
+<h2>📊</h2>
+
+<h4>Monitoring</h4>
+
+<p>Attendance & Reports</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- HEAD TEACHER -->
+
+{% if role=="HEADTEACHER" %}
+
+<div class="alert alert-primary">
+
+<h5>
+
+🏫 Head Teacher Dashboard
+
+</h5>
+
+Manage your school, teachers, pupils, attendance and examinations.
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="stat-card bg-primary">
+
+<h2>👨‍🏫</h2>
+
+<h4>Teachers</h4>
+
+<p>School Teachers</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-success">
+
+<h2>👦</h2>
+
+<h4>Pupils</h4>
+
+<p>Registered Pupils</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-warning">
+
+<h2>📅</h2>
+
+<h4>Attendance</h4>
+
+<p>Today's Attendance</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-danger">
+
+<h2>📑</h2>
+
+<h4>Results</h4>
+
+<p>Pending Results</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- TEACHER -->
+
+{% if role=="TEACHER" %}
+
+<div class="alert alert-success">
+
+<h5>
+
+👨‍🏫 Teacher Dashboard
+
+</h5>
+
+Welcome. Manage your daily classroom activities.
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="stat-card bg-primary">
+
+<h2>📚</h2>
+
+<h4>Today's Lessons</h4>
+
+<p>Assigned Lessons</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-success">
+
+<h2>🎓</h2>
+
+<h4>My Classes</h4>
+
+<p>Assigned Classes</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-warning">
+
+<h2>📅</h2>
+
+<h4>Attendance</h4>
+
+<p>Take Attendance</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card bg-danger">
+
+<h2>📝</h2>
+
+<h4>Score Entry</h4>
+
+<p>Enter Examination Scores</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+<hr>
+
+<!-- ===================================================== -->
+<!-- OFFICIAL LESSON MANAGEMENT -->
+<!-- ===================================================== -->
+{% if role=="SUBEB" %}
+<h3 class="section-title">
+
+📚 Official Lesson Management
+
+</h3>
+
+<p class="text-muted">
+
+Develop, review and publish the official bilingual curriculum for public primary schools across Borno State.
+
+</p>
+
+<div class="row g-4">
+
+<!-- Lesson Builder -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-primary">
+📖
+</h1>
+
+<h4>Lesson Builder</h4>
+
+<p>
+
+Create weekly English lessons aligned with the primary school curriculum.
+
+</p>
+
+<a href="/lessons"
+
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Picture Learning -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-success">
+🖼
+</h1>
+
+<h4>Picture Learning</h4>
+
+<p>
+
+Manage picture-based classroom activities and visual learning resources.
+
+</p>
+
+<a href="/official_dashboard"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Vocabulary -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-warning">
+📚
+</h1>
+
+<h4>Vocabulary</h4>
+
+<p>
+
+Create English and local language vocabulary for each lesson.
+
+</p>
+
+<a href="/vocabulary"
+
+class="btn btn-warning w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Audio -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-danger">
+🔊
+</h1>
+
+<h4>Audio Lessons</h4>
+
+<p>
+
+Upload pronunciation and lesson audio for classroom teaching.
+
+</p>
+
+<a href="/audio_library"
+
+class="btn btn-danger w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row g-4">
+
+<!-- Sentence -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>
+✍
+</h1>
+
+<h4>Sentence Practice</h4>
+
+<p>
+
+Manage bilingual sentence practice activities.
+
+</p>
+
+<a href="/sentences"
+
+class="btn btn-secondary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Quiz -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>
+❓
+</h1>
+
+<h4>Quiz & Assessment</h4>
+
+<p>
+
+Create quizzes and classroom assessments.
+
+</p>
+
+<a href="/quizzes"
+
+class="btn btn-info w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Lesson Review -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>
+✔
+</h1>
+
+<h4>Lesson Review</h4>
+
+<p>
+
+Review and approve lessons before publication.
+
+</p>
+
+<a href="/lesson_review"
+
+class="btn btn-dark w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Publish -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow border-success">
+
+<div class="card-body text-center">
+
+<h1 class="text-success">
+🚀
+</h1>
+
+<h4>Publish Lessons</h4>
+
+<p>
+
+Publish approved lessons to all schools.
+
+</p>
+
+<a href="/publish_lessons"
+
+class="btn btn-success w-100">
+
+Publish
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+{% endif %}
+<!-- ===================================================== -->
+<!-- SCHOOL ADMINISTRATION -->
+<!-- ===================================================== -->
+{% if role in ["SUBEB","LGEA","HEADTEACHER"] %}
+<h3 class="section-title">
+
+🏫 School Administration
+
+</h3>
+
+<p class="text-muted">
+
+Manage schools, teachers, pupils, classrooms and instructional languages.
+
+</p>
+
+<div class="row g-4">
+
+<!-- LGEAs -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🏛</h1>
+
+<h4>LGEAs</h4>
+
+<p>
+
+Manage all Local Government Education Authorities.
+
+</p>
+
+<a href="/lgeas"
+
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Schools -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🏫</h1>
+
+<h4>Schools</h4>
+
+<p>
+
+Register and manage public primary schools.
+
+</p>
+
+<a href="/schools"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Classes -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🎓</h1>
+
+<h4>Classes</h4>
+
+<p>
+
+Manage P1A–P6E classrooms and class teachers.
+
+</p>
+
+<a href="/classes"
+
+class="btn btn-warning w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Teachers -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>👨‍🏫</h1>
+
+<h4>Teachers</h4>
+
+<p>
+
+Register teachers and assign them to classes.
+
+</p>
+
+<a href="/teachers"
+
+class="btn btn-info w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row g-4">
+
+<!-- Pupils -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>👦</h1>
+
+<h4>Pupils</h4>
+
+<p>
+
+Register pupils and assign them to classrooms.
+
+</p>
+
+<a href="/pupils"
+
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Teacher Deployment -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>👥</h1>
+
+<h4>Teacher Deployment</h4>
+
+<p>
+
+Deploy teachers to schools and teaching classes.
+
+</p>
+
+<a href="/staff_deployment"
+
+class="btn btn-secondary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- School Language -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow border-success">
+
+<div class="card-body text-center">
+
+<h1>🌍</h1>
+
+<h4>School Language</h4>
+
+<p>
+
+Assign Kanuri, Babur or Hausa to each school.
+
+</p>
+
+<a href="/language_management"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- School Profile -->
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🪪</h1>
+
+<h4>School Profile</h4>
+
+<p>
+
+View school information, statistics and administration.
+
+</p>
+
+<a href="/school_profiles"
+
+class="btn btn-dark w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+{% endif %}
+<!-- ===================================================== -->
+<!-- ATTENDANCE & MONITORING -->
+<!-- ===================================================== -->
+{% if role in ["SUBEB","LGEA","HEADTEACHER","TEACHER"] %}
+<h3 class="section-title">
+
+📅 Attendance & Monitoring
+
+</h3>
+
+<p class="text-muted">
+
+Digitize teacher attendance, pupil attendance and Monitoring & Evaluation activities across all public primary schools.
+
+</p>
+
+<div class="row g-4">
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🕗</h1>
+
+<h4>Teacher Sign In</h4>
+
+<p>
+
+Teachers record their daily arrival time.
+
+</p>
+
+<a href="/teacher_signin"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🕒</h1>
+
+<h4>Teacher Sign Out</h4>
+
+<p>
+
+Teachers record closing time before leaving school.
+
+</p>
+
+<a href="/teacher_signout"
+
+class="btn btn-warning w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>👦</h1>
+
+<h4>Pupil Attendance</h4>
+
+<p>
+
+Take attendance for every class daily.
+
+</p>
+
+<a href="/pupil_attendance"
+
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📖</h1>
+
+<h4>Attendance Register</h4>
+
+<p>
+
+Daily attendance register for teachers and pupils.
+
+</p>
+
+<a href="/attendance_register"
+
+class="btn btn-info w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📊</h1>
+
+<h4>Attendance Analytics</h4>
+
+<p>
+
+Monthly attendance summaries and punctuality reports.
+
+</p>
+
+<a href="/attendance_summary"
+
+class="btn btn-secondary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📋</h1>
+
+<h4>Monitoring & Evaluation</h4>
+
+<p>
+
+School inspection and attendance compliance monitoring.
+
+</p>
+
+<a href="/monitoring"
+
+class="btn btn-danger w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📝</h1>
+
+<h4>Leave Management</h4>
+
+<p>
+
+Teacher leave applications and approvals.
+
+</p>
+
+<a href="/leave_management"
+
+class="btn btn-dark w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+{% endif %}
+<!-- ===================================================== -->
+<!-- EXAMINATION & RESULT MANAGEMENT -->
+<!-- ===================================================== -->
+{% if role in ["SUBEB","HEADTEACHER","TEACHER"] %}
+<h3 class="section-title">
+
+📑 Examination & Result Management
+
+</h3>
+
+<p class="text-muted">
+
+Digitize examination processing, eliminate manual result computation and automatically generate report cards.
+
+</p>
+
+<div class="row g-4">
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📚</h1>
+
+<h4>Subject Allocation</h4>
+
+<p>
+
+Assign teachers to subjects and classes.
+
+</p>
+
+<a href="/subject_allocation"
+
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📝</h1>
+
+<h4>Score Entry</h4>
+
+<p>
+
+Teachers enter Continuous Assessment and Examination scores.
+
+</p>
+
+<a href="/score_entry"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🧮</h1>
+
+<h4>Result Processing</h4>
+
+<p>
+
+Automatically calculate totals, averages, grades and remarks.
+
+</p>
+
+<a href="/result_processing"
+
+class="btn btn-warning w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📄</h1>
+
+<h4>Report Cards</h4>
+
+<p>
+
+Generate and print official pupil report sheets.
+
+</p>
+
+<a href="/report_cards"
+
+class="btn btn-danger w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row g-4">
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📋</h1>
+
+<h4>Class Broadsheet</h4>
+
+<p>
+
+Generate broadsheets for every class.
+
+</p>
+
+<a href="/broadsheet"
+
+class="btn btn-info w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🥇</h1>
+
+<h4>Class Position</h4>
+
+<p>
+
+Automatically rank pupils within each class.
+
+</p>
+
+<a href="/class_position"
+
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🏆</h1>
+
+<h4>Stream Position</h4>
+
+<p>
+
+Calculate overall positions across P1A–P1E and other streams.
+
+</p>
+
+<a href="/stream_position"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow border-success">
+
+<div class="card-body text-center">
+
+<h1>⬆</h1>
+
+<h4>Promotion</h4>
+
+<p>
+
+Promote pupils to the next class after final results.
+
+</p>
+
+<a href="/promotion"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+{% endif %}
+<!-- ===================================================== -->
+<!-- REPORTS & ANALYTICS -->
+<!-- ===================================================== -->
+{% if role in ["SUBEB","LGEA","HEADTEACHER"] %}
+<h3 class="section-title">
+
+📊 Reports & Analytics
+
+</h3>
+
+<p class="text-muted">
+
+Generate comprehensive educational reports and analytics to support evidence-based decision making.
+
+</p>
+
+<div class="row g-4">
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>🏫</h1>
+
+<h4>School Reports</h4>
+
+<p>
+
+School enrolment, staffing and academic reports.
+
+</p>
+
+<a href="/school_reports" class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>👨‍🏫</h1>
+
+<h4>Teacher Reports</h4>
+
+<p>
+
+Teacher attendance and performance reports.
+
+</p>
+
+<a href="/teacher_reports" class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>👦</h1>
+
+<h4>Pupil Reports</h4>
+
+<p>
+
+Academic performance and pupil progress.
+
+</p>
+
+<a href="/pupil_reports" class="btn btn-warning w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📈</h1>
+
+<h4>Performance Analytics</h4>
+
+<p>
+
+State, LGEA and school performance statistics.
+
+</p>
+
+<a href="/performance" class="btn btn-danger w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+{% endif %}
+<!-- ===================================================== -->
+<!-- AI TRANSLATION ENGINE -->
+<!-- ===================================================== -->
+
+<h3 class="section-title">
+
+🤖 AI Translation Engine
+
+</h3>
+
+<p class="text-muted">
+
+Translate words, phrases and sentences between English and indigenous languages using the AI-KAELP Hybrid AI Translation Engine. The translator is available to all authenticated users to support bilingual teaching and learning.
+
+</p>
+
+<div class="card dashboard-card shadow">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <h3>
+
+                    English ↔ Local Language Translation
+
+                </h3>
+
+                <p>
+
+                    Translate English and indigenous languages using a hybrid Artificial Intelligence engine combining MT5 Neural Machine Translation with a curated bilingual dictionary for improved translation accuracy.
+
+                </p>
+
+                <ul>
+
+                    <li>✅ English ↔ Kanuri Translation</li>
+
+                    <li>✅ Word Translation</li>
+
+                    <li>✅ Sentence Translation</li>
+
+                    <li>✅ Hybrid AI (MT5 + Dictionary)</li>
+
+                    <li>✅ Voice Input Support</li>
+
+                    <li>✅ Copy Translation Output</li>
+
+                    <li>🚀 Future Support: Babur</li>
+
+                    <li>🚀 Future Support: Hausa</li>
+
+                </ul>
+
+                <div class="alert alert-info mt-3">
+
+                    <strong>Available to:</strong>
+
+                    SUBEB Administrators, LGEA Officers, Head Teachers and Classroom Teachers.
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 text-center">
+
+                <h1 style="font-size:80px;">
+
+                    🤖
+
+                </h1>
+
+                <a href="/translate"
+
+                   class="btn btn-success btn-lg w-100">
+
+                    Open AI Translator
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+<!-- ===================================================== -->
+<!-- PLATFORM ADMINISTRATION -->
+<!-- ===================================================== -->
+{% if role=="SUBEB" %}
+<h3 class="section-title">
+
+⚙ Platform Administration
+
+</h3>
+
+<p class="text-muted">
+
+Platform configuration and system administration for SUBEB.
+
+</p>
+
+<div class="row g-4">
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📥</h1>
+
+<h4>Import Schools</h4>
+
+<p>
+
+Import all public primary schools from Excel.
+
+</p>
+
+<a href="/import_schools"
+
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>👥</h1>
+
+<h4>User Management</h4>
+
+<p>
+
+Create and manage system users and accounts.
+
+</p>
+
+<a href="/users"
+
+class="btn btn-success w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>📅</h1>
+
+<h4>Academic Session</h4>
+
+<p>
+
+Configure sessions, terms and academic calendar.
+
+</p>
+
+<a href="/academic_sessions"
+
+class="btn btn-warning w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="card dashboard-card shadow">
+
+<div class="card-body text-center">
+
+<h1>⚙</h1>
+
+<h4>System Settings</h4>
+
+<p>
+
+General configuration and platform settings.
+
+</p>
+
+<a href="/settings"
+
+class="btn btn-dark w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+{% endif %}
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card shadow dashboard-card h-100">
+
+<div class="card-body text-center">
+
+<h1>📥</h1>
+
+<h4>Import Schools</h4>
+
+<p>
+
+Import Public Primary Schools from the official SUBEB Excel database.
+
+</p>
+
+<a href="/import_schools"
+class="btn btn-primary w-100">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<a href="/import_lgeas" class="btn btn-primary">
+    📥 Import LGEAs
+</a>
+<!-- ===================================================== -->
+<!-- NOTIFICATIONS -->
+<!-- ===================================================== -->
+{% if role in ["SUBEB","LGEA","HEADTEACHER","TEACHER"] %}
+<h3 class="section-title">
+
+🔔 Notifications & Task Centre
+
+</h3>
+
+<div class="alert alert-warning">
+
+<ul class="mb-0">
+
+<li>Schools yet to submit today's attendance.</li>
+
+<li>Teachers who have not signed in.</li>
+
+<li>Pending lesson approvals.</li>
+
+<li>Pending examination score submissions.</li>
+
+<li>Schools awaiting Monitoring & Evaluation visits.</li>
+
+<li>Schools without assigned instructional languages.</li>
+
+<li>Important system announcements.</li>
+
+</ul>
+
+</div>
+
+<hr>
+{% endif %}
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+
+<footer class="mt-5 mb-4">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-lg-8">
+
+<h3 class="text-primary fw-bold">
+
+AI-KAELP Version 3.0
+
+</h3>
+
+<h5 class="text-success">
+
+AI-Powered Local Language-Assisted English Learning Platform
+
+</h5>
+
+<p>
+
+An integrated educational management and bilingual learning platform designed to strengthen primary education through Artificial Intelligence, digital school administration, automated attendance, examination processing and indigenous language-assisted English learning.
+
+</p>
+
+</div>
+
+<div class="col-lg-4 text-lg-end">
+
+<h5>
+
+Designed & Developed by
+
+</h5>
+
+<h4 class="fw-bold">
+
+Muhammad Usman Dallah
+
+</h4>
+
+<p class="text-muted">
+
+Developed as a voluntary educational innovation inspired by the Borno State Government's commitment to human capital development through investment in education. This platform is dedicated to supporting the digital transformation of primary education and improving English language learning through indigenous languages for future generations of learners in Borno State.
+
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<small>
+
+© 2026 AI-KAELP | All Rights Reserved.
+
+</small>
+
+</div>
+
+<div class="col-md-6 text-end">
+
+<small>
+
+Borno State Universal Basic Education Board (SUBEB)
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+</div>
+
+{% endblock %}

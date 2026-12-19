@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+    <div class="card shadow p-5 text-center">
+
+        <h1>🎉 Quiz Completed</h1>
+
+        <br>
+
+        <h2>
+            Your Score
+        </h2>
+
+        <h1 class="text-success">
+            {{ score }} / {{ total }}
+        </h1>
+
+        <br>
+
+        {% if score == total %}
+
+        <div class="alert alert-success">
+            Excellent! You got all questions correct.
+        </div>
+
+        {% elif score >= (total / 2) %}
+
+        <div class="alert alert-info">
+            Good job! Keep practicing.
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-warning">
+            Try again and improve your score.
+        </div>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/stories"
+           class="btn btn-primary">
+            📚 Back to Stories
+        </a>
+
+        <br><br>
+
+        <a href="/dashboard"
+           class="btn btn-dark">
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

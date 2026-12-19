@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ studio_title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ===================================================== -->
+    <!-- STUDIO HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                {{ studio_icon }} {{ studio_title }}
+
+            </h2>
+
+            <p class="text-muted">
+
+                {{ studio_description }}
+
+            </p>
+
+        </div>
+
+        <a href="/lesson_editor/{{ lesson.lesson_id }}"
+           class="btn btn-outline-secondary">
+
+            ← Lesson Studio
+
+        </a>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- LESSON INFORMATION -->
+    <!-- ===================================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Lesson Information
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-2">
+
+                    <strong>Subject</strong><br>
+
+                    {{ lesson.subject_name }}
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <strong>Class</strong><br>
+
+                    {{ lesson.class_name }}
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <strong>Week</strong><br>
+
+                    {{ lesson.week_number }}
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <strong>Stage</strong><br>
+
+                    <span class="badge bg-info">
+
+                        {{ lesson.stage }}
+
+                    </span>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <strong>Status</strong><br>
+
+                    <span class="badge bg-success">
+
+                        {{ lesson.status }}
+
+                    </span>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <strong>Pattern</strong><br>
+
+                    {{ lesson.lesson_pattern }}
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h4>{{ lesson.english_title }}</h4>
+
+            <h5 class="text-primary">
+
+                {{ lesson.kanuri_title }}
+
+            </h5>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- STUDIO CONTENT -->
+    <!-- ===================================================== -->
+
+    {% block studio_content %}
+
+    {% endblock %}
+
+    <!-- ===================================================== -->
+    <!-- FOOTER NAVIGATION -->
+    <!-- ===================================================== -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4 d-grid">
+
+                    <button
+                        class="btn btn-secondary">
+
+                        ◀ Previous
+
+                    </button>
+
+                </div>
+
+                <div class="col-md-4 d-grid">
+
+                    <button
+                        class="btn btn-primary">
+
+                        📺 Classroom Presentation
+
+                    </button>
+
+                </div>
+
+                <div class="col-md-4 d-grid">
+
+                    <button
+                        class="btn btn-success">
+
+                        Next ▶
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,419 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Quiz Results
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+📊 Quiz Results
+
+</h2>
+
+<p class="text-muted">
+
+{{ quiz.title }}
+
+</p>
+
+</div>
+
+<a
+
+href="/quiz_studio/{{ quiz.official_lesson_id }}"
+
+class="btn btn-secondary">
+
+← Back to Quiz Studio
+
+</a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- QUIZ SUMMARY -->
+<!-- ====================================================== -->
+
+<div class="card shadow mb-4">
+
+<div class="card-header bg-primary text-white">
+
+Quiz Information
+
+</div>
+
+<div class="card-body">
+
+<div class="row text-center">
+
+<div class="col-md-2">
+
+<strong>Subject</strong><br>
+
+{{ quiz.subject_name }}
+
+</div>
+
+<div class="col-md-2">
+
+<strong>Class</strong><br>
+
+{{ quiz.class_name }}
+
+</div>
+
+<div class="col-md-2">
+
+<strong>Week</strong><br>
+
+{{ quiz.week_number }}
+
+</div>
+
+<div class="col-md-2">
+
+<strong>Questions</strong><br>
+
+{{ quiz.total_questions }}
+
+</div>
+
+<div class="col-md-2">
+
+<strong>Pass Mark</strong><br>
+
+{{ quiz.pass_mark }}%
+
+</div>
+
+<div class="col-md-2">
+
+<strong>Attempts</strong><br>
+
+{{ total_attempts }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- PERFORMANCE SUMMARY -->
+<!-- ====================================================== -->
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h2 class="text-success">
+
+{{ excellent }}
+
+</h2>
+
+<h5>Excellent</h5>
+
+<small>90% - 100%</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h2 class="text-primary">
+
+{{ good }}
+
+</h2>
+
+<h5>Good</h5>
+
+<small>75% - 89%</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h2 class="text-warning">
+
+{{ intermediate }}
+
+</h2>
+
+<h5>Intermediate</h5>
+
+<small>50% - 74%</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h2 class="text-danger">
+
+{{ support }}
+
+</h2>
+
+<h5>Needs Support</h5>
+
+<small>Below 50%</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- RESULTS TABLE -->
+<!-- ====================================================== -->
+
+{% if attempts %}
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+Pupil Results
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover mb-0">
+
+<thead class="table-light">
+
+<tr>
+
+<th>#</th>
+
+<th>Admission No.</th>
+
+<th>Pupil Name</th>
+
+<th>Score</th>
+
+<th>Percentage</th>
+
+<th>Grade</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for attempt in attempts %}
+
+<tr>
+
+<td>
+
+{{ loop.index }}
+
+</td>
+
+<td>
+
+{{ attempt.admission_number }}
+
+</td>
+
+<td>
+
+{{ attempt.fullname }}
+
+</td>
+
+<td>
+
+{{ attempt.score }}
+
+</td>
+
+<td>
+
+{{ attempt.percentage }}%
+
+</td>
+
+<td>
+
+{{ attempt.grade }}
+
+</td>
+
+<td>
+
+{% if attempt.status=="Completed" %}
+
+<span class="badge bg-success">
+
+Completed
+
+</span>
+
+{% else %}
+
+<span class="badge bg-warning">
+
+In Progress
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info text-center p-5">
+
+<h3>
+
+No Quiz Attempts Yet
+
+</h3>
+
+<p>
+
+No pupil has taken this quiz.
+
+Once the teacher starts the assessment,
+
+results will automatically appear here.
+
+</p>
+
+</div>
+
+{% endif %}
+
+<!-- ====================================================== -->
+<!-- FOOTER -->
+<!-- ====================================================== -->
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-dark text-white">
+
+Assessment Workflow
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-4 d-grid">
+
+<a
+
+href="/quiz_studio/{{ quiz.official_lesson_id }}"
+
+class="btn btn-secondary btn-lg">
+
+⬅ Back to Quiz Studio
+
+</a>
+
+</div>
+
+<div class="col-md-4 d-grid">
+
+<a
+
+href="/start_quiz/{{ quiz.id }}"
+
+class="btn btn-success btn-lg">
+
+▶ Start Quiz
+
+</a>
+
+</div>
+
+<div class="col-md-4 d-grid">
+
+<a
+
+href="/preview_quiz/{{ quiz.id }}"
+
+class="btn btn-primary btn-lg">
+
+👁 Preview Quiz
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Leave requests | AI-KAELP{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h2>Leave requests</h2>
+    <p>Review and decide requests within your administrative scope.</p>
+</section>
+<section class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Teacher</th><th>School / LGEA</th><th>Request</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead>
+                <tbody>
+                {% for row in requests %}
+                    <tr>
+                        <td><strong>{{ row.fullname }}</strong><br><small class="text-muted">{{ row.staff_number }}</small></td>
+                        <td>{{ row.school_name }}<br><small class="text-muted">{{ row.lgea_name }}</small></td>
+                        <td>{{ row.leave_type }}<br><small>{{ row.start_date }} – {{ row.end_date }}</small></td>
+                        <td>{{ row.reason or "—" }}</td>
+                        <td>{{ row.status }}</td>
+                        <td>
+                        {% if row.status == "Pending" %}
+                            <form method="post" action="/leave_requests/{{ row.id }}/decision" class="d-grid gap-2">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input class="form-control form-control-sm" name="remarks" placeholder="Optional remarks" maxlength="1000">
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-success" name="status" value="Approved">Approve</button>
+                                    <button class="btn btn-sm btn-outline-danger" name="status" value="Rejected">Reject</button>
+                                </div>
+                            </form>
+                        {% else %}
+                            <small>{{ row.remarks or "Decision recorded" }}</small>
+                        {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-muted p-4">No leave requests to review.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

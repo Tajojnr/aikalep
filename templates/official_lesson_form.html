@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+New Official Lesson
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- =============================================== -->
+    <!-- PAGE HEADER -->
+    <!-- =============================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                📘 Create Official English–Kanuri Lesson
+
+            </h2>
+
+            <p class="text-muted">
+
+                Create the bilingual lesson based on the approved Scheme of Work.
+
+            </p>
+
+        </div>
+
+        <a
+
+            href="/scheme_of_work"
+
+            class="btn btn-outline-secondary">
+
+            ← Back
+
+        </a>
+
+    </div>
+
+    <!-- =============================================== -->
+    <!-- CURRICULUM INFORMATION -->
+    <!-- =============================================== -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                Curriculum Information
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <label class="fw-bold">
+
+                        Subject
+
+                    </label>
+
+                    <input
+
+                        class="form-control"
+
+                        value="{{ scheme.subject_name }}"
+
+                        readonly>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <label class="fw-bold">
+
+                        Class
+
+                    </label>
+
+                    <input
+
+                        class="form-control"
+
+                        value="{{ scheme.class_name }}"
+
+                        readonly>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <label class="fw-bold">
+
+                        Stage
+
+                    </label>
+
+                    <input
+
+                        class="form-control"
+
+                        value="{{ scheme.stage }}"
+
+                        readonly>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <label class="fw-bold">
+
+                        Term
+
+                    </label>
+
+                    <input
+
+                        class="form-control"
+
+                        value="{{ scheme.term_name }}"
+
+                        readonly>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <label class="fw-bold">
+
+                        Week
+
+                    </label>
+
+                    <input
+
+                        class="form-control"
+
+                        value="{{ scheme.week_number }}"
+
+                        readonly>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =============================================== -->
+    <!-- LESSON DETAILS -->
+    <!-- =============================================== -->
+
+    <form method="POST">
+
+        <div class="card shadow mb-4">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    Lesson Information
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="fw-bold">
+
+                            Lesson Code
+
+                        </label>
+
+                        <input
+
+                            type="text"
+
+                            name="lesson_code"
+
+                            class="form-control"
+
+                            value="P{{ scheme.class_name }}-W{{ scheme.week_number }}"
+
+                            required>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="fw-bold">
+
+                            Duration (Minutes)
+
+                        </label>
+
+                        <input
+
+                            type="number"
+
+                            name="duration"
+
+                            value="35"
+
+                            class="form-control"
+
+                            required>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="fw-bold">
+
+                            Learning Pattern
+
+                        </label>
+
+                        <input
+
+                            class="form-control"
+
+                            value="{{ scheme.stage }}"
+
+                            readonly>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="fw-bold">
+
+                            Status
+
+                        </label>
+
+                        <select
+
+                            name="status"
+
+                            class="form-select">
+
+                            <option>
+
+                                Draft
+
+                            </option>
+
+                            <option>
+
+                                Approved
+
+                            </option>
+
+                            <option>
+
+                                Published
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+
+                        English Lesson Title
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="english_title"
+
+                        class="form-control"
+
+                        value="{{ scheme.topic_title }}"
+
+                        required>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+
+                        Kanuri Lesson Title
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="kanuri_title"
+
+                        class="form-control"
+
+                        placeholder="Enter Kanuri lesson title"
+
+                        required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =============================================== -->
+        <!-- INFORMATION -->
+        <!-- =============================================== -->
+
+        <div class="alert alert-info">
+
+            <h5>
+
+                Next Step
+
+            </h5>
+
+            <p class="mb-0">
+
+                After clicking <strong>Create Lesson</strong>, AI-KAELP will automatically open the Lesson Editor where you will add:
+
+            </p>
+
+            <ul class="mt-3">
+
+                <li>English Objectives</li>
+
+                <li>Kanuri Objectives</li>
+
+                <li>Vocabulary</li>
+
+                <li>Sentences</li>
+
+                <li>Conversation</li>
+
+                <li>Mini Story</li>
+
+                <li>Reading</li>
+
+                <li>Grammar</li>
+
+                <li>Activities</li>
+
+                <li>Exercises</li>
+
+                <li>Quiz</li>
+
+                <li>Pictures & Audio</li>
+
+            </ul>
+
+        </div>
+
+        <div class="d-flex justify-content-between mb-5">
+
+            <a
+
+                href="/scheme_of_work"
+
+                class="btn btn-secondary btn-lg">
+
+                Cancel
+
+            </a>
+
+            <button
+
+                class="btn btn-success btn-lg">
+
+                💾 Create Lesson
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

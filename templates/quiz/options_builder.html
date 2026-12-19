@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Options Builder
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+✅ Options Builder
+
+</h2>
+
+<p class="text-muted">
+
+{{ question.question }}
+
+</p>
+
+</div>
+
+<a
+
+href="/question_builder/{{ question.quiz_id }}"
+
+class="btn btn-secondary">
+
+← Back to Questions
+
+</a>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+Answer Options
+
+</div>
+
+<div class="card-body">
+
+<form
+
+method="POST"
+
+action="/save_options/{{ question.id }}">
+
+<!-- ========================================= -->
+
+<div id="mcqSection">
+
+<div class="mb-3">
+
+<label>
+
+Option A
+
+</label>
+
+<input
+
+type="text"
+
+name="option_a"
+
+class="form-control"
+
+value="{{ options.option_a if options else '' }}">
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Option B
+
+</label>
+
+<input
+
+type="text"
+
+name="option_b"
+
+class="form-control"
+
+value="{{ options.option_b if options else '' }}">
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Option C
+
+</label>
+
+<input
+
+type="text"
+
+name="option_c"
+
+class="form-control"
+
+value="{{ options.option_c if options else '' }}">
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Option D
+
+</label>
+
+<input
+
+type="text"
+
+name="option_d"
+
+class="form-control"
+
+value="{{ options.option_d if options else '' }}">
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+
+<div class="mb-4">
+
+<label>
+
+Correct Answer
+
+</label>
+
+<select
+
+name="correct_option"
+
+class="form-select">
+
+<option value="A"
+
+{% if options and options.correct_option=="A" %}
+
+selected
+
+{% endif %}>
+
+Option A
+
+</option>
+
+<option value="B"
+
+{% if options and options.correct_option=="B" %}
+
+selected
+
+{% endif %}>
+
+Option B
+
+</option>
+
+<option value="C"
+
+{% if options and options.correct_option=="C" %}
+
+selected
+
+{% endif %}>
+
+Option C
+
+</option>
+
+<option value="D"
+
+{% if options and options.correct_option=="D" %}
+
+selected
+
+{% endif %}>
+
+Option D
+
+</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Explanation
+
+</label>
+
+<textarea
+
+name="explanation"
+
+rows="4"
+
+class="form-control">{{ options.explanation if options else '' }}</textarea>
+
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+
+<a
+
+href="/question_builder/{{ question.quiz_id }}"
+
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+<button
+
+type="submit"
+
+class="btn btn-success">
+
+💾 Save Options
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const type="{{ question.question_type }}";
+
+const mcq=document.getElementById("mcqSection");
+
+if(type==="True or False"){
+
+document.querySelector("input[name='option_a']").value="True";
+
+document.querySelector("input[name='option_b']").value="False";
+
+document.querySelector("input[name='option_c']").parentElement.style.display="none";
+
+document.querySelector("input[name='option_d']").parentElement.style.display="none";
+
+}
+
+if(type==="Fill in Blank"){
+
+mcq.style.display="none";
+
+}
+
+if(type==="Translation"){
+
+mcq.style.display="none";
+
+}
+
+if(type==="Oral"){
+
+mcq.style.display="none";
+
+}
+
+</script>
+
+{% endblock %}

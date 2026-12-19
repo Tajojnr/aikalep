@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}
+Import LGEAs & Schools
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ====================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ====================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                📥 Import LGEAs & Primary Schools
+
+            </h2>
+
+            <p class="text-muted">
+
+                Import all Borno State LGEAs and Public Primary Schools from a single Excel file.
+
+            </p>
+
+        </div>
+
+        <a href="/dashboard" class="btn btn-outline-secondary">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- IMPORT CARD -->
+    <!-- ====================================================== -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            Excel Import
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Select Excel File
+
+                    </label>
+
+                    <input
+                        type="file"
+                        name="excel_file"
+                        accept=".xlsx,.xls"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="alert alert-info">
+
+                    <strong>Requirements</strong>
+
+                    <ul class="mb-0">
+
+                        <li>Excel workbook must contain a sheet named <strong>ROW DATA</strong>.</li>
+
+                        <li>Only schools where <strong>SECTOR = PRIMARY</strong> will be imported.</li>
+
+                        <li>LGEAs will be created automatically if they do not already exist.</li>
+
+                        <li>Duplicate schools will be skipped automatically.</li>
+
+                    </ul>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+
+                    📥 Import LGEAs & Schools
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- IMPORT RESULT -->
+    <!-- ====================================================== -->
+
+    {% if message %}
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header {% if success %}bg-primary{% else %}bg-danger{% endif %} text-white">
+
+            Import Result
+
+        </div>
+
+        <div class="card-body">
+
+            <pre style="white-space: pre-wrap;">{{ message }}</pre>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

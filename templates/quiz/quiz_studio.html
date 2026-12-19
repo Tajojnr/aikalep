@@ -1,0 +1,568 @@
+{% extends "base.html" %}
+
+{% block title %}
+Quiz Studio
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- PAGE HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            📝 Quiz Studio
+
+        </h2>
+
+        <p class="text-muted">
+
+            Create, publish and manage quizzes for this lesson.
+
+        </p>
+
+    </div>
+
+    <a
+        href="/lesson_editor/{{ lesson.id }}"
+        class="btn btn-outline-secondary">
+
+        ← Back to Lesson Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- LESSON INFORMATION -->
+<!-- ====================================================== -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Lesson Information
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <strong>Subject</strong><br>
+
+                {{ lesson.subject_name }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Class</strong><br>
+
+                {{ lesson.class_name }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Week</strong><br>
+
+                {{ lesson.week_number }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Lesson</strong><br>
+
+                {{ lesson.english_title }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- DASHBOARD -->
+<!-- ====================================================== -->
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+
+                    Total Quizzes
+
+                </h6>
+
+                <h2 class="text-primary">
+
+                    {{ quizzes|length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+
+                    Published
+
+                </h6>
+
+                <h2 class="text-success">
+
+                    {{ quizzes|selectattr('status','equalto','Published')|list|length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+
+                    Draft
+
+                </h6>
+
+                <h2 class="text-warning">
+
+                    {{ quizzes|selectattr('status','equalto','Draft')|list|length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+
+                    Closed
+
+                </h6>
+
+                <h2 class="text-danger">
+
+                    {{ quizzes|selectattr('status','equalto','Closed')|list|length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- TOOLBAR -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between mb-4">
+
+    <a
+        href="/add_quiz/{{ lesson.id }}"
+        class="btn btn-success">
+
+        ➕ Create Quiz
+
+    </a>
+
+    <span class="badge bg-primary fs-6">
+
+        {{ quizzes|length }} Quiz(s)
+
+    </span>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- QUIZ LIST STARTS HERE -->
+<!-- ====================================================== -->
+
+<div class="row">
+
+{% if quizzes %}
+
+{% for quiz in quizzes %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card shadow h-100 border-0">
+
+<div class="card-header bg-success text-white">
+
+<h5 class="mb-0">
+
+📝 {{ quiz.title }}
+
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+<strong>Pass Mark:</strong>
+
+{{ quiz.pass_mark }}%
+
+</p>
+
+<p>
+
+<strong>Time:</strong>
+
+{{ quiz.time_limit_minutes }} Minutes
+
+</p>
+
+<p>
+
+<strong>Questions:</strong>
+
+{{ quiz.total_questions }}
+
+</p>
+
+<p>
+
+<strong>Status:</strong>
+
+{% if quiz.status=="Published" %}
+
+<span class="badge bg-success">
+
+Published
+
+</span>
+
+{% elif quiz.status=="Draft" %}
+
+<span class="badge bg-warning">
+
+Draft
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Closed
+
+</span>
+
+{% endif %}
+
+</p>
+
+{% if quiz.instructions %}
+
+<hr>
+
+<p class="text-muted">
+
+{{ quiz.instructions }}
+
+</p>
+
+{% endif %}
+
+</div>
+
+<div class="card-footer bg-white">
+
+<div class="d-grid gap-2">
+
+<a
+href="/question_builder/{{ quiz.id }}"
+class="btn btn-primary">
+
+❓ Manage Questions
+
+</a>
+
+<a
+href="/edit_quiz/{{ quiz.id }}"
+class="btn btn-warning">
+
+✏ Edit Quiz
+
+</a>
+
+<a
+href="/preview_quiz/{{ quiz.id }}"
+class="btn btn-secondary">
+
+👁 Preview Quiz
+
+</a>
+
+<a
+href="/publish_quiz/{{ quiz.id }}"
+class="btn btn-success">
+
+🚀 Publish Quiz
+
+</a>
+
+<a
+href="/start_quiz/{{ quiz.id }}"
+class="btn btn-dark">
+
+▶ Start Quiz
+
+</a>
+
+<a
+href="/quiz_results/{{ quiz.id }}"
+class="btn btn-info">
+
+📊 Results
+
+</a>
+
+<a
+href="/delete_quiz/{{ quiz.id }}"
+class="btn btn-danger"
+onclick="return confirm('Delete this quiz?')">
+
+🗑 Delete Quiz
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="col-12">
+
+<div class="alert alert-info text-center p-5">
+
+<h4>
+
+No Quiz Created Yet
+
+</h4>
+
+<p>
+
+Click
+
+<strong>Create Quiz</strong>
+
+to create the first assessment for this lesson.
+
+</p>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- ====================================================== -->
+<!-- PERFORMANCE DASHBOARD -->
+<!-- ====================================================== -->
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-dark text-white">
+
+📊 Performance Dashboard
+
+</div>
+
+<div class="card-body">
+
+<div class="row text-center">
+
+<div class="col-md-3">
+
+<h3 class="text-success">
+
+Excellent
+
+</h3>
+
+<h1>0</h1>
+
+<small>90–100%</small>
+
+</div>
+
+<div class="col-md-3">
+
+<h3 class="text-primary">
+
+Good
+
+</h3>
+
+<h1>0</h1>
+
+<small>75–89%</small>
+
+</div>
+
+<div class="col-md-3">
+
+<h3 class="text-warning">
+
+Intermediate
+
+</h3>
+
+<h1>0</h1>
+
+<small>50–74%</small>
+
+</div>
+
+<div class="col-md-3">
+
+<h3 class="text-danger">
+
+Needs Support
+
+</h3>
+
+<h1>0</h1>
+
+<small>Below 50%</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- ASSESSMENT WORKFLOW -->
+<!-- ====================================================== -->
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-primary text-white">
+
+🚀 AI-KAELP Assessment Workflow
+
+</div>
+
+<div class="card-body">
+
+<div class="row text-center">
+
+<div class="col">
+
+Create Quiz
+
+<br>⬇
+
+</div>
+
+<div class="col">
+
+Manage Questions
+
+<br>⬇
+
+</div>
+
+<div class="col">
+
+Publish
+
+<br>⬇
+
+</div>
+
+<div class="col">
+
+Start Quiz
+
+<br>⬇
+
+</div>
+
+<div class="col">
+
+Automatic Marking
+
+<br>⬇
+
+</div>
+
+<div class="col">
+
+Performance Analytics
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if vocabulary %}
+
+Edit Vocabulary
+
+{% else %}
+
+Add Vocabulary
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- =============================================== -->
+    <!-- HEADER -->
+    <!-- =============================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                {% if vocabulary %}
+
+                ✏ Edit Vocabulary
+
+                {% else %}
+
+                ➕ Add Vocabulary
+
+                {% endif %}
+
+            </h2>
+
+            <p class="text-muted">
+
+                Build the English–Kanuri vocabulary for this lesson.
+
+            </p>
+
+        </div>
+
+        <a
+            href="/vocabulary_studio/{{ section_id }}"
+            class="btn btn-outline-secondary">
+
+            ← Back to Vocabulary Studio
+
+        </a>
+
+    </div>
+
+    <!-- =============================================== -->
+    <!-- LESSON INFORMATION -->
+    <!-- =============================================== -->
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Lesson Information
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <strong>Subject</strong><br>
+
+                    {{ lesson.subject_name }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Class</strong><br>
+
+                    {{ lesson.class_name }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Week</strong><br>
+
+                    Week {{ lesson.week_number }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Lesson</strong><br>
+
+                    {{ lesson.english_title }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =============================================== -->
+    <!-- FORM -->
+    <!-- =============================================== -->
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-success text-white">
+
+                Vocabulary Information
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            English Word
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="english_text"
+                            class="form-control"
+                            required
+                            value="{{ vocabulary.english_text if vocabulary else '' }}">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            Kanuri Translation
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="kanuri_text"
+                            class="form-control"
+                            required
+                            value="{{ vocabulary.kanuri_text if vocabulary else '' }}">
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Pronunciation
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="pronunciation"
+                        class="form-control"
+                        value="{{ vocabulary.pronunciation if vocabulary else '' }}">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        Example Sentence
+
+                    </label>
+
+                    <textarea
+                        name="example_sentence"
+                        class="form-control"
+                        rows="4">{{ vocabulary.notes if vocabulary else '' }}</textarea>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            Vocabulary Image
+
+                        </label>
+
+                        <input
+                            type="file"
+                            name="image"
+                            class="form-control"
+                            accept="image/*">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            Vocabulary Audio
+
+                        </label>
+
+                        <input
+                            type="file"
+                            name="audio"
+                            class="form-control"
+                            accept="audio/*">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+
+                <div class="d-flex justify-content-between">
+
+                    <a
+                        href="/vocabulary_studio/{{ section_id }}"
+                        class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        💾 Save Vocabulary
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

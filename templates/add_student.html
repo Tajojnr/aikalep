@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Register Pupil</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-success text-white">
+
+            <h2 class="mb-0">
+                👦 Register New Pupil
+            </h2>
+
+            <small>
+                Register a pupil into a primary school.
+            </small>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-4">
+
+                <a href="/dashboard" class="btn btn-dark">
+                    🏠 Dashboard
+                </a>
+
+                <a href="/students" class="btn btn-secondary">
+                    👦 Pupils
+                </a>
+
+            </div>
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Admission Number
+                        </label>
+
+                        <input
+                            type="text"
+                            name="admission_number"
+                            class="form-control"
+                            placeholder="Example: ADM0001"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Pupil Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            placeholder="Enter pupil's full name"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            School
+                        </label>
+
+                        <select
+                            name="school_id"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                -- Select School --
+                            </option>
+
+                            {% for school in schools %}
+
+                            <option value="{{ school[0] }}">
+                                {{ school[1] }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Class Level
+                        </label>
+
+                        <select
+                            name="class_level"
+                            class="form-select"
+                            required>
+
+                            <option>P1</option>
+                            <option>P2</option>
+                            <option>P3</option>
+                            <option>P4</option>
+                            <option>P5</option>
+                            <option>P6</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Gender
+                        </label>
+
+                        <select
+                            name="gender"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option>Male</option>
+                            <option>Female</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Date of Birth
+                        </label>
+
+                        <input
+                            type="date"
+                            name="date_of_birth"
+                            class="form-control">
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Parent / Guardian Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="parent_name"
+                            class="form-control"
+                            placeholder="Parent or Guardian Name">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Parent Phone
+                        </label>
+
+                        <input
+                            type="text"
+                            name="parent_phone"
+                            class="form-control"
+                            placeholder="080XXXXXXXX">
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <label class="form-label">
+                    Pupil Status
+                </label>
+
+                <select
+                    name="status"
+                    class="form-select">
+
+                    <option>Active</option>
+                    <option>Transferred</option>
+                    <option>Graduated</option>
+
+                </select>
+
+                <br>
+
+                <div class="alert alert-info">
+
+                    <strong>Information</strong>
+
+                    <ul class="mb-0">
+
+                        <li>Each pupil belongs to one school.</li>
+
+                        <li>Each pupil belongs to one class (P1–P6).</li>
+
+                        <li>Attendance, lessons, vocabulary, quizzes and learning progress will automatically be linked to this pupil.</li>
+
+                    </ul>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success btn-lg">
+
+                    💾 Save Pupil
+
+                </button>
+
+                <a
+                    href="/students"
+                    class="btn btn-outline-secondary btn-lg">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

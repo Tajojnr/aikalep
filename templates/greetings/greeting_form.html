@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if greeting %}
+
+Edit Greeting
+
+{% else %}
+
+Add Greeting
+
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- PAGE HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            👋
+
+            {% if greeting %}
+
+                Edit Greeting
+
+            {% else %}
+
+                Add Greeting
+
+            {% endif %}
+
+        </h2>
+
+        <p class="text-muted">
+
+            Build English → Kanuri Greetings.
+
+        </p>
+
+    </div>
+
+    <a
+
+        href="/greetings_studio/{{ section_id }}"
+
+        class="btn btn-outline-secondary">
+
+        ← Back to Greetings Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- FORM -->
+<!-- ====================================================== -->
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white">
+
+        Greeting Information
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        English Greeting
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="english_text"
+
+                        class="form-control"
+
+                        required
+
+                        value="{{ greeting.english_text if greeting else '' }}">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Kanuri Greeting
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="kanuri_text"
+
+                        class="form-control"
+
+                        required
+
+                        value="{{ greeting.kanuri_text if greeting else '' }}">
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Pronunciation
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        name="pronunciation"
+
+                        class="form-control"
+
+                        value="{{ greeting.pronunciation if greeting else '' }}">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Situation
+
+                    </label>
+
+                    <select
+
+                        name="situation"
+
+                        class="form-select">
+
+                        <option value="">Select Situation</option>
+
+                        <option value="Morning Greeting">Morning Greeting</option>
+
+                        <option value="Afternoon Greeting">Afternoon Greeting</option>
+
+                        <option value="Evening Greeting">Evening Greeting</option>
+
+                        <option value="Classroom Greeting">Classroom Greeting</option>
+
+                        <option value="Farewell">Farewell</option>
+
+                        <option value="Polite Expression">Polite Expression</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Greeting Image
+
+                    </label>
+
+                    <input
+
+                        type="file"
+
+                        name="image"
+
+                        accept="image/*"
+
+                        class="form-control">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Greeting Audio
+
+                    </label>
+
+                    <input
+
+                        type="file"
+
+                        name="audio"
+
+                        accept="audio/*"
+
+                        class="form-control">
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+
+                <a
+
+                    href="/greetings_studio/{{ section_id }}"
+
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+                <button
+
+                    type="submit"
+
+                    class="btn btn-success">
+
+                    💾
+
+                    {% if greeting %}
+
+                        Update Greeting
+
+                    {% else %}
+
+                        Save Greeting
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

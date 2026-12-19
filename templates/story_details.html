@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ story[1] }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background:#f4f6f9;">
+
+<div class="container mt-5">
+
+    <a href="/dashboard" class="btn btn-dark">
+        🏠 Dashboard
+    </a>
+
+    <a href="/stories" class="btn btn-secondary">
+        📚 Stories
+    </a>
+
+    <br><br>
+
+    <div class="card shadow p-4">
+
+        <h1 class="text-center">
+            📖 {{ story[1] }}
+        </h1>
+
+        <h5 class="text-center text-muted">
+            Class: {{ story[2] }}
+        </h5>
+
+        <hr>
+
+        <h3>🖼 Lesson Image</h3>
+
+        {% if story[5] %}
+
+        <img
+            src="{{ url_for('static', filename='images/' + story[5]) }}"
+            width="400"
+            class="img-fluid rounded">
+
+        {% else %}
+
+        <div class="alert alert-secondary">
+            No image uploaded.
+        </div>
+
+        {% endif %}
+
+        <br><br>
+
+        <div class="alert alert-info text-center">
+            <h4>Choose Learning Activity</h4>
+            <p>Follow the lesson step by step.</p>
+        </div>
+
+        <!-- P1 - P2 -->
+        {% if story[2] == "P1" or story[2] == "P2" %}
+
+        <div class="d-grid gap-3">
+
+            <a href="/vocabulary/{{ story[0] }}"
+               class="btn btn-primary btn-lg">
+               📚 Step 1: Learn Vocabulary
+            </a>
+
+            <a href="/sentences/{{ story[0] }}"
+               class="btn btn-success btn-lg">
+               📝 Step 2: Practice Sentences
+            </a>
+
+            <a href="/story_audio/{{ story[0] }}"
+               class="btn btn-warning btn-lg">
+               🔊 Step 3: Listen Audio
+            </a>
+
+            <a href="/read_story/{{ story[0] }}"
+               class="btn btn-info btn-lg">
+               📖 Step 4: Read Mini Story
+            </a>
+
+<a href="/quizzes/{{ story[0] }}"
+   class="btn btn-warning btn-lg">
+   👨‍🏫 Manage Quiz
+</a>
+
+<br><br>
+
+<a href="/take_quiz/{{ story[0] }}"
+   class="btn btn-danger btn-lg">
+   👨‍🎓 Take Quiz
+</a>
+           
+        </div>
+
+        <!-- P3 - P4 -->
+        {% elif story[2] == "P3" or story[2] == "P4" %}
+
+        <div class="d-grid gap-3">
+
+            <a href="/vocabulary/{{ story[0] }}"
+               class="btn btn-primary btn-lg">
+               📚 Step 1: Learn Vocabulary
+            </a>
+
+            <a href="/read_story/{{ story[0] }}"
+               class="btn btn-info btn-lg">
+               📖 Step 2: Read Story
+            </a>
+
+            <a href="/story_audio/{{ story[0] }}"
+               class="btn btn-warning btn-lg">
+               🔊 Step 3: Listen Audio
+            </a>
+
+            <a href="/quizzes/{{ story[0] }}"
+               class="btn btn-danger btn-lg">
+               ❓ Step 4: Take Quiz
+            </a>
+
+        </div>
+
+        <!-- P5 - P6 -->
+        {% else %}
+
+        <div class="d-grid gap-3">
+
+            <a href="/read_story/{{ story[0] }}"
+               class="btn btn-info btn-lg">
+               📖 Step 1: Read Story
+            </a>
+
+            <a href="/story_audio/{{ story[0] }}"
+               class="btn btn-warning btn-lg">
+               🔊 Step 2: Listen Audio
+            </a>
+
+            <a href="/vocabulary/{{ story[0] }}"
+               class="btn btn-primary btn-lg">
+               📚 Step 3: Learn Vocabulary
+            </a>
+
+            <a href="/quizzes/{{ story[0] }}"
+               class="btn btn-danger btn-lg">
+               ❓ Step 4: Take Quiz
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

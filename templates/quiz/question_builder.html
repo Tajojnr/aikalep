@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+
+{% block title %}
+Question Builder
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- ====================================================== -->
+<!-- HEADER -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold">
+
+            ❓ Question Builder
+
+        </h2>
+
+        <p class="text-muted">
+
+            {{ quiz.title }}
+
+        </p>
+
+    </div>
+
+    <a
+        href="/quiz_studio/{{ quiz.official_lesson_id }}"
+        class="btn btn-outline-secondary">
+
+        ← Back to Quiz Studio
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- QUIZ SUMMARY -->
+<!-- ====================================================== -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Quiz Summary
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <strong>Subject</strong><br>
+
+                {{ quiz.subject_name }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Class</strong><br>
+
+                {{ quiz.class_name }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Total Questions</strong><br>
+
+                {{ questions|length }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Pass Mark</strong><br>
+
+                {{ quiz.pass_mark }}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- TOOLBAR -->
+<!-- ====================================================== -->
+
+<div class="d-flex justify-content-between mb-4">
+
+    <a
+        href="/add_question/{{ quiz.id }}"
+        class="btn btn-success">
+
+        ➕ Add Question
+
+    </a>
+
+    <a
+        href="/preview_quiz/{{ quiz.id }}"
+        class="btn btn-primary">
+
+        👁 Preview Quiz
+
+    </a>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- QUESTIONS -->
+<!-- ====================================================== -->
+
+{% if questions %}
+
+{% for question in questions %}
+
+<div class="card shadow mb-4">
+
+<div class="card-header d-flex justify-content-between">
+
+<div>
+
+<strong>
+
+Question {{ question.question_order }}
+
+</strong>
+
+</div>
+
+<div>
+
+<span class="badge bg-info">
+
+{{ question.question_type }}
+
+</span>
+
+<span class="badge bg-secondary">
+
+{{ question.difficulty }}
+
+</span>
+
+<span class="badge bg-success">
+
+{{ question.marks }} Mark(s)
+
+</span>
+
+</div>
+
+</div>
+
+<div class="card-body">
+
+<h5>
+
+{{ question.question }}
+
+</h5>
+
+{% if question.answer_text %}
+
+<div class="alert alert-success mt-3">
+
+<strong>
+
+Correct Answer
+
+</strong>
+
+<br>
+
+{{ question.answer_text }}
+
+</div>
+
+{% endif %}
+
+{% if question.explanation %}
+
+<div class="alert alert-warning">
+
+<strong>
+
+Explanation
+
+</strong>
+
+<br>
+
+{{ question.explanation }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="card-footer bg-white">
+
+<div class="row">
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/options_builder/{{ question.id }}"
+class="btn btn-success">
+
+✅ Manage Options
+
+</a>
+
+</div>
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/edit_question/{{ question.id }}"
+class="btn btn-warning">
+
+✏ Edit
+
+</a>
+
+</div>
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/delete_question/{{ question.id }}"
+class="btn btn-danger"
+onclick="return confirm('Delete this question?')">
+
+🗑 Delete
+
+</a>
+
+</div>
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/preview_quiz/{{ quiz.id }}"
+class="btn btn-primary">
+
+👁 Preview
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="alert alert-info text-center p-5">
+
+<h4>
+
+No Questions Added
+
+</h4>
+
+<p>
+
+Click
+
+<strong>
+
+Add Question
+
+</strong>
+
+to create your first assessment question.
+
+</p>
+
+</div>
+
+{% endif %}
+
+<!-- ====================================================== -->
+<!-- FOOTER -->
+<!-- ====================================================== -->
+
+<div class="card shadow mt-5">
+
+<div class="card-header bg-dark text-white">
+
+Assessment Workflow
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/quiz_studio/{{ quiz.official_lesson_id }}"
+class="btn btn-outline-secondary btn-lg">
+
+⬅ Quiz Studio
+
+</a>
+
+</div>
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/preview_quiz/{{ quiz.id }}"
+class="btn btn-primary btn-lg">
+
+👁 Preview
+
+</a>
+
+</div>
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/publish_quiz/{{ quiz.id }}"
+class="btn btn-success btn-lg">
+
+🚀 Publish Quiz
+
+</a>
+
+</div>
+
+<div class="col-md-3 d-grid">
+
+<a
+href="/quiz_results/{{ quiz.id }}"
+class="btn btn-info btn-lg">
+
+📊 Results
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+import sqlite3
+
+conn = sqlite3.connect("school.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS sentences (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    story_id INTEGER,
+    english_sentence TEXT,
+    kanuri_sentence TEXT,
+    audio_path TEXT,
+    FOREIGN KEY (story_id) REFERENCES stories(id)
+)
+""")
+
+conn.commit()
+
+print("Sentences table created successfully!")
+
+conn.close()
